@@ -1,10 +1,10 @@
 /**
  * 115年度小狀元讀經會考 報到後端（Google Apps Script）
  * 綁定在「115報到系統」試算表：擴充功能 → Apps Script，貼上本檔。
- * 1. 專案設定 → 指令碼屬性 → 新增 KEY = 你自訂的存取密碼
+ * 1. 專案設定 → 指令碼屬性 → 新增 VIEW_KEY = 管理頁密碼（只用來解鎖管理頁）
  * 2. 部署 → 新增部署作業 → 網頁應用程式：執行身分「我」、存取權「所有人」
- * 2b.（選用）再新增 VIEW_KEY = 唯讀密碼，給管理頁 /115/admin/ 使用，只能讀取統計
- * 3. 複製網頁應用程式網址，到網頁「設定」貼上，並輸入同一組 KEY
+ * 3. 複製網頁應用程式網址，用 ?u=網址 的連結開啟報到頁與管理頁一次即可記住
+ * 報到頁不需密碼；請勿公開網頁應用程式網址。
  */
 var SCAN = '掃碼記錄', ROSTER = '名冊', MAXROW = 600;
 
@@ -16,11 +16,10 @@ function doPost(e) {
 }
 
 function handle_(p) {
-  var props = PropertiesService.getScriptProperties();
-  var key = props.getProperty('KEY'), vkey = props.getProperty('VIEW_KEY');
-  var full = key && p.key === key;
-  var viewOnly = vkey && p.key === vkey && p.action === 'roster';
-  if (!full && !viewOnly) return out_({ ok: false, error: 'unauthorized' });
+  if (p.action === 'verify') {
+    var vkey = PropertiesService.getScriptProperties().getProperty('VIEW_KEY');
+    return out_({ ok: !!(vkey && p.key === vkey), error: 'wrong password' });
+  }
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
