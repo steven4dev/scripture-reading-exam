@@ -23,7 +23,7 @@ input[type=text],input[type=password],input[type=search],input[type=url],input[t
 input:focus{border-color:var(--blue)}
 button.btn{font-size:18px;padding:12px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
 button.btn.sec{background:#e8ecf4;color:var(--navy)}
-button.btn.red{background:var(--bad)}
+button.btn.red,button.btn.sec.red{background:var(--bad);color:#fff}
 button.btn:disabled{opacity:.5}
 #scanBox{display:flex;gap:8px}
 #scanBox input{flex:1;font-size:28px;letter-spacing:2px}
@@ -35,8 +35,9 @@ button.btn:disabled{opacity:.5}
 #result .nm{font-size:44px;font-weight:800;margin:4px 0}
 #result .meta{font-size:20px;line-height:1.7}
 #result .no{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:20px;margin-right:8px}
-.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:20px}
-.step button{width:48px;height:48px;font-size:26px;border-radius:10px;border:0;background:var(--navy);color:#fff}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:20px;flex-wrap:wrap}
+.step .undo{width:100%;margin-top:6px}
+.step button:not(.btn){width:48px;height:48px;font-size:26px;border-radius:10px;border:0;background:var(--navy);color:#fff}
 .step b{min-width:2ch;text-align:center;font-size:28px}
 video{width:100%;max-height:300px;background:#000;border-radius:10px;object-fit:cover}
 ul.rec{list-style:none;margin:0;padding:0}
@@ -58,17 +59,22 @@ h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
 .g.full{background:var(--okbg);border-color:var(--ok)}.g.part{background:var(--warnbg);border-color:#e6b800}.g.none{background:#fff}
 table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{background:#eef1f7;position:sticky;top:96px}
+th{background:#eef1f7;white-space:nowrap;font-size:15px}
+td{white-space:nowrap}
+.tw{overflow:auto;max-height:70vh}
+.tw th{position:sticky;top:0;z-index:1}
 .hide{display:none}
 .big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
 .hint{font-size:14px;color:#667}
 .cfgline{margin:10px 0}
 label{font-weight:600;display:block;margin:10px 0 4px}
+button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span></header>
-<nav id="tabs">
+<nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">未報到</button>
   <button data-t="cfg">設定</button>
@@ -77,12 +83,12 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 <section id="p-scan">
   <div class="card">
     <div id="scanBox">
-      <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="掃碼槍／輸入流水號" aria-label="流水號">
+      <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="流水號" aria-label="流水號">
       <button class="btn" id="go">報到</button>
     </div>
     <div class="row" style="margin-top:10px">
       <button class="btn sec" id="cam">開啟相機掃碼</button>
-      <span class="hint">掃碼槍直接掃（自動換行送出）；手機可用相機掃 QR。</span>
+      <span class="hint">掃碼槍直接掃；手機可用相機。</span>
     </div>
     <video id="vid" class="hide" playsinline muted></video>
   </div>
@@ -98,7 +104,7 @@ label{font-weight:600;display:block;margin:10px 0 4px}
     <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
   </div>
-  <div class="card" style="overflow:auto">
+  <div class="card tw">
     <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
   </div>
 </section>
@@ -197,7 +203,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function personHtml(p,label){
   return '<div class="st">'+label+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta">區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b><br>考場：<b>'+esc(p.room)+'</b>　對象：'+esc(p.ident)+'</div>'+
-  '<div class="step">陪考家屬（應到 '+p.comp+'）　<button id="cm" aria-label="減">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="加">＋</button>　<button class="btn sec" id="undo" style="font-size:16px;padding:8px 12px">撤銷報到</button></div>';
+  '<div class="step">陪考家屬（應到 '+p.comp+'）　<button id="cm" aria-label="減">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="加">＋</button><button class="btn sec undo" id="undo" style="font-size:16px;min-height:48px;width:100%;height:auto">撤銷報到</button></div>';
 }
 function bindStep(p){
   var set=function(n){n=Math.max(0,Math.min(20,n));p.compIn=n;$('#cn').textContent=n;state.queue.push({action:'companions',no:p.no,n:n});saveQueue();flush();renderAll();};
