@@ -83,6 +83,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
   <button data-t="miss" role="tab" aria-selected="false">未報到</button>
   <button data-t="cfg" role="tab" aria-selected="false">設定</button>
 </nav>
+<div id="lock" class="card" style="max-width:420px;margin:24px auto">
+  <h2>管理人員登入</h2>
+  <label for="pw">管理密碼</label>
+  <input id="pw" type="password" autocomplete="off" style="font-size:20px" placeholder="請輸入管理密碼">
+  <div id="pwMsg" class="hint" style="color:var(--bad);min-height:20px"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="pwGo">進入</button><button class="btn sec" id="lockDemo">看示範</button></div>
+</div>
 <main>
 <section id="p-dash">
   <div class="row" style="justify-content:space-between;margin-bottom:8px">
@@ -107,17 +114,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 </section>
 <section id="p-cfg" class="hide">
   <div class="card">
-    <h2>連線設定（唯讀）</h2>
+    <h2>連線設定</h2>
     <label for="cfgUrl">Apps Script 網頁應用程式網址</label>
     <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:16px">
-    <label for="cfgKey">唯讀密碼（VIEW_KEY）</label>
-    <input id="cfgKey" type="password" autocomplete="off" style="font-size:18px">
-    <div class="cfgline row">
+        <div class="cfgline row">
       <button class="btn" id="save">儲存並連線</button>
       <button class="btn sec" id="demo">試玩（假資料）</button>
       <button class="btn sec red" id="clear" style="color:#fff">清除設定</button>
     </div>
-    <p class="hint">此頁只能檢視，無法報到或修改資料。網址與密碼只存在這支裝置的瀏覽器裡。</p>
+    <p class="hint">此頁只能檢視，無法報到或修改資料。連線網址只存在這支裝置的瀏覽器裡。</p>
   </div>
 </section>
 </main>
@@ -128,7 +133,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var state={roster:[],byNo:{},scans:{},order:[],demo:false};
-var cfg={url:LS.get('admUrl')||'',key:LS.get('admKey')||''};
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('admUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}catch(e){}}})();
+var cfg={url:LS.get('admUrl')||'',key:''};
+try{cfg.key=sessionStorage.getItem('admKey')||''}catch(e){}
 var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
 var STAGES=['學齡前','國小','國中','高中'];
 var demoData=null;
@@ -142,8 +149,8 @@ function makeDemo(){
 }
 function api(){
   if(state.demo) return Promise.resolve({ok:true,roster:demoData.roster,scans:demoData.scans});
-  if(!cfg.url||!cfg.key) return Promise.reject(new Error('尚未設定連線'));
-  return fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'roster',key:cfg.key}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'伺服器錯誤');return j;});
+  if(!cfg.url) return Promise.reject(new Error('尚未設定連線'));
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'roster'}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'伺服器錯誤');return j;});
 }
 function setOnline(on,txt){document.querySelector('#sync .dot').className='dot '+(on?'ok':'off');$('#syncTxt').textContent=txt||(on?'已連線':'離線');}
 function two(n){return ('000'+n).slice(-3)}
@@ -197,13 +204,25 @@ $('#big').onclick=function(){document.body.classList.add('big');if(document.docu
 $('#exitBig').onclick=bigOff;
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('big');});
 function startDemo(){state.demo=true;demoData=makeDemo();$('#modeBar').classList.remove('hide');return refresh();}
-$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();cfg.key=$('#cfgKey').value;LS.set('admUrl',cfg.url);LS.set('admKey',cfg.key);state.demo=false;$('#modeBar').classList.add('hide');refresh().then(function(){showTab('dash')});};
+$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('admUrl',cfg.url);state.demo=false;$('#modeBar').classList.add('hide');refresh().then(function(){showTab('dash')});};
 $('#demo').onclick=function(){startDemo().then(function(){showTab('dash')});};
-$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('admUrl');LS.del('admKey');cfg={url:'',key:''};$('#cfgUrl').value='';$('#cfgKey').value='';};
-$('#cfgUrl').value=cfg.url;$('#cfgKey').value=cfg.key;
-if(/[?&]demo=1/.test(location.search)){startDemo();}
-else if(cfg.url&&cfg.key){refresh();}
-else{showTab('cfg');setOnline(false,'尚未設定');}
+$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('admUrl');cfg={url:'',key:''};$('#cfgUrl').value='';};
+$('#cfgUrl').value=cfg.url;
+function unlock(){$('#lock').classList.add('hide');$('main').classList.remove('hide');$('#tabs').classList.remove('hide');}
+function tryPw(){
+  var pw=$('#pw').value;$('#pwMsg').textContent='';
+  if(!pw)return;
+  if(state.demo){unlock();return;}
+  if(!cfg.url){$('#pwMsg').textContent='尚未設定連線網址（請用管理人員提供的連結開啟）';return;}
+  fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'verify',key:pw}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
+    if(j.ok){cfg.key=pw;try{sessionStorage.setItem('admKey',pw)}catch(e){}unlock();refresh();}else{$('#pwMsg').textContent='密碼錯誤'}
+  }).catch(function(){$('#pwMsg').textContent='無法連線，請稍後再試'});
+}
+$('#pwGo').onclick=tryPw;$('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryPw()});
+$('#lockDemo').onclick=function(){startDemo().then(unlock)};
+if(/[?&]demo=1/.test(location.search)){startDemo().then(unlock);}
+else if(cfg.key&&cfg.url){unlock();refresh();}
+else{$('main').classList.add('hide');$('#tabs').classList.add('hide');}
 setInterval(function(){if(!document.hidden&&!state.demo)refresh();},5000);
 })();
 </script>
