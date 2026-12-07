@@ -28,6 +28,8 @@ function handle_(p) {
       case 'checkin': return out_(checkin_(p));
       case 'undo': return out_(undo_(p));
       case 'companions': return out_(companions_(p));
+      case 'teacherRoster': return out_(teacherRoster_(p));
+      case 'teacherSubmit': return out_(teacherSubmit_(p));
       default: return out_({ ok: false, error: 'bad action' });
     }
   } catch (err) {
@@ -107,4 +109,70 @@ function companions_(p) {
     if (Number(ids[i][0]) === no) { sh.getRange(i + 2, 9).setValue(n); return { ok: true, n: n }; }
   }
   return { ok: false, error: 'not found' };
+}
+
+
+/* ================= 各區窗口：名冊確認 =================
+ * 一次性設定：在 Apps Script 編輯器選 setupTeacher → 執行（需授權），
+ * 會建立「師資連結」「師資回報」兩個分頁，每區產生一組不易猜的代碼與專屬連結。
+ * 改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
+ * 師資只能看到自己區的考生，回報只寫進「師資回報」，不會直接改動名冊。
+ */
+var TLINK = '師資連結', TREP = '師資回報';
+var TEACHER_PAGE = 'https://steven4dev.github.io/scripture-reading-exam/115/teacher/';
+
+function setupTeacher() {
+  var ss = SpreadsheetApp.getActive();
+  var areas = [];
+  roster_().forEach(function (p) { if (areas.indexOf(p.area) < 0) areas.push(p.area); });
+  var sh = ss.getSheetByName(TLINK) || ss.insertSheet(TLINK);
+  var old = {};
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (r) { old[r[0]] = r[1]; });
+  sh.clear();
+  sh.getRange(1, 1, 1, 5).setValues([['區域', '代碼', '專屬連結（傳給該區窗口）', '應回報人數', '最近回報時間']]).setFontWeight('bold');
+  var url = ScriptApp.getService().getUrl();
+  var rows = areas.map(function (a) {
+    var t = old[a] || Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+    var link = TEACHER_PAGE + '?u=' + encodeURIComponent(url) + '&a=' + encodeURIComponent(a) + '&t=' + t;
+    return [a, t, link, roster_().filter(function (p) { return p.area === a; }).length, ''];
+  });
+  sh.getRange(2, 1, rows.length, 5).setValues(rows);
+  sh.setColumnWidth(3, 420);
+  var rp = ss.getSheetByName(TREP) || ss.insertSheet(TREP);
+  if (rp.getLastRow() < 1) rp.getRange(1, 1, 1, 8).setValues([['時間', '區域', '流水號', '姓名', '欄位', '原值', '新值', '備註']]).setFontWeight('bold');
+}
+
+function teacherOk_(p) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(TLINK);
+  if (!sh || !p.area || !p.token) return -1;
+  var v = sh.getRange(2, 1, Math.max(1, sh.getLastRow() - 1), 2).getValues();
+  for (var i = 0; i < v.length; i++) if (v[i][0] === p.area && v[i][1] === p.token) return i + 2;
+  return -1;
+}
+
+function teacherRoster_(p) {
+  if (teacherOk_(p) < 0) return { ok: false, error: '連結無效，請向主辦單位索取新連結' };
+  var rows = roster_().filter(function (r) { return r.area === p.area; })
+    .map(function (r) { return { no: r.no, name: r.name, group: r.group, comp: r.comp, ident: r.ident }; });
+  return { ok: true, area: p.area, rows: rows };
+}
+
+function teacherSubmit_(p) {
+  var row = teacherOk_(p);
+  if (row < 0) return { ok: false, error: '連結無效' };
+  var ss = SpreadsheetApp.getActive(), rp = ss.getSheetByName(TREP), now = new Date();
+  var mine = {};
+  roster_().forEach(function (r) { if (r.area === p.area) mine[r.no] = r; });
+  var out = [];
+  (p.changes || []).forEach(function (c) {
+    var no = parseInt(c.no, 10), r = mine[no];
+    if (!r || ['姓名', '組別', '家屬人數'].indexOf(c.field) < 0) return;
+    out.push([now, p.area, ('000' + no).slice(-3), r.name, c.field, String(c.from == null ? '' : c.from).slice(0, 60), String(c.to == null ? '' : c.to).slice(0, 60), '']);
+  });
+  var note = String(p.note || '').slice(0, 500);
+  if (!out.length) out.push([now, p.area, '', '', p.allOk ? '全部正確' : '備註', '', '', note]);
+  else if (note) out.push([now, p.area, '', '', '備註', '', '', note]);
+  rp.getRange(rp.getLastRow() + 1, 1, out.length, 8).setValues(out);
+  ss.getSheetByName(TLINK).getRange(row, 5).setValue(now);
+  return { ok: true, saved: out.length };
 }
