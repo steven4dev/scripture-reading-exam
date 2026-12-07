@@ -30,6 +30,7 @@ function handle_(p) {
       case 'companions': return out_(companions_(p));
       case 'teacherRoster': return out_(teacherRoster_(p));
       case 'teacherSubmit': return out_(teacherSubmit_(p));
+      case 'reports': return out_(reports_(p));
       default: return out_({ ok: false, error: 'bad action' });
     }
   } catch (err) {
@@ -176,4 +177,25 @@ function teacherSubmit_(p) {
   rp.getRange(rp.getLastRow() + 1, 1, out.length, 8).setValues(out);
   ss.getSheetByName(TLINK).getRange(row, 5).setValue(now);
   return { ok: true, saved: out.length };
+}
+
+/* 管理頁：各區回報狀態（需管理密碼）。同一區以「最近一次送出」為準。 */
+function reports_(p) {
+  var vkey = PropertiesService.getScriptProperties().getProperty('VIEW_KEY');
+  if (!vkey || p.key !== vkey) return { ok: false, error: 'wrong password' };
+  var ss = SpreadsheetApp.getActive(), lk = ss.getSheetByName(TLINK), rp = ss.getSheetByName(TREP);
+  if (!lk) return { ok: true, areas: [], note: '尚未執行 setupTeacher' };
+  var areas = lk.getRange(2, 1, Math.max(1, lk.getLastRow() - 1), 5).getValues().filter(function (r) { return r[0] !== ''; });
+  var reps = rp && rp.getLastRow() > 1 ? rp.getRange(2, 1, rp.getLastRow() - 1, 8).getValues() : [];
+  var out = areas.map(function (a) {
+    var last = a[4] ? new Date(a[4]).getTime() : 0, items = [], note = '';
+    reps.forEach(function (r) {
+      if (r[1] !== a[0] || !last || Math.abs(new Date(r[0]).getTime() - last) > 1000) return;
+      if (r[4] === '備註') note = r[7];
+      else if (r[4] === '全部正確') { /* 無修改 */ }
+      else items.push({ no: r[2], name: r[3], field: r[4], from: r[5], to: r[6] });
+    });
+    return { area: a[0], total: a[3], last: last, status: !last ? 'none' : (items.length ? 'changed' : 'ok'), items: items, note: note };
+  });
+  return { ok: true, areas: out };
 }

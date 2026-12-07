@@ -58,7 +58,7 @@ textarea{width:100%;font-size:16px;padding:10px;border:2px solid var(--line);bor
 </style>
 </head>
 <body>
-<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.2 · 12/07 22:10</span></header>
+<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.3 · 12/07 22:30</span></header>
 <main id="app"><div class="card"><div class="hint">載入中…</div></div></main>
 <div class="bar hide" id="bar"><div class="in"><div class="hint" id="barHint"></div><button class="btn big ok" id="send"></button></div></div>
 <script>
@@ -125,7 +125,7 @@ $('#app').addEventListener('click',function(ev){
 });
 $('#send').onclick=function(){
   var btn=this,cs=changes();btn.disabled=true;btn.textContent='送出中…';
-  api({action:'teacherSubmit',allOk:cs.length===0,changes:cs,note:note}).then(function(){submitted=true;try{localStorage.removeItem(KEY)}catch(e){}ed={};render();})
+  api({action:'teacherSubmit',allOk:cs.length===0,changes:cs,note:note}).then(function(){submitted=true;save();render();})
   .catch(function(e){btn.disabled=false;render();alert('送出失敗：'+e.message+'\n請確認網路後再按一次。');});
 };
 $('#app').addEventListener('input',function(){});

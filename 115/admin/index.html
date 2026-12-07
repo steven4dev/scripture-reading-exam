@@ -124,13 +124,28 @@ header h1{white-space:nowrap;font-size:15px}
 .ver{font-size:10px}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{-webkit-user-select:none;user-select:none}
+
+.bdg{display:inline-block;min-width:20px;height:20px;line-height:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:12px;font-weight:800;text-align:center}
+.stat3{display:flex;gap:8px}.stat3 div{flex:1;background:#eef1f7;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:#556}.stat3 b{display:block;font-size:24px;color:var(--navy)}
+.rc{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.rh{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;width:100%;min-height:58px;padding:8px 14px;background:none;border:0;font-family:inherit;text-align:left;color:var(--txt);cursor:pointer}
+.rh .an{font-size:19px;font-weight:800;color:var(--navy)}.rh .as{font-size:13px;color:#667;display:block;font-weight:400}
+.pill{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.pill.none{background:#eceef3;color:#667}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.changed{background:var(--warnbg);color:var(--warn)}
+.rc.changed{border-color:#e6b800}
+.rb{padding:0 14px 12px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:2.6em 1fr;gap:4px 8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.it:last-child{border-bottom:0}.it .n{color:#778;font-size:13px}
+.it .df{grid-column:2;font-size:14px;color:#556}.it .df b{color:var(--warn)}.it .df s{color:#99a}
+.rn{margin-top:8px;padding:10px;border-radius:10px;background:#f7f9fc;font-size:14px;line-height:1.6}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.9 · 12/07 21:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.10 · 12/07 22:30</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
   <button data-t="miss" role="tab" aria-selected="false">未報到</button>
+  <button data-t="rep" role="tab" aria-selected="false">師資回報<span class="bdg hide" id="repBdg"></span></button>
 </nav>
 <div id="lock" class="card" style="max-width:420px;margin:24px auto">
   <h2>管理人員登入</h2>
@@ -151,6 +166,10 @@ button{-webkit-user-select:none;user-select:none}
   <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
   <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div id="byRoom"></div></div>
   <div class="card"><h2>各組（✓全到　◐部分到　○未到）</h2><div class="grid" id="byGroup"></div></div>
+</section>
+<section id="p-rep" class="hide">
+  <div class="card"><h2>各區師資回報</h2><div class="stat3" id="repStat"></div><div class="hint" style="margin-top:8px">以各區窗口最近一次送出的內容為準。核對後請由主辦單位更新名冊。</div></div>
+  <div id="repList"></div>
 </section>
 <section id="p-miss" class="hide">
   <div class="card">
@@ -212,7 +231,7 @@ function refresh(){
     state.scans={};j.scans.forEach(function(n){state.scans[n]=1});state.order=j.scans;
     setOnline(true,state.demo?'示範模式':'已連線');
     $('#upd').textContent='更新：'+new Date().toLocaleTimeString('zh-TW',{hour12:false})+'（每 5 秒自動）';
-    renderAll();
+    renderAll();loadRep();
   }).catch(function(e){setOnline(false,'離線：'+e.message);});
 }
 function groupBy(f){var m={};state.roster.forEach(function(p){var k=f(p);if(k==null)return;m[k]=m[k]||{t:0,a:0};m[k].t++;if(state.scans[p.no])m[k].a++;});return m;}
@@ -285,8 +304,37 @@ function renderMiss(){
   $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
 }
 function renderAll(){renderDash();renderMiss();}
+
+var repData=[],repOpen={};
+function demoReports(){var t=Date.now();return [
+ {area:'至善',total:31,last:t-3600e3,status:'changed',note:'林小明已確定不參加，另外漏列一位國小組三四年級的考生（姓名：王小安）。',items:[{no:'019',name:'徐家豪',field:'組別',from:'學齡前',to:'國中組'},{no:'007',name:'黃子瑜',field:'家屬人數',from:'2',to:'3'},{no:'004',name:'林朋宇',field:'姓名',from:'林朋宇',to:'林朋宇宇'}]},
+ {area:'德容',total:26,last:t-5400e3,status:'ok',note:'',items:[]},
+ {area:'天儲',total:26,last:t-7200e3,status:'changed',note:'',items:[{no:'044',name:'周欣妤',field:'家屬人數',from:'1',to:'0'}]},
+ {area:'天如',total:28,last:0,status:'none',note:'',items:[]},{area:'參健',total:24,last:0,status:'none',note:'',items:[]},
+ {area:'天選',total:23,last:t-900e3,status:'ok',note:'',items:[]},{area:'天隆',total:22,last:0,status:'none',note:'',items:[]},
+ {area:'天龍',total:20,last:0,status:'none',note:'',items:[]},{area:'天定',total:18,last:0,status:'none',note:'',items:[]}];}
+function fmtD(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+var ST={none:'未回報',ok:'全部正確',changed:'有修改'};
+function renderRep(){
+  var n=function(s){return repData.filter(function(r){return r.status===s}).length},ch=repData.reduce(function(a,r){return a+r.items.length},0);
+  $('#repStat').innerHTML='<div><b>'+(n('ok')+n('changed'))+' / '+repData.length+'</b>已回報</div><div><b>'+n('none')+'</b>未回報</div><div><b>'+ch+'</b>待處理修改</div>';
+  var b=$('#repBdg');b.textContent=ch;b.classList.toggle('hide',!ch);
+  var order={changed:0,none:1,ok:2};
+  $('#repList').innerHTML=repData.slice().sort(function(x,y){return order[x.status]-order[y.status]}).map(function(r){
+    var o=!!repOpen[r.area],can=r.items.length||r.note;
+    var sub=r.status==='none'?'尚未回報':'最近回報 '+fmtD(r.last)+(r.items.length?'　'+r.items.length+' 項修改':'');
+    var h='<div class="rc '+r.status+'"><button class="rh" data-a="'+esc(r.area)+'"><span class="an">'+esc(r.area)+'<span class="as">'+sub+'</span></span><span class="pill '+r.status+'">'+ST[r.status]+'</span></button>';
+    if(o&&can){h+='<div class="rb">'+r.items.map(function(i){return '<div class="it"><span class="n">'+esc(i.no)+'</span><span><b>'+esc(i.name)+'</b>　'+esc(i.field)+'</span><span class="df"><s>'+esc(i.from)+'</s> → <b>'+esc(i.to)+'</b></span></div>';}).join('')+(r.note?'<div class="rn"><b>備註：</b>'+esc(r.note)+'</div>':'')+'</div>';}
+    return h+'</div>';}).join('');
+}
+$('#repList').addEventListener('click',function(e){var b=e.target.closest('.rh');if(!b)return;var k=b.getAttribute('data-a');repOpen[k]=!repOpen[k];renderRep();});
+function loadRep(){
+  if(state.demo){repData=demoReports();renderRep();return Promise.resolve();}
+  if(!cfg.url||!cfg.key)return Promise.resolve();
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'reports',key:cfg.key}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(j.ok){repData=j.areas||[];renderRep();}}).catch(function(){});
+}
 function showTab(t){
-  ['dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  ['dash','miss','rep','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('#gear').classList.toggle('on',t==='cfg');
 }
