@@ -78,14 +78,19 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .ver{font-size:11px;opacity:.7;white-space:nowrap}
+#gear{width:44px;height:44px;margin:-6px -6px -6px 0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;opacity:.85}
+#gear:active{background:rgba(255,255,255,.15)}
+#gear.on{background:rgba(255,255,255,.2);opacity:1}
+header h1{white-space:nowrap;font-size:15px}
+#sync{white-space:nowrap;font-size:13px}
+.ver{font-size:10px}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.6 · 12/07 19:12</span></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.8 · 12/07 19:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">未報到</button>
-  <button data-t="cfg">設定</button>
 </nav>
 <main>
 <section id="p-scan">
@@ -304,11 +309,13 @@ function renderAll(){renderMiss();}
 function showTab(t){
   ['scan','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
+  $('#gear').classList.toggle('on',t==='cfg');
   if(t!=='scan')stopCam();
   if(t==='scan')setTimeout(function(){$('#no').focus()},50);
   if(t==='miss')refresh();
 }
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+$('#gear').onclick=function(){var open=!$('#p-cfg').classList.contains('hide');showTab(open?'scan':'cfg');};
 $('#go').onclick=submitInput;
 $('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitInput();}});
 $('#cam').onclick=function(){camStream?stopCam():startCam()};
