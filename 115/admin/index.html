@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>小狀元讀經會考 報到即時統計（管理）</title>
+<style>
+:root{--navy:#1f3864;--blue:#2f5597;--ok:#1e8e3e;--okbg:#e6f4ea;--warn:#b06000;--warnbg:#fef7e0;--bad:#c5221f;--badbg:#fce8e6;--line:#d9dee7;--bg:#f4f6fa;--txt:#1b2333}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+header h1{font-size:16px;margin:0;flex:1;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block;margin-right:4px}
+.dot.ok{background:#4cd964}.dot.off{background:#ff6b6b}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:44px;z-index:4}
+nav button{flex:1;padding:12px 4px;border:0;background:none;font-size:16px;font-weight:600;color:#667;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);border-color:var(--blue)}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],input[type=search],input[type=url],input[type=tel]{width:100%;font-size:22px;padding:12px;border:2px solid var(--line);border-radius:10px;outline:none}
+input:focus{border-color:var(--blue)}
+button.btn{font-size:18px;padding:12px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.btn.sec{background:#e8ecf4;color:var(--navy)}
+button.btn.red{background:var(--bad)}
+button.btn:disabled{opacity:.5}
+#scanBox{display:flex;gap:8px}
+#scanBox input{flex:1;font-size:28px;letter-spacing:2px}
+#result{min-height:170px;border-radius:14px;padding:16px;border:3px solid var(--line);background:#fff}
+#result.ok{background:var(--okbg);border-color:var(--ok)}
+#result.dup{background:var(--warnbg);border-color:var(--warn)}
+#result.bad{background:var(--badbg);border-color:var(--bad)}
+#result .st{font-size:20px;font-weight:700}
+#result .nm{font-size:44px;font-weight:800;margin:4px 0}
+#result .meta{font-size:20px;line-height:1.7}
+#result .no{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:20px;margin-right:8px}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:20px}
+.step button{width:48px;height:48px;font-size:26px;border-radius:10px;border:0;background:var(--navy);color:#fff}
+.step b{min-width:2ch;text-align:center;font-size:28px}
+video{width:100%;max-height:300px;background:#000;border-radius:10px;object-fit:cover}
+ul.rec{list-style:none;margin:0;padding:0}
+ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
+ul.rec .t{color:#778;font-size:14px;min-width:56px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:#e8ecf4;color:var(--navy)}
+.tag.dup{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.q{background:#eee;color:#555}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .k{font-size:14px;color:#667}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:#667}
+.bar{display:grid;grid-template-columns:5.5em 1fr 10em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.bar .tr{height:18px;background:#e8ecf4;border-radius:9px;overflow:hidden}
+.bar .fi{height:100%;background:var(--ok)}
+.bar .n{text-align:right;color:#556;font-variant-numeric:tabular-nums}
+h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.g{border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;border:1px solid var(--line);background:#fff}
+.g b{display:block;font-size:17px}
+.g.full{background:var(--okbg);border-color:var(--ok)}.g.part{background:var(--warnbg);border-color:#e6b800}.g.none{background:#fff}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f7;position:sticky;top:96px}
+.hide{display:none}
+.big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
+.hint{font-size:14px;color:#667}
+.cfgline{margin:10px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.g .sy{font-size:12px;display:block;margin-top:2px}
+.g.full .sy{color:var(--ok)}.g.part .sy{color:var(--warn)}.g.none .sy{color:#778}
+.tiles{grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.mode{background:var(--warnbg);color:var(--warn);font-weight:700;text-align:center;padding:6px;font-size:14px}
+.big header,.big nav{display:none}.big .tile .v{font-size:64px}.big .bar{font-size:22px}.big .g b{font-size:22px}
+.big #exitBig{display:block}#exitBig{display:none;position:fixed;right:12px;bottom:12px;z-index:9;opacity:.6}
+.bar .fi{min-width:3px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span></header>
+<div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
+<nav id="tabs" role="tablist">
+  <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
+  <button data-t="miss" role="tab" aria-selected="false">未報到</button>
+  <button data-t="cfg" role="tab" aria-selected="false">設定</button>
+</nav>
+<main>
+<section id="p-dash">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <span class="hint" id="upd">—</span>
+    <button class="btn sec" id="big">大螢幕模式</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card" style="margin-top:12px"><h2>最近報到</h2><ul class="rec" id="recent"></ul></div>
+  <div class="card"><h2>各區</h2><div id="byArea"></div></div>
+  <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
+  <div class="card"><h2>各考場</h2><div id="byRoom"></div></div>
+  <div class="card"><h2>各組（✓全到　◐部分到　○未到）</h2><div class="grid" id="byGroup"></div></div>
+</section>
+<section id="p-miss" class="hide">
+  <div class="card">
+    <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" aria-label="搜尋未報到" style="font-size:18px">
+    <div class="hint" id="missCount" style="margin-top:6px"></div>
+  </div>
+  <div class="card" style="overflow:auto">
+    <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
+  </div>
+</section>
+<section id="p-cfg" class="hide">
+  <div class="card">
+    <h2>連線設定（唯讀）</h2>
+    <label for="cfgUrl">Apps Script 網頁應用程式網址</label>
+    <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:16px">
+    <label for="cfgKey">唯讀密碼（VIEW_KEY）</label>
+    <input id="cfgKey" type="password" autocomplete="off" style="font-size:18px">
+    <div class="cfgline row">
+      <button class="btn" id="save">儲存並連線</button>
+      <button class="btn sec" id="demo">試玩（假資料）</button>
+      <button class="btn sec red" id="clear" style="color:#fff">清除設定</button>
+    </div>
+    <p class="hint">此頁只能檢視，無法報到或修改資料。網址與密碼只存在這支裝置的瀏覽器裡。</p>
+  </div>
+</section>
+</main>
+<button class="btn sec" id="exitBig">離開大螢幕</button>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var state={roster:[],byNo:{},scans:{},order:[],demo:false};
+var cfg={url:LS.get('admUrl')||'',key:LS.get('admKey')||''};
+var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
+var STAGES=['學齡前','國小','國中','高中'];
+var demoData=null;
+function makeDemo(){
+  var names=['王小明','李小華','陳安','林雅婷','張書豪','黃子瑜','吳承恩','周欣妤','徐家豪','蔡宜庭'];
+  var rooms=['一樓西一廂','一樓東三廂','二樓懷恩堂','二樓會議室','三樓西廂','三樓東廂','B1東一廂','B1東二廂'];
+  var ids=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'];
+  var r=[],s=[],i;
+  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:i%2?i%3:0});if(i%3!==0)s.push(i);}
+  return {roster:r,scans:s};
+}
+function api(){
+  if(state.demo) return Promise.resolve({ok:true,roster:demoData.roster,scans:demoData.scans});
+  if(!cfg.url||!cfg.key) return Promise.reject(new Error('尚未設定連線'));
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'roster',key:cfg.key}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'伺服器錯誤');return j;});
+}
+function setOnline(on,txt){document.querySelector('#sync .dot').className='dot '+(on?'ok':'off');$('#syncTxt').textContent=txt||(on?'已連線':'離線');}
+function two(n){return ('000'+n).slice(-3)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pct(a,t){return t?Math.round(a*1000/t)/10:0}
+function refresh(){
+  return api().then(function(j){
+    state.roster=j.roster;state.byNo={};j.roster.forEach(function(p){state.byNo[p.no]=p});
+    state.scans={};j.scans.forEach(function(n){state.scans[n]=1});state.order=j.scans;
+    setOnline(true,state.demo?'示範模式':'已連線');
+    $('#upd').textContent='更新：'+new Date().toLocaleTimeString('zh-TW',{hour12:false})+'（每 5 秒自動）';
+    renderAll();
+  }).catch(function(e){setOnline(false,'離線：'+e.message);});
+}
+function groupBy(f){var m={};state.roster.forEach(function(p){var k=f(p);if(k==null)return;m[k]=m[k]||{t:0,a:0};m[k].t++;if(state.scans[p.no])m[k].a++;});return m;}
+function bars(el,order,m){
+  $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k];
+    return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';}).join('');
+}
+function renderDash(){
+  var t=state.roster.length,a=0,compT=0,compI=0;
+  state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
+  $('#tiles').innerHTML=
+   '<div class="tile"><div class="k">考生已到</div><div class="v">'+a+'</div><div class="s">應到 '+t+'</div></div>'+
+   '<div class="tile"><div class="k">考生未到</div><div class="v">'+(t-a)+'</div></div>'+
+   '<div class="tile"><div class="k">報到率</div><div class="v">'+pct(a,t)+'%</div></div>'+
+   '<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>';
+  var rec=state.order.slice(-8).reverse();
+  $('#recent').innerHTML=rec.map(function(n){var p=state.byNo[n];return p?'<li><b>'+two(n)+'</b> '+esc(p.name)+'<span class="hint">　'+esc(p.area)+'｜第'+esc(p.group)+'組｜'+esc(p.room)+'</span></li>':'';}).join('')||'<li class="hint">尚無報到</li>';
+  var ar=groupBy(function(p){return p.area});bars('#byArea',AREAS.concat(Object.keys(ar).filter(function(k){return AREAS.indexOf(k)<0})),ar);
+  var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
+  var rm=groupBy(function(p){return p.room});bars('#byRoom',Object.keys(rm).sort(),rm);
+  var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
+  $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?'✓ 全到':(x.a>0?'◐ 部分':'○ 未到');return '<div class="g '+c+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span></div>';}).join('');
+}
+function renderMiss(){
+  var q=($('#q').value||'').trim();
+  var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
+  $('#missCount').textContent='未報到 '+list.length+' 人';
+  $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
+}
+function renderAll(){renderDash();renderMiss();}
+function showTab(t){
+  ['dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+$('#q').addEventListener('input',renderMiss);
+function bigOff(){document.body.classList.remove('big');if(document.fullscreenElement)document.exitFullscreen();}
+$('#big').onclick=function(){document.body.classList.add('big');if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});};
+$('#exitBig').onclick=bigOff;
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('big');});
+function startDemo(){state.demo=true;demoData=makeDemo();$('#modeBar').classList.remove('hide');return refresh();}
+$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();cfg.key=$('#cfgKey').value;LS.set('admUrl',cfg.url);LS.set('admKey',cfg.key);state.demo=false;$('#modeBar').classList.add('hide');refresh().then(function(){showTab('dash')});};
+$('#demo').onclick=function(){startDemo().then(function(){showTab('dash')});};
+$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('admUrl');LS.del('admKey');cfg={url:'',key:''};$('#cfgUrl').value='';$('#cfgKey').value='';};
+$('#cfgUrl').value=cfg.url;$('#cfgKey').value=cfg.key;
+if(/[?&]demo=1/.test(location.search)){startDemo();}
+else if(cfg.url&&cfg.key){refresh();}
+else{showTab('cfg');setOnline(false,'尚未設定');}
+setInterval(function(){if(!document.hidden&&!state.demo)refresh();},5000);
+})();
+</script>
+</body>
+</html>
