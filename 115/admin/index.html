@@ -116,14 +116,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .rp{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px 0}
 .rp .mem{padding-left:12px}
 .big .rp{display:none}
+#gear{width:44px;height:44px;margin:-6px -6px -6px 0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;opacity:.85}
+#gear:active{background:rgba(255,255,255,.15)}
+#gear.on{background:rgba(255,255,255,.2);opacity:1}
+header h1{white-space:nowrap;font-size:15px}
+#syncTxt{font-size:13px}
+.ver{font-size:10px}
 </style></head>
 <body>
-<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.5 · 12/07 19:20</span></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.7 · 12/07 19:25</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
   <button data-t="miss" role="tab" aria-selected="false">未報到</button>
-  <button data-t="cfg" role="tab" aria-selected="false">設定</button>
 </nav>
 <div id="lock" class="card" style="max-width:420px;margin:24px auto">
   <h2>管理人員登入</h2>
@@ -280,8 +285,10 @@ function renderAll(){renderDash();renderMiss();}
 function showTab(t){
   ['dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#gear').classList.toggle('on',t==='cfg');
 }
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+$('#gear').onclick=function(){var open=!$('#p-cfg').classList.contains('hide');showTab(open?'dash':'cfg');};
 $('#q').addEventListener('input',renderMiss);
 function bigOff(){document.body.classList.remove('big');if(document.fullscreenElement)document.exitFullscreen();}
 $('#big').onclick=function(){document.body.classList.add('big');if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});};
