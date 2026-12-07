@@ -2,13 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>小狀元讀經會考 報到系統</title>
 <style>
 :root{--navy:#1f3864;--blue:#2f5597;--ok:#1e8e3e;--okbg:#e6f4ea;--warn:#b06000;--warnbg:#fef7e0;--bad:#c5221f;--badbg:#fce8e6;--line:#d9dee7;--bg:#f4f6fa;--txt:#1b2333}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+html,body{touch-action:pan-x pan-y;margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
 header h1{font-size:16px;margin:0;flex:1;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block;margin-right:4px}
@@ -88,7 +88,7 @@ header h1{white-space:nowrap;font-size:15px}
 .ar{border-bottom:1px solid var(--line)}.ar:last-child{border-bottom:0}
 .arh{display:grid;grid-template-columns:1.2em 1fr auto;gap:8px;align-items:center;width:100%;min-height:52px;background:none;border:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;padding:4px 2px}
 .arh .cv{color:#778;transition:transform .15s}.arh.open .cv{transform:rotate(90deg)}
-.arh .n{font-size:15px;font-weight:600;color:var(--bad);white-space:nowrap}.arh .n.z{color:var(--ok)}
+.arh .n{font-size:15px;font-weight:600;color:#556;white-space:nowrap}.arh .n.z{color:var(--ok)}
 .gh{font-size:13px;font-weight:700;color:#667;background:#eef1f7;padding:4px 10px;border-radius:6px;margin:6px 0 2px}
 .pr{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 6px;background:none;border:0;border-bottom:1px solid var(--line);font-family:inherit;text-align:left;cursor:pointer;color:var(--txt)}
 .pr:active{background:#eef1f7}
@@ -102,13 +102,23 @@ header h1{white-space:nowrap;font-size:15px}
 #shClose{margin-left:auto;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#e8ecf4;color:var(--navy);font-weight:700;font-size:15px;margin-top:8px}
 #sheet #result{margin-top:4px}
 .confirm{width:100%;margin-top:14px;min-height:60px;font-size:22px}
+
+.goto{margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;text-align:center}
+.goto span{display:block;font-size:14px;opacity:.85}
+.goto b{display:block;font-size:34px;line-height:1.25;font-weight:800;letter-spacing:1px}
+.goto em{display:block;margin-top:4px;font-style:normal;font-size:16px;font-weight:700;color:#ffd666;letter-spacing:2px}
+
+.pr.done .no,.pr.done .nm{color:#9aa3b2}.pr.done .nm small{color:#aeb5c2}
+.pr .go.ok{display:flex;align-items:center;gap:4px;color:var(--ok);font-weight:700}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.10 · 12/07 20:20</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.15 · 12/07 21:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
-  <button data-t="miss">未報到</button>
+  <button data-t="miss">考生名冊</button>
 </nav>
 <main>
 <section id="p-scan">
@@ -130,7 +140,7 @@ header h1{white-space:nowrap;font-size:15px}
 
 <section id="p-miss" class="hide">
   <div class="card">
-    <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" style="font-size:18px">
+    <input id="q" type="search" placeholder="搜尋姓名／流水號／區域／考場" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
   </div>
   <div class="card" id="missList"></div>
@@ -155,6 +165,7 @@ header h1{white-space:nowrap;font-size:15px}
 <div id="sheetBg" class="hide"></div>
 <div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="報到"><div class="sh-top"><span class="sh-grab"></span><button id="shClose">關閉</button></div><div id="shBody"></div></div>
 <script>
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
@@ -230,8 +241,11 @@ function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
 function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function personHtml(p,label){
-  return '<div class="st">'+label+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
-  '<div class="meta">區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b><br>考場：<b>'+esc(p.room)+'</b>　對象：'+esc(p.ident)+'</div>'+
+  var ok=String(label).charAt(0)==='✓';
+  return '<div class="st">'+label+'</div>'+
+  (ok?'<div class="goto"><span>請前往考場</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'')+
+  '<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+  '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
   '<div class="step"><span class="sl">陪考家屬<small>應到 '+p.comp+' 位</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
   '<button class="btn red undo" id="undo">撤銷報到</button>';
 }
@@ -269,11 +283,11 @@ function checkin(raw){
     var pp=j.person||p;state.byNo[pp.no]=state.byNo[pp.no]||pp;pp=state.byNo[pp.no];state.scans[pp.no]=1;
     if(j.status==='dup'){showResult('dup',personHtml(pp,'⚠ 已報到過（重複掃碼）'));addRecent(pp,'重複','dup');beep(false);}
     else{showResult('ok',personHtml(pp,'✓ 報到成功'));addRecent(pp,'成功');beep(true);}
-    bindStep(pp);setOnline(true);renderAll();
+    bindStep(pp);applyPend(pp.no);setOnline(true);renderAll();
   }).catch(function(){
     if(!p){showResult('bad','<div class="st" style="color:var(--bad)">離線且尚未載入名單，請連線後再試</div>');return;}
     state.queue.push(item);saveQueue();
-    showResult('ok',personHtml(p,'✓ 已記錄（離線，待上傳）'));bindStep(p);addRecent(p,'離線','q');beep(true);setOnline(false,'離線，已暫存 '+state.queue.length+' 筆');renderAll();
+    showResult('ok',personHtml(p,'✓ 已記錄（離線，待上傳）'));bindStep(p);applyPend(p.no);addRecent(p,'離線','q');beep(true);setOnline(false,'離線，已暫存 '+state.queue.length+' 筆');renderAll();
   });
 }
 var actx=null;
@@ -315,40 +329,46 @@ function startCam(){
 
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
 var openA={};
+var CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 function renderMiss(){
   var q=($('#q').value||'').trim();
-  var all=state.roster.filter(function(p){return !state.scans[p.no]});
-  var list=all.filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
-  $('#missCount').textContent='未報到 '+list.length+' 人'+(q?'（搜尋結果）':'');
+  var list=state.roster.filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
+  var inN=state.roster.filter(function(p){return state.scans[p.no]}).length;
+  $('#missCount').textContent='已到 '+inN+' / '+state.roster.length+' 人'+(q?'　搜尋到 '+list.length+' 人':'');
   var areas=AREAS.slice();state.roster.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});
   var out='';
   areas.forEach(function(ar){
-    var tot=state.roster.filter(function(p){return p.area===ar}).length;if(!tot)return;
+    var all=state.roster.filter(function(p){return p.area===ar});if(!all.length)return;
     var ms=list.filter(function(p){return p.area===ar});if(q&&!ms.length)return;
+    var a=all.filter(function(p){return state.scans[p.no]}).length,full=a===all.length;
     var open=!!q||!!openA[ar];
-    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(ms.length?'':' z')+'">'+(ms.length?'未到 '+ms.length+' / '+tot:'全到')+'</span></button>';
-    if(open&&ms.length){
-      var gs={},go=[];ms.forEach(function(p){if(!gs[p.group]){gs[p.group]=[];go.push(p.group)}gs[p.group].push(p)});
-      go.sort(function(a,b){var na=parseInt(a,10),nb=parseInt(b,10);return(isNaN(na)||isNaN(nb))?(a<b?-1:1):na-nb});
-      go.forEach(function(g){out+='<div class="gh">'+(isNaN(parseInt(g,10))?esc(g):'第'+esc(g)+'組')+'</div>';
-        gs[g].sort(function(a,b){return a.no-b.no}).forEach(function(p){
-          out+='<button class="pr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+p.comp:'')+'</small></span><span class="go">報到 ›</span></button>';});});
+    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+all.length+'</span></button>';
+    if(open){
+      ms.sort(function(x,y){return x.no-y.no}).forEach(function(p){
+        var d=!!state.scans[p.no];
+        out+='<button class="pr'+(d?' done':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:'')+'</small></span>'+(d?'<span class="go ok">'+CHK+' 已報到</span>':'<span class="go">點我報到 ›</span>')+'</button>';});
     }
     out+='</div>';});
-  $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">全部都已報到</div>';
+  $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">沒有符合的考生</div>';
 }
 /* ---- 底部卡片：在未報到清單直接報到 ---- */
-var shHome=null;
+var shHome=null,pendCmp={};
+function applyPend(no){if(pendCmp[no]!=null){state.queue.push({action:'companions',no:no,n:pendCmp[no]});delete pendCmp[no];saveQueue();flush();}}
 function openSheet(no){
   var p=state.byNo[no];if(!p)return;
   var r=$('#result');if(!shHome){shHome=document.createComment('result-home');r.parentNode.insertBefore(shHome,r);}
   $('#shBody').appendChild(r);
+  if(state.scans[no]){showResult('ok',personHtml(p,'✓ 已報到'));bindStep(p);$('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');return;}
   showResult('','<div class="st" style="color:#556">確認報到？</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
     '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
+    (p.comp?'<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到</small></span><span class="sc"><button id="pcm" aria-label="減少一位">−</button><b id="pcn">0</b><button id="pcp" aria-label="增加一位">＋</button></span></div>':'')+
     '<button class="btn confirm" id="doCk">確認報到</button>');
+  var pn=0;
+  if(p.comp){var up=function(n){pn=Math.max(0,Math.min(20,n));$('#pcn').textContent=pn;};$('#pcm').onclick=function(){up(pn-1)};$('#pcp').onclick=function(){up(pn+1)};}
   $('#doCk').onclick=function(){
     if(state.scans[no])return;
     try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
+    p.compIn=pn;if(pn)pendCmp[no]=pn;
     showResult('ok',personHtml(p,'✓ 報到成功<small style="font-weight:400;color:#556">（傳送中…）</small>'));bindStep(p);
     checkin(String(no));
   };
