@@ -213,12 +213,12 @@ $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定
 $('#cfgUrl').value=cfg.url;
 function unlock(){$('#lock').classList.add('hide');$('main').classList.remove('hide');$('#tabs').classList.remove('hide');}
 function tryPw(){
-  var pw=$('#pw').value;$('#pwMsg').textContent='';
+  var pw=$('#pw').value.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');$('#pwMsg').textContent='';
   if(!pw)return;
   if(state.demo){unlock();return;}
   if(!cfg.url){$('#pwMsg').textContent='尚未設定連線網址（請用管理人員提供的連結開啟）';return;}
   fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'verify',key:pw}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
-    if(j.ok){cfg.key=pw;try{sessionStorage.setItem('admKey',pw)}catch(e){}unlock();refresh();}else{$('#pwMsg').textContent='密碼錯誤'}
+    if(j.ok){cfg.key=pw;try{sessionStorage.setItem('admKey',pw)}catch(e){}unlock();refresh();}else{$('#pwMsg').textContent='密碼錯誤（請確認輸入法為半形，或改用手機貼上）'}
   }).catch(function(){$('#pwMsg').textContent='無法連線，請稍後再試'});
 }
 $('#pwGo').onclick=tryPw;$('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryPw()});
