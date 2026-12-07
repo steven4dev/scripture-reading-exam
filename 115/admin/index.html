@@ -103,9 +103,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .cp{font-size:12px;color:#556;white-space:nowrap}.cp.low{color:var(--warn);font-weight:700}
 .big .chips,.big .sub,.big .hd .cv{display:none}
 .big .hd{cursor:default}
+
+.fl{display:grid;grid-template-columns:3.2em 1fr;gap:8px;align-items:stretch;margin-bottom:10px}
+.fl .lv{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--navy);border-radius:10px;font-size:15px}
+.fl .cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-family:inherit;cursor:pointer;min-height:76px;color:var(--txt)}
+.cell.open{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,85,151,.2)}
+.cell .rn{font-size:15px;font-weight:700}.cell .rc{font-size:20px;font-weight:800;color:var(--navy);margin-top:2px}.cell .rc small{font-size:13px;font-weight:400;color:#667}
+.cell .tr{height:8px;background:#e8ecf4;border-radius:4px;overflow:hidden;margin-top:6px}.cell .fi{height:100%;background:var(--ok)}
+.cell.full{background:var(--okbg);border-color:var(--ok)}.cell.none .rc{color:#778}
+.cell.empty{visibility:hidden}
+.rp{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px 0}
+.rp .mem{padding-left:12px}
+.big .rp{display:none}
 </style></head>
 <body>
-<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.4 · 12/07 19:10</span></header>
+<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.5 · 12/07 19:20</span></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -129,7 +142,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
   <div class="card" style="margin-top:12px"><h2>最近報到</h2><ul class="rec" id="recent"></ul></div>
   <div class="card"><h2>各區（點開看成員）</h2><div class="chips" id="flt" role="group" aria-label="成員篩選"><button data-f="all" class="on">全部</button><button data-f="miss">只看未到</button><button data-f="in">只看已到</button></div><div id="byArea"></div></div>
   <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
-  <div class="card"><h2>各考場</h2><div id="byRoom"></div></div>
+  <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div id="byRoom"></div></div>
   <div class="card"><h2>各組（✓全到　◐部分到　○未到）</h2><div class="grid" id="byGroup"></div></div>
 </section>
 <section id="p-miss" class="hide">
@@ -222,7 +235,25 @@ function renderTree(){
   $('#byArea').innerHTML=out;
 }
 $('#byArea').addEventListener('click',function(e){var b=e.target.closest('.hd');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k');openK[k]=!openK[k];renderTree();});
-$('#flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fltM=b.getAttribute('data-f');[].forEach.call($('#flt').children,function(c){c.classList.toggle('on',c===b)});renderTree();});
+$('#flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fltM=b.getAttribute('data-f');[].forEach.call($('#flt').children,function(c){c.classList.toggle('on',c===b)});renderTree();renderRooms();});
+
+var ROOMS=[['三樓',['三樓西廂','三樓東廂']],['二樓',['二樓會議室','二樓懷恩堂']],['一樓',['一樓西一廂','一樓東三廂']],['B1',['B1東一廂','B1東二廂']]];
+function renderRooms(){
+  var known={};ROOMS.forEach(function(f){f[1].forEach(function(r){known[r]=1})});
+  var other=[];state.roster.forEach(function(p){if(p.room&&!known[p.room]&&other.indexOf(p.room)<0)other.push(p.room)});
+  var fl=ROOMS.concat(other.length?[['其他',other]]:[]),out='';
+  fl.forEach(function(f){
+    var open=null,cells=f[1].map(function(r){
+      var ps=state.roster.filter(function(p){return p.room===r});
+      if(!ps.length)return '<div class="cell empty"></div>';
+      var a=ps.filter(function(p){return state.scans[p.no]}).length,k='r:'+r,o=!!openK[k];if(o)open=ps;
+      return '<button class="cell '+(a===ps.length?'full':(a?'':'none'))+(o?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+o+'"><div class="rn">'+esc(r.replace(/^(三樓|二樓|一樓|B1)/,''))+'</div><div class="rc">'+a+'<small> / '+ps.length+'</small></div><div class="tr"><div class="fi" style="width:'+pct(a,ps.length)+'%"></div></div></button>';}).join('');
+    var panel='';
+    if(open){var m=open.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});panel='<div class="rp">'+(m.map(memHtml).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
+    out+='<div class="fl"><div class="lv">'+esc(f[0])+'</div><div class="cells">'+cells+panel+'</div></div>';});
+  $('#byRoom').innerHTML=out;
+}
+$('#byRoom').addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k');openK[k]=!openK[k];renderRooms();});
 function renderDash(){
   var t=state.roster.length,a=0,compT=0,compI=0;
   state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
@@ -235,7 +266,7 @@ function renderDash(){
   $('#recent').innerHTML=rec.map(function(n){var p=state.byNo[n];return p?'<li><b>'+two(n)+'</b> '+esc(p.name)+'<span class="hint">　'+esc(p.area)+'｜第'+esc(p.group)+'組｜'+esc(p.room)+'</span></li>':'';}).join('')||'<li class="hint">尚無報到</li>';
   renderTree();
   var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
-  var rm=groupBy(function(p){return p.room});bars('#byRoom',Object.keys(rm).sort(),rm);
+  renderRooms();
   var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
   $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?'✓ 全到':(x.a>0?'◐ 部分':'○ 未到');return '<div class="g '+c+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span></div>';}).join('');
 }
