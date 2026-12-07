@@ -26,19 +26,26 @@ button.btn.sec{background:#e8ecf4;color:var(--navy)}
 button.btn.red,button.btn.sec.red{background:var(--bad);color:#fff}
 button.btn:disabled{opacity:.5}
 #scanBox{display:flex;gap:8px}
-#scanBox input{flex:1;font-size:28px;letter-spacing:2px}
-#result{min-height:170px;border-radius:14px;padding:16px;border:3px solid var(--line);background:#fff}
+#scanBox input{flex:1;min-width:0;font-size:28px;letter-spacing:2px}
+#scanBox .btn{min-width:84px;font-size:20px}
+#cam{width:100%;min-height:52px}
+#scanBox input:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(47,85,151,.25)}
+#result{min-height:120px;border-radius:14px;padding:16px;border:3px solid var(--line);background:#fff}
 #result.ok{background:var(--okbg);border-color:var(--ok)}
 #result.dup{background:var(--warnbg);border-color:var(--warn)}
 #result.bad{background:var(--badbg);border-color:var(--bad)}
 #result .st{font-size:20px;font-weight:700}
-#result .nm{font-size:44px;font-weight:800;margin:4px 0}
-#result .meta{font-size:20px;line-height:1.7}
+#result .nm{font-size:40px;font-weight:800;margin:6px 0 8px;line-height:1.15}
+#result .no{display:inline-block;vertical-align:middle;margin:0 10px 0 0!important;font-size:18px!important}
+#result .meta{font-size:17px;line-height:1.8;color:#334}
 #result .no{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:20px;margin-right:8px}
-.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:20px;flex-wrap:wrap}
-.step .undo{width:100%;margin-top:6px}
-.step button:not(.btn){width:48px;height:48px;font-size:26px;border-radius:10px;border:0;background:var(--navy);color:#fff}
-.step b{min-width:2ch;text-align:center;font-size:28px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px;background:rgba(255,255,255,.7);border-radius:12px;font-size:18px;font-weight:600}
+.step .sl small{display:block;font-size:13px;font-weight:400;color:#556}
+.step .sc{display:flex;align-items:center;gap:4px}
+.step button{width:52px;height:52px;font-size:28px;line-height:1;border-radius:12px;border:0;background:var(--navy);color:#fff;touch-action:manipulation}
+.step button:active{transform:scale(.95)}
+.step b{min-width:2.2ch;text-align:center;font-size:32px}
+.undo{width:100%;margin-top:10px;min-height:48px;font-size:16px!important}
 video{width:100%;max-height:300px;background:#000;border-radius:10px;object-fit:cover}
 ul.rec{list-style:none;margin:0;padding:0}
 ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
@@ -70,10 +77,11 @@ td{white-space:nowrap}
 label{font-weight:600;display:block;margin:10px 0 4px}
 button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ver{font-size:11px;opacity:.7;white-space:nowrap}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.3 · 12/07 18:45</span></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">未報到</button>
@@ -86,13 +94,11 @@ button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px so
       <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="流水號" aria-label="流水號">
       <button class="btn" id="go">報到</button>
     </div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sec" id="cam">開啟相機掃碼</button>
-      <span class="hint">掃碼槍直接掃；手機可用相機。</span>
-    </div>
+    <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
+      <div class="hint" style="margin-top:6px;text-align:center">掃碼槍可直接掃；手機請用相機。</div></div>
     <video id="vid" class="hide" playsinline muted></video>
   </div>
-  <div id="result"><div class="st" style="color:#778">等待掃碼…</div></div>
+  <div id="result"><div class="st" style="color:#778;text-align:center;padding-top:30px">請掃描名牌 QR，或輸入流水號</div></div>
   <div class="card" style="margin-top:12px">
     <h2>最近報到</h2>
     <ul class="rec" id="recent"></ul>
@@ -203,7 +209,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function personHtml(p,label){
   return '<div class="st">'+label+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta">區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b><br>考場：<b>'+esc(p.room)+'</b>　對象：'+esc(p.ident)+'</div>'+
-  '<div class="step">陪考家屬（應到 '+p.comp+'）　<button id="cm" aria-label="減">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="加">＋</button><button class="btn sec undo" id="undo" style="font-size:16px;min-height:48px;width:100%;height:auto">撤銷報到</button></div>';
+  '<div class="step"><span class="sl">陪考家屬<small>應到 '+p.comp+' 位</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
+  '<button class="btn sec undo" id="undo">撤銷報到</button>';
 }
 function bindStep(p){
   var set=function(n){n=Math.max(0,Math.min(20,n));p.compIn=n;$('#cn').textContent=n;state.queue.push({action:'companions',no:p.no,n:n});saveQueue();flush();renderAll();};
