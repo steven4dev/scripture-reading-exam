@@ -84,10 +84,28 @@ button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px so
 header h1{white-space:nowrap;font-size:15px}
 #sync{white-space:nowrap;font-size:13px}
 .ver{font-size:10px}
+
+.ar{border-bottom:1px solid var(--line)}.ar:last-child{border-bottom:0}
+.arh{display:grid;grid-template-columns:1.2em 1fr auto;gap:8px;align-items:center;width:100%;min-height:52px;background:none;border:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;padding:4px 2px}
+.arh .cv{color:#778;transition:transform .15s}.arh.open .cv{transform:rotate(90deg)}
+.arh .n{font-size:15px;font-weight:600;color:var(--bad);white-space:nowrap}.arh .n.z{color:var(--ok)}
+.gh{font-size:13px;font-weight:700;color:#667;background:#eef1f7;padding:4px 10px;border-radius:6px;margin:6px 0 2px}
+.pr{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 6px;background:none;border:0;border-bottom:1px solid var(--line);font-family:inherit;text-align:left;cursor:pointer;color:var(--txt)}
+.pr:active{background:#eef1f7}
+.pr .no{color:#778;font-size:14px;min-width:2.6em;font-variant-numeric:tabular-nums}
+.pr .nm{flex:1;min-width:0;font-size:18px;font-weight:600}.pr .nm small{display:block;font-size:12px;font-weight:400;color:#778}
+.pr .go{font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+#sheetBg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:20}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
+.sh-top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px}
+.sh-grab{width:40px;height:5px;border-radius:3px;background:#c9cfdb;display:block;margin-left:calc(50% - 20px);position:absolute;top:6px}
+#shClose{margin-left:auto;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#e8ecf4;color:var(--navy);font-weight:700;font-size:15px;margin-top:8px}
+#sheet #result{margin-top:4px}
+.confirm{width:100%;margin-top:14px;min-height:60px;font-size:22px}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.8 · 12/07 19:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.9 · 12/07 19:50</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">未報到</button>
@@ -115,9 +133,7 @@ header h1{white-space:nowrap;font-size:15px}
     <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
   </div>
-  <div class="card tw">
-    <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
-  </div>
+  <div class="card" id="missList"></div>
 </section>
 
 <section id="p-cfg" class="hide">
@@ -136,6 +152,8 @@ header h1{white-space:nowrap;font-size:15px}
 </section>
 </main>
 
+<div id="sheetBg" class="hide"></div>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="報到"><div class="sh-top"><span class="sh-grab"></span><button id="shClose">關閉</button></div><div id="shBody"></div></div>
 <script>
 (function(){
 'use strict';
@@ -296,13 +314,50 @@ function startCam(){
 }
 
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
+var openA={};
 function renderMiss(){
   var q=($('#q').value||'').trim();
-  var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){
-    if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
-  $('#missCount').textContent='未報到 '+list.length+' 人';
-  $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
+  var all=state.roster.filter(function(p){return !state.scans[p.no]});
+  var list=all.filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
+  $('#missCount').textContent='未報到 '+list.length+' 人'+(q?'（搜尋結果）':'');
+  var areas=AREAS.slice();state.roster.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});
+  var out='';
+  areas.forEach(function(ar){
+    var tot=state.roster.filter(function(p){return p.area===ar}).length;if(!tot)return;
+    var ms=list.filter(function(p){return p.area===ar});if(q&&!ms.length)return;
+    var open=!!q||!!openA[ar];
+    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(ms.length?'':' z')+'">'+(ms.length?'未到 '+ms.length+' / '+tot:'全到')+'</span></button>';
+    if(open&&ms.length){
+      var gs={},go=[];ms.forEach(function(p){if(!gs[p.group]){gs[p.group]=[];go.push(p.group)}gs[p.group].push(p)});
+      go.sort(function(a,b){var na=parseInt(a,10),nb=parseInt(b,10);return(isNaN(na)||isNaN(nb))?(a<b?-1:1):na-nb});
+      go.forEach(function(g){out+='<div class="gh">'+(isNaN(parseInt(g,10))?esc(g):'第'+esc(g)+'組')+'</div>';
+        gs[g].sort(function(a,b){return a.no-b.no}).forEach(function(p){
+          out+='<button class="pr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+p.comp:'')+'</small></span><span class="go">報到 ›</span></button>';});});
+    }
+    out+='</div>';});
+  $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">全部都已報到</div>';
 }
+/* ---- 底部卡片：在未報到清單直接報到 ---- */
+var shHome=null;
+function openSheet(no){
+  var p=state.byNo[no];if(!p)return;
+  var r=$('#result');if(!shHome){shHome=document.createComment('result-home');r.parentNode.insertBefore(shHome,r);}
+  $('#shBody').appendChild(r);
+  showResult('','<div class="st" style="color:#556">確認報到？</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+    '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
+    '<button class="btn confirm" id="doCk">確認報到</button>');
+  $('#doCk').onclick=function(){checkin(String(no));};
+  $('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');
+}
+function closeSheet(){
+  if(shHome&&shHome.parentNode){shHome.parentNode.insertBefore($('#result'),shHome.nextSibling);}
+  $('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');renderMiss();
+}
+$('#missList').addEventListener('click',function(e){
+  var h=e.target.closest('.arh');if(h){var a=h.getAttribute('data-a');openA[a]=!openA[a];renderMiss();return;}
+  var b=e.target.closest('.pr');if(b)openSheet(parseInt(b.getAttribute('data-no'),10));
+});
+$('#shClose').onclick=closeSheet;$('#sheetBg').onclick=closeSheet;
 function renderAll(){renderMiss();}
 
 /* ---------- 分頁、設定 ---------- */
