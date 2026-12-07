@@ -58,7 +58,10 @@ h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
 .g.full{background:var(--okbg);border-color:var(--ok)}.g.part{background:var(--warnbg);border-color:#e6b800}.g.none{background:#fff}
 table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{background:#eef1f7;position:sticky;top:96px}
+th{background:#eef1f7;white-space:nowrap;font-size:15px}
+td{white-space:nowrap}
+.tw{overflow:auto;max-height:70vh}
+.tw th{position:sticky;top:0;z-index:1}
 .hide{display:none}
 .big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
 .hint{font-size:14px;color:#667}
@@ -108,7 +111,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
     <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" aria-label="搜尋未報到" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
   </div>
-  <div class="card" style="overflow:auto">
+  <div class="card tw">
     <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
   </div>
 </section>
