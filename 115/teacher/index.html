@@ -50,12 +50,15 @@ textarea{width:100%;font-size:16px;padding:10px;border:2px solid var(--line);bor
 .done{text-align:center;padding:30px 14px}
 .done .big{font-size:56px;color:var(--ok)}
 .done h2{color:var(--ok);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border:2px solid var(--line);background:#fff;border-radius:99px;font-size:15px;font-weight:600;font-family:inherit;color:#556}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .err{color:var(--bad);text-align:center;padding:30px 10px;font-size:17px;line-height:1.7}
 .hide{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.0 · 12/07 21:40</span></header>
+<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.1 · 12/07 21:55</span></header>
 <main id="app"><div class="card"><div class="hint">載入中…</div></div></main>
 <div class="bar hide" id="bar"><div class="in"><div class="hint" id="barHint"></div><button class="btn big ok" id="send"></button></div></div>
 <script>
@@ -76,24 +79,26 @@ function api(payload){
   return fetch(U,{method:'POST',body:JSON.stringify(payload),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'伺服器錯誤');return j});
 }
 function demoRows(){var n=['林子妍','林朋宇','黃子瑜','陳安','吳承恩','張書豪','徐家豪','王小明','李小華','蔡宜庭','周欣妤','曾晨'],id=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'],r=[];
-  for(var i=0;i<12;i++)r.push({no:i*3+1,name:n[i],group:String(Math.floor(i/3)+1),comp:i%3,ident:id[i%6]});return r;}
-function eff(r){var e=ed[r.no]||{};return{name:e.name!=null?e.name:r.name,group:e.group!=null?e.group:r.group,comp:e.comp!=null?e.comp:r.comp}}
+  for(var i=0;i<12;i++)r.push({no:i*3+1,name:n[i],comp:i%3,ident:id[i%6]});return r;}
+var ORDER=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'];
+function opts(){var o=ORDER.slice();rows.forEach(function(r){if(o.indexOf(r.ident)<0)o.push(r.ident)});return o}
+function eff(r){var e=ed[r.no]||{};return{name:e.name!=null?e.name:r.name,group:e.group!=null?e.group:r.ident,comp:e.comp!=null?e.comp:r.comp}}
 function changes(){var out=[];rows.forEach(function(r){var e=ed[r.no];if(!e)return;
   if(e.name!=null&&e.name!==r.name)out.push({no:r.no,field:'姓名',from:r.name,to:e.name});
-  if(e.group!=null&&String(e.group)!==String(r.group))out.push({no:r.no,field:'組別',from:r.group,to:e.group});
+  if(e.group!=null&&e.group!==r.ident)out.push({no:r.no,field:'組別',from:r.ident,to:e.group});
   if(e.comp!=null&&e.comp!==r.comp)out.push({no:r.no,field:'家屬人數',from:r.comp,to:e.comp});});return out;}
 function modifiedNos(){var s={};changes().forEach(function(c){s[c.no]=1});return s}
 function render(){
   if(submitted){$('#bar').classList.add('hide');$('#app').innerHTML='<div class="card done"><div class="big">✓</div><h2>已送出，謝謝您！</h2><p>主辦單位已收到 '+esc(AREA||'至善')+' 的回報。<br>如果還有要更正的，可以再修改後重新送出。</p><button class="btn sec" id="again">再修改</button></div>';$('#again').onclick=function(){submitted=false;render()};return;}
   var mod=modifiedNos(),nc=changes().length,gs={},go=[];
   rows.forEach(function(r){var g=eff(r).group;if(!gs[g]){gs[g]=[];go.push(g)}gs[g].push(r)});
-  go.sort(function(a,b){var x=parseInt(a,10),y=parseInt(b,10);return(isNaN(x)||isNaN(y))?(a<b?-1:1):x-y});
+  var oo=opts();go.sort(function(a,b){return oo.indexOf(a)-oo.indexOf(b)});
   var h='<div class="card intro"><h2>'+esc(AREA||'至善')+'　名冊確認</h2><p>請核對每位考生的<b>姓名</b>、<b>組別</b>、<b>家屬人數</b>。</p><p>全部正確，直接按最下方綠色按鈕就好；有錯的才點「有誤」修改。</p><div class="stat"><div><b>'+rows.length+'</b>考生</div><div><b>'+rows.reduce(function(a,r){return a+eff(r).comp},0)+'</b>家屬</div><div><b>'+Object.keys(mod).length+'</b>已修改</div></div></div><div class="card">';
-  go.forEach(function(g){h+='<div class="gh">'+(isNaN(parseInt(g,10))?esc(g):'第'+esc(g)+'組')+'</div>';
+  go.forEach(function(g){h+='<div class="gh">'+esc(g)+'　'+gs[g].length+' 位</div>';
     gs[g].sort(function(a,b){return a.no-b.no}).forEach(function(r){
       var e=eff(r),m=!!mod[r.no],op=openNo===r.no;
-      h+='<div class="row"><div class="line"><span class="no">'+two(r.no)+'</span><span class="nm">'+esc(e.name)+'<small>'+esc(r.ident)+'｜家屬 '+e.comp+'</small></span>'+(m?'<span class="tag">已修改</span>':'')+'<button class="btn sec" data-e="'+r.no+'">'+(op?'收合':'有誤')+'</button></div>';
-      if(op)h+='<div class="edit"><label>姓名</label><input type="text" id="en" value="'+esc(e.name)+'" autocomplete="off"><label>組別</label><input type="text" id="eg" value="'+esc(e.group)+'" inputmode="numeric" autocomplete="off"><label>家屬人數</label><div class="stp"><button id="em" aria-label="減少">−</button><b id="ec">'+e.comp+'</b><button id="ep" aria-label="增加">＋</button></div><div class="acts"><button class="btn sec" data-r="'+r.no+'">還原</button><button class="btn pri" data-d="'+r.no+'">完成</button></div></div>';
+      h+='<div class="row"><div class="line"><span class="no">'+two(r.no)+'</span><span class="nm">'+esc(e.name)+'<small>'+esc(e.group)+'｜家屬 '+e.comp+'</small></span>'+(m?'<span class="tag">已修改</span>':'')+'<button class="btn sec" data-e="'+r.no+'">'+(op?'收合':'有誤')+'</button></div>';
+      if(op)h+='<div class="edit"><label>姓名</label><input type="text" id="en" value="'+esc(e.name)+'" autocomplete="off"><label>組別</label><div class="chips" id="eg">'+opts().map(function(o){return '<button type="button" class="chip'+(o===e.group?' on':'')+'" data-g="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div><label>家屬人數</label><div class="stp"><button id="em" aria-label="減少">−</button><b id="ec">'+e.comp+'</b><button id="ep" aria-label="增加">＋</button></div><div class="acts"><button class="btn sec" data-r="'+r.no+'">還原</button><button class="btn pri" data-d="'+r.no+'">完成</button></div></div>';
       h+='</div>';});});
   h+='</div><div class="card"><label for="note" style="font-weight:700;display:block;margin-bottom:6px">其他備註（選填）</label><textarea id="note" placeholder="例如：名單漏了誰、某位不參加、其他需要說明的事">'+esc(note)+'</textarea></div>';
   $('#app').innerHTML=h;
@@ -108,11 +113,12 @@ $('#app').addEventListener('click',function(ev){
   if(b.dataset.e){var n=parseInt(b.dataset.e,10);openNo=openNo===n?null:n;render();return;}
   if(b.dataset.r){delete ed[parseInt(b.dataset.r,10)];save();render();return;}
   if(b.dataset.d){var no=parseInt(b.dataset.d,10),r=rows.filter(function(x){return x.no===no})[0],e=ed[no]||{};
-    var nm=$('#en').value.trim(),gp=$('#eg').value.trim(),cp=parseInt($('#ec').textContent,10)||0;
+    var nm=$('#en').value.trim(),gp=($('#eg .chip.on')||{dataset:{g:r.ident}}).dataset.g,cp=parseInt($('#ec').textContent,10)||0;
     if(!nm){alert('姓名不能空白');return;}
-    e.name=nm!==r.name?nm:null;e.group=gp!==String(r.group)?gp:null;e.comp=cp!==r.comp?cp:null;
+    e.name=nm!==r.name?nm:null;e.group=gp!==r.ident?gp:null;e.comp=cp!==r.comp?cp:null;
     if(e.name==null&&e.group==null&&e.comp==null)delete ed[no];else ed[no]=e;
     openNo=null;save();render();return;}
+  if(b.dataset.g!=null){[].forEach.call($('#eg').children,function(c){c.classList.toggle('on',c===b)});return;}
   if(b.id==='em'||b.id==='ep'){var c=parseInt($('#ec').textContent,10)||0;c=Math.max(0,Math.min(20,c+(b.id==='ep'?1:-1)));$('#ec').textContent=c;}
 });
 $('#send').onclick=function(){

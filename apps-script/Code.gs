@@ -153,7 +153,7 @@ function teacherOk_(p) {
 function teacherRoster_(p) {
   if (teacherOk_(p) < 0) return { ok: false, error: '連結無效，請向主辦單位索取新連結' };
   var rows = roster_().filter(function (r) { return r.area === p.area; })
-    .map(function (r) { return { no: r.no, name: r.name, group: r.group, comp: r.comp, ident: r.ident }; });
+    .map(function (r) { return { no: r.no, name: r.name, comp: r.comp, ident: r.ident }; });
   return { ok: true, area: p.area, rows: rows };
 }
 
@@ -164,6 +164,7 @@ function teacherSubmit_(p) {
   var mine = {};
   roster_().forEach(function (r) { if (r.area === p.area) mine[r.no] = r; });
   var out = [];
+  // 「組別」＝學齡組（學齡前／國小組…／國中組／高中組），對應名冊的「對象」欄
   (p.changes || []).forEach(function (c) {
     var no = parseInt(c.no, 10), r = mine[no];
     if (!r || ['姓名', '組別', '家屬人數'].indexOf(c.field) < 0) return;
