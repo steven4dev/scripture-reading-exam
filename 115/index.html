@@ -47,7 +47,7 @@ ul.rec .t{color:#778;font-size:14px;min-width:56px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
 .tile .k{font-size:14px;color:#667}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:#667}
-.bar{display:grid;grid-template-columns:7em 1fr 8em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 10em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
 .bar .tr{height:18px;background:#e8ecf4;border-radius:9px;overflow:hidden}
 .bar .fi{height:100%;background:var(--ok)}
 .bar .n{text-align:right;color:#556;font-variant-numeric:tabular-nums}
@@ -70,7 +70,6 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 <header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span></header>
 <nav id="tabs">
   <button data-t="scan" class="on">報到</button>
-  <button data-t="dash">儀表板</button>
   <button data-t="miss">未報到</button>
   <button data-t="cfg">設定</button>
 </nav>
@@ -92,18 +91,6 @@ label{font-weight:600;display:block;margin:10px 0 4px}
     <h2>最近報到</h2>
     <ul class="rec" id="recent"></ul>
   </div>
-</section>
-
-<section id="p-dash" class="hide">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px">
-    <span class="hint" id="upd">—</span>
-    <button class="btn sec" id="big">大螢幕模式</button>
-  </div>
-  <div class="tiles" id="tiles"></div>
-  <div class="card" style="margin-top:12px"><h2>各區</h2><div id="byArea"></div></div>
-  <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
-  <div class="card"><h2>各考場</h2><div id="byRoom"></div></div>
-  <div class="card"><h2>各組（綠＝全到、黃＝部分到）</h2><div class="grid" id="byGroup"></div></div>
 </section>
 
 <section id="p-miss" class="hide">
@@ -182,7 +169,7 @@ function api(payload){
 
 /* ---------- 狀態 ---------- */
 function setOnline(on,txt){
-  state.online=on;
+  state.online=on;if(state.demo&&on)txt='試玩模式';
   document.querySelector('#sync .dot').className='dot '+(on?'ok':'off');
   $('#syncTxt').textContent=txt||(on?'已連線':'離線');
 }
@@ -194,7 +181,7 @@ function applyRoster(j){
   state.scans=s;
 }
 function refresh(){
-  return api({action:'roster'}).then(function(j){applyRoster(j);setOnline(true);$('#upd').textContent='更新：'+new Date().toLocaleTimeString('zh-TW',{hour12:false});renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});
+  return api({action:'roster'}).then(function(j){applyRoster(j);setOnline(true);renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});
 }
 function saveQueue(){LS.set('queue',JSON.stringify(state.queue));$('#queueInfo').textContent=state.queue.length+' 筆';}
 function flush(){
@@ -292,28 +279,7 @@ function startCam(){
   }).catch(function(){alert('無法開啟相機，請允許相機權限');});
 }
 
-/* ---------- 儀表板 ---------- */
-function groupBy(keyf){
-  var m={};state.roster.forEach(function(p){var k=keyf(p);if(k==null)return;m[k]=m[k]||{t:0,a:0};m[k].t++;if(state.scans[p.no])m[k].a++;});return m;
-}
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
-function bars(el,order,m){
-  $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k];
-    return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n">'+x.a+' / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';}).join('');
-}
-function renderDash(){
-  var t=state.roster.length,a=0,compT=0,compI=0;
-  state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
-  $('#tiles').innerHTML=
-   '<div class="tile"><div class="k">考生已到</div><div class="v">'+a+'</div><div class="s">應到 '+t+'　未到 '+(t-a)+'</div></div>'+
-   '<div class="tile"><div class="k">報到率</div><div class="v">'+pct(a,t)+'%</div></div>'+
-   '<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>';
-  var ar=groupBy(function(p){return p.area});bars('#byArea',AREAS.concat(Object.keys(ar).filter(function(k){return AREAS.indexOf(k)<0})),ar);
-  var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
-  var rm=groupBy(function(p){return p.room});bars('#byRoom',Object.keys(rm).sort(),rm);
-  var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
-  $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],c=x.a===x.t?'full':(x.a>0?'part':'none');return '<div class="g '+c+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b></div>';}).join('');
-}
 function renderMiss(){
   var q=($('#q').value||'').trim();
   var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){
@@ -321,22 +287,21 @@ function renderMiss(){
   $('#missCount').textContent='未報到 '+list.length+' 人';
   $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
 }
-function renderAll(){renderDash();renderMiss();}
+function renderAll(){renderMiss();}
 
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){
-  ['scan','dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  ['scan','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
   if(t!=='scan')stopCam();
   if(t==='scan')setTimeout(function(){$('#no').focus()},50);
-  if(t==='dash'||t==='miss')refresh();
+  if(t==='miss')refresh();
 }
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
 $('#go').onclick=submitInput;
 $('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitInput();}});
 $('#cam').onclick=function(){camStream?stopCam():startCam()};
 $('#q').addEventListener('input',renderMiss);
-$('#big').onclick=function(){document.body.classList.toggle('big');if(document.documentElement.requestFullscreen&&document.body.classList.contains('big'))document.documentElement.requestFullscreen().catch(function(){});};
 $('#save').onclick=function(){
   cfg.url=$('#cfgUrl').value.trim();cfg.key=$('#cfgKey').value;LS.set('cfgUrl',cfg.url);LS.set('cfgKey',cfg.key);state.demo=false;
   refresh().then(function(){showTab('scan')});
