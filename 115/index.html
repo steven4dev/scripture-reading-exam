@@ -108,14 +108,12 @@ label{font-weight:600;display:block;margin:10px 0 4px}
     <h2>連線設定</h2>
     <label for="cfgUrl">Apps Script 網頁應用程式網址</label>
     <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:16px">
-    <label for="cfgKey">存取密碼（KEY）</label>
-    <input id="cfgKey" type="password" autocomplete="off" style="font-size:18px">
     <div class="cfgline row">
       <button class="btn" id="save">儲存並連線</button>
       <button class="btn sec" id="demo">試玩（假資料）</button>
       <button class="btn sec red" id="clear">清除設定</button>
     </div>
-    <p class="hint">網址與密碼只存在這支裝置的瀏覽器裡，不會上傳。考生名單不在本網站，而是從你的 Google 試算表讀取。</p>
+    <p class="hint">網址只存在這支裝置的瀏覽器裡，不會上傳。考生名單不在本網站，而是從你的 Google 試算表讀取。</p>
   </div>
   <div class="card"><h2>待上傳的離線紀錄</h2><div id="queueInfo" class="hint">0 筆</div></div>
 </section>
@@ -127,7 +125,8 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var state={roster:[],byNo:{},scans:{},recent:[],cur:null,demo:false,online:false,queue:[]};
-var cfg={url:LS.get('cfgUrl')||'',key:LS.get('cfgKey')||''};
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}catch(e){}}})();
+var cfg={url:LS.get('cfgUrl')||''};
 try{state.queue=JSON.parse(LS.get('queue')||'[]')}catch(e){state.queue=[]}
 var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
 var STAGES=['學齡前','國小','國中','高中'];
@@ -160,8 +159,7 @@ function api(payload){
       },120);
     });
   }
-  if(!cfg.url||!cfg.key) return Promise.reject(new Error('尚未設定連線'));
-  payload.key=cfg.key;
+  if(!cfg.url) return Promise.reject(new Error('尚未設定連線'));
   return fetch(cfg.url,{method:'POST',body:JSON.stringify(payload),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok) throw new Error(j.error||'伺服器錯誤');return j;
   });
@@ -303,16 +301,16 @@ $('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDef
 $('#cam').onclick=function(){camStream?stopCam():startCam()};
 $('#q').addEventListener('input',renderMiss);
 $('#save').onclick=function(){
-  cfg.url=$('#cfgUrl').value.trim();cfg.key=$('#cfgKey').value;LS.set('cfgUrl',cfg.url);LS.set('cfgKey',cfg.key);state.demo=false;
+  cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);state.demo=false;
   refresh().then(function(){showTab('scan')});
 };
 $('#demo').onclick=function(){state.demo=true;demoData=makeDemo();state.queue=[];saveQueue();setOnline(true,'試玩模式');refresh().then(function(){setOnline(true,'試玩模式');showTab('scan')});};
-$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('cfgUrl');LS.del('cfgKey');cfg={url:'',key:''};$('#cfgUrl').value='';$('#cfgKey').value='';};
+$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('cfgUrl');cfg={url:''};$('#cfgUrl').value='';};
 
 /* ---------- 啟動 ---------- */
-$('#cfgUrl').value=cfg.url;$('#cfgKey').value=cfg.key;saveQueue();renderRecent();
+$('#cfgUrl').value=cfg.url;saveQueue();renderRecent();
 if(/[?&]demo=1/.test(location.search)){state.demo=true;demoData=makeDemo();setOnline(true,'試玩模式');refresh().then(function(){showTab('scan')});}
-else if(cfg.url&&cfg.key){refresh();showTab('scan');}
+else if(cfg.url){refresh();showTab('scan');}
 else{showTab('cfg');setOnline(false,'尚未設定');}
 setInterval(function(){if(document.hidden)return;flush();refresh();},8000);
 setInterval(flush,4000);
