@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>小狀元讀經會考 報到系統</title>
+<style>
+:root{--navy:#1f3864;--blue:#2f5597;--ok:#1e8e3e;--okbg:#e6f4ea;--warn:#b06000;--warnbg:#fef7e0;--bad:#c5221f;--badbg:#fce8e6;--line:#d9dee7;--bg:#f4f6fa;--txt:#1b2333}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+header h1{font-size:16px;margin:0;flex:1;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block;margin-right:4px}
+.dot.ok{background:#4cd964}.dot.off{background:#ff6b6b}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:44px;z-index:4}
+nav button{flex:1;padding:12px 4px;border:0;background:none;font-size:16px;font-weight:600;color:#667;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);border-color:var(--blue)}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],input[type=search],input[type=url],input[type=tel]{width:100%;font-size:22px;padding:12px;border:2px solid var(--line);border-radius:10px;outline:none}
+input:focus{border-color:var(--blue)}
+button.btn{font-size:18px;padding:12px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.btn.sec{background:#e8ecf4;color:var(--navy)}
+button.btn.red{background:var(--bad)}
+button.btn:disabled{opacity:.5}
+#scanBox{display:flex;gap:8px}
+#scanBox input{flex:1;font-size:28px;letter-spacing:2px}
+#result{min-height:170px;border-radius:14px;padding:16px;border:3px solid var(--line);background:#fff}
+#result.ok{background:var(--okbg);border-color:var(--ok)}
+#result.dup{background:var(--warnbg);border-color:var(--warn)}
+#result.bad{background:var(--badbg);border-color:var(--bad)}
+#result .st{font-size:20px;font-weight:700}
+#result .nm{font-size:44px;font-weight:800;margin:4px 0}
+#result .meta{font-size:20px;line-height:1.7}
+#result .no{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:20px;margin-right:8px}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:20px}
+.step button{width:48px;height:48px;font-size:26px;border-radius:10px;border:0;background:var(--navy);color:#fff}
+.step b{min-width:2ch;text-align:center;font-size:28px}
+video{width:100%;max-height:300px;background:#000;border-radius:10px;object-fit:cover}
+ul.rec{list-style:none;margin:0;padding:0}
+ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
+ul.rec .t{color:#778;font-size:14px;min-width:56px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:#e8ecf4;color:var(--navy)}
+.tag.dup{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.q{background:#eee;color:#555}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .k{font-size:14px;color:#667}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:#667}
+.bar{display:grid;grid-template-columns:7em 1fr 8em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.bar .tr{height:18px;background:#e8ecf4;border-radius:9px;overflow:hidden}
+.bar .fi{height:100%;background:var(--ok)}
+.bar .n{text-align:right;color:#556;font-variant-numeric:tabular-nums}
+h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.g{border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;border:1px solid var(--line);background:#fff}
+.g b{display:block;font-size:17px}
+.g.full{background:var(--okbg);border-color:var(--ok)}.g.part{background:var(--warnbg);border-color:#e6b800}.g.none{background:#fff}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f7;position:sticky;top:96px}
+.hide{display:none}
+.big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
+.hint{font-size:14px;color:#667}
+.cfgline{margin:10px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span></header>
+<nav id="tabs">
+  <button data-t="scan" class="on">報到</button>
+  <button data-t="dash">儀表板</button>
+  <button data-t="miss">未報到</button>
+  <button data-t="cfg">設定</button>
+</nav>
+<main>
+<section id="p-scan">
+  <div class="card">
+    <div id="scanBox">
+      <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="掃碼槍／輸入流水號" aria-label="流水號">
+      <button class="btn" id="go">報到</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sec" id="cam">開啟相機掃碼</button>
+      <span class="hint">掃碼槍直接掃（自動換行送出）；手機可用相機掃 QR。</span>
+    </div>
+    <video id="vid" class="hide" playsinline muted></video>
+  </div>
+  <div id="result"><div class="st" style="color:#778">等待掃碼…</div></div>
+  <div class="card" style="margin-top:12px">
+    <h2>最近報到</h2>
+    <ul class="rec" id="recent"></ul>
+  </div>
+</section>
+
+<section id="p-dash" class="hide">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <span class="hint" id="upd">—</span>
+    <button class="btn sec" id="big">大螢幕模式</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card" style="margin-top:12px"><h2>各區</h2><div id="byArea"></div></div>
+  <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
+  <div class="card"><h2>各考場</h2><div id="byRoom"></div></div>
+  <div class="card"><h2>各組（綠＝全到、黃＝部分到）</h2><div class="grid" id="byGroup"></div></div>
+</section>
+
+<section id="p-miss" class="hide">
+  <div class="card">
+    <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" style="font-size:18px">
+    <div class="hint" id="missCount" style="margin-top:6px"></div>
+  </div>
+  <div class="card" style="overflow:auto">
+    <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
+  </div>
+</section>
+
+<section id="p-cfg" class="hide">
+  <div class="card">
+    <h2>連線設定</h2>
+    <label for="cfgUrl">Apps Script 網頁應用程式網址</label>
+    <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:16px">
+    <label for="cfgKey">存取密碼（KEY）</label>
+    <input id="cfgKey" type="password" autocomplete="off" style="font-size:18px">
+    <div class="cfgline row">
+      <button class="btn" id="save">儲存並連線</button>
+      <button class="btn sec" id="demo">試玩（假資料）</button>
+      <button class="btn sec red" id="clear">清除設定</button>
+    </div>
+    <p class="hint">網址與密碼只存在這支裝置的瀏覽器裡，不會上傳。考生名單不在本網站，而是從你的 Google 試算表讀取。</p>
+  </div>
+  <div class="card"><h2>待上傳的離線紀錄</h2><div id="queueInfo" class="hint">0 筆</div></div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var state={roster:[],byNo:{},scans:{},recent:[],cur:null,demo:false,online:false,queue:[]};
+var cfg={url:LS.get('cfgUrl')||'',key:LS.get('cfgKey')||''};
+try{state.queue=JSON.parse(LS.get('queue')||'[]')}catch(e){state.queue=[]}
+var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
+var STAGES=['學齡前','國小','國中','高中'];
+
+/* ---------- 後端（含試玩） ---------- */
+var demoData=null;
+function makeDemo(){
+  var names=['王小明','李小華','陳安','林雅婷','張書豪','黃子瑜','吳承恩','周欣妤','徐家豪','蔡宜庭'];
+  var rooms=['一樓西一廂','一樓東三廂','二樓懷恩堂','二樓會議室','三樓西廂','三樓東廂','B1東一廂','B1東二廂'];
+  var ids=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'];
+  var r=[],i;
+  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:0});}
+  return {roster:r,scans:[]};
+}
+function api(payload){
+  if(state.demo){
+    return new Promise(function(res){
+      setTimeout(function(){
+        var d=demoData,no=parseInt(payload.no,10),p=null,i;
+        for(i=0;i<d.roster.length;i++) if(d.roster[i].no===no) p=d.roster[i];
+        if(payload.action==='roster') return res({ok:true,roster:d.roster,scans:d.scans.slice()});
+        if(payload.action==='checkin'){
+          if(!p) return res({ok:true,status:'unknown',no:no});
+          if(d.scans.indexOf(no)>=0) return res({ok:true,status:'dup',person:p});
+          d.scans.push(no);return res({ok:true,status:'ok',person:p});
+        }
+        if(payload.action==='undo'){var k=d.scans.lastIndexOf(no);if(k>=0)d.scans.splice(k,1);return res({ok:true});}
+        if(payload.action==='companions'){if(p)p.compIn=payload.n;return res({ok:true});}
+        res({ok:false,error:'bad'});
+      },120);
+    });
+  }
+  if(!cfg.url||!cfg.key) return Promise.reject(new Error('尚未設定連線'));
+  payload.key=cfg.key;
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify(payload),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok) throw new Error(j.error||'伺服器錯誤');return j;
+  });
+}
+
+/* ---------- 狀態 ---------- */
+function setOnline(on,txt){
+  state.online=on;
+  document.querySelector('#sync .dot').className='dot '+(on?'ok':'off');
+  $('#syncTxt').textContent=txt||(on?'已連線':'離線');
+}
+function applyRoster(j){
+  state.roster=j.roster;state.byNo={};
+  j.roster.forEach(function(p){state.byNo[p.no]=p});
+  var s={};j.scans.forEach(function(n){s[n]=1});
+  state.queue.forEach(function(q){if(q.action==='checkin')s[q.no]=1});
+  state.scans=s;
+}
+function refresh(){
+  return api({action:'roster'}).then(function(j){applyRoster(j);setOnline(true);$('#upd').textContent='更新：'+new Date().toLocaleTimeString('zh-TW',{hour12:false});renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});
+}
+function saveQueue(){LS.set('queue',JSON.stringify(state.queue));$('#queueInfo').textContent=state.queue.length+' 筆';}
+function flush(){
+  if(!state.queue.length||state.flushing) return;
+  state.flushing=true;
+  var q=state.queue[0];
+  api({action:q.action,no:q.no,n:q.n}).then(function(){state.queue.shift();saveQueue();state.flushing=false;flush();}).catch(function(){state.flushing=false;});
+}
+
+/* ---------- 報到 ---------- */
+function two(n){return ('000'+n).slice(-3)}
+function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
+function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function personHtml(p,label){
+  return '<div class="st">'+label+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+  '<div class="meta">區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b><br>考場：<b>'+esc(p.room)+'</b>　對象：'+esc(p.ident)+'</div>'+
+  '<div class="step">陪考家屬（應到 '+p.comp+'）　<button id="cm" aria-label="減">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="加">＋</button>　<button class="btn sec" id="undo" style="font-size:16px;padding:8px 12px">撤銷報到</button></div>';
+}
+function bindStep(p){
+  var set=function(n){n=Math.max(0,Math.min(20,n));p.compIn=n;$('#cn').textContent=n;state.queue.push({action:'companions',no:p.no,n:n});saveQueue();flush();renderAll();};
+  $('#cm').onclick=function(){set((p.compIn||0)-1)};$('#cp').onclick=function(){set((p.compIn||0)+1)};
+  $('#undo').onclick=function(){
+    if(!confirm('確定撤銷 '+p.name+' 的報到？'))return;
+    delete state.scans[p.no];state.queue=state.queue.filter(function(q){return !(q.action==='checkin'&&q.no===p.no)});
+    state.queue.push({action:'undo',no:p.no});saveQueue();flush();
+    showResult('','<div class="st" style="color:#778">已撤銷 '+esc(p.name)+'</div>');renderAll();
+  };
+}
+function addRecent(p,tag,cls){state.recent.unshift({p:p,t:new Date(),tag:tag,cls:cls});state.recent=state.recent.slice(0,15);renderRecent();}
+function renderRecent(){
+  $('#recent').innerHTML=state.recent.map(function(r){
+    return '<li><span class="t">'+fmtT(r.t)+'</span><span><b>'+two(r.p.no||0)+'</b> '+esc(r.p.name||'')+'</span><span class="tag '+(r.cls||'')+'">'+r.tag+'</span></li>';
+  }).join('')||'<li class="hint">尚無紀錄</li>';
+}
+function checkin(raw){
+  var no=parseInt(String(raw).replace(/\D/g,''),10);
+  if(!no){return;}
+  var p=state.byNo[no];
+  if(!p&&state.roster.length){
+    showResult('bad','<div class="st" style="color:var(--bad)">✗ 查無此號：'+two(no)+'</div>');beep(false);addRecent({no:no,name:'（查無此號）'},'查無','bad');return;
+  }
+  if(p&&state.scans[no]){
+    showResult('dup',personHtml(p,'⚠ 已報到過（重複掃碼）'));bindStep(p);beep(false);addRecent(p,'重複','dup');return;
+  }
+  /* 樂觀更新 */
+  if(p) state.scans[no]=1;
+  var item={action:'checkin',no:no};
+  api(item).then(function(j){
+    if(j.status==='unknown'){showResult('bad','<div class="st" style="color:var(--bad)">✗ 查無此號：'+two(no)+'</div>');beep(false);addRecent({no:no,name:'（查無此號）'},'查無','bad');return;}
+    var pp=j.person||p;state.byNo[pp.no]=state.byNo[pp.no]||pp;pp=state.byNo[pp.no];state.scans[pp.no]=1;
+    if(j.status==='dup'){showResult('dup',personHtml(pp,'⚠ 已報到過（重複掃碼）'));addRecent(pp,'重複','dup');beep(false);}
+    else{showResult('ok',personHtml(pp,'✓ 報到成功'));addRecent(pp,'成功');beep(true);}
+    bindStep(pp);setOnline(true);renderAll();
+  }).catch(function(){
+    if(!p){showResult('bad','<div class="st" style="color:var(--bad)">離線且尚未載入名單，請連線後再試</div>');return;}
+    state.queue.push(item);saveQueue();
+    showResult('ok',personHtml(p,'✓ 已記錄（離線，待上傳）'));bindStep(p);addRecent(p,'離線','q');beep(true);setOnline(false,'離線，已暫存 '+state.queue.length+' 筆');renderAll();
+  });
+}
+var actx=null;
+function beep(ok){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(actx.currentTime+(ok?.12:.35));}catch(e){}
+  if(navigator.vibrate)try{navigator.vibrate(ok?40:[80,60,80])}catch(e){}
+}
+function submitInput(){var v=$('#no').value;$('#no').value='';checkin(v);$('#no').focus();}
+
+/* ---------- 相機掃碼 ---------- */
+var camStream=null,camTimer=null,det=null,lastCode='',lastAt=0,jsqrLoaded=false;
+function stopCam(){if(camTimer){clearInterval(camTimer);camTimer=null}if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}$('#vid').classList.add('hide');$('#cam').textContent='開啟相機掃碼';}
+function onCode(txt){
+  var now=Date.now();if(txt===lastCode&&now-lastAt<3000)return;lastCode=txt;lastAt=now;checkin(txt);
+}
+function loadJsQR(){
+  return new Promise(function(res,rej){
+    if(window.jsQR) return res();
+    var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+}
+function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('此瀏覽器不支援相機，請改用掃碼槍或手動輸入');return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(st){
+    camStream=st;var v=$('#vid');v.srcObject=st;v.classList.remove('hide');v.play();$('#cam').textContent='關閉相機';
+    var useBD=('BarcodeDetector' in window);
+    if(useBD){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){useBD=false}}
+    var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+    var go=function(){
+      camTimer=setInterval(function(){
+        if(!v.videoWidth)return;
+        if(useBD){det.detect(v).then(function(r){if(r&&r.length)onCode(r[0].rawValue)}).catch(function(){});}
+        else{cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var im=cx.getImageData(0,0,cv.width,cv.height);var c=window.jsQR(im.data,cv.width,cv.height);if(c&&c.data)onCode(c.data);}
+      },250);
+    };
+    if(useBD)go();else loadJsQR().then(go).catch(function(){alert('無法載入掃碼元件，請改用掃碼槍或手動輸入');stopCam();});
+  }).catch(function(){alert('無法開啟相機，請允許相機權限');});
+}
+
+/* ---------- 儀表板 ---------- */
+function groupBy(keyf){
+  var m={};state.roster.forEach(function(p){var k=keyf(p);if(k==null)return;m[k]=m[k]||{t:0,a:0};m[k].t++;if(state.scans[p.no])m[k].a++;});return m;
+}
+function pct(a,t){return t?Math.round(a*1000/t)/10:0}
+function bars(el,order,m){
+  $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k];
+    return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n">'+x.a+' / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';}).join('');
+}
+function renderDash(){
+  var t=state.roster.length,a=0,compT=0,compI=0;
+  state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
+  $('#tiles').innerHTML=
+   '<div class="tile"><div class="k">考生已到</div><div class="v">'+a+'</div><div class="s">應到 '+t+'　未到 '+(t-a)+'</div></div>'+
+   '<div class="tile"><div class="k">報到率</div><div class="v">'+pct(a,t)+'%</div></div>'+
+   '<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>';
+  var ar=groupBy(function(p){return p.area});bars('#byArea',AREAS.concat(Object.keys(ar).filter(function(k){return AREAS.indexOf(k)<0})),ar);
+  var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
+  var rm=groupBy(function(p){return p.room});bars('#byRoom',Object.keys(rm).sort(),rm);
+  var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
+  $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],c=x.a===x.t?'full':(x.a>0?'part':'none');return '<div class="g '+c+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b></div>';}).join('');
+}
+function renderMiss(){
+  var q=($('#q').value||'').trim();
+  var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){
+    if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
+  $('#missCount').textContent='未報到 '+list.length+' 人';
+  $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
+}
+function renderAll(){renderDash();renderMiss();}
+
+/* ---------- 分頁、設定 ---------- */
+function showTab(t){
+  ['scan','dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
+  if(t!=='scan')stopCam();
+  if(t==='scan')setTimeout(function(){$('#no').focus()},50);
+  if(t==='dash'||t==='miss')refresh();
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+$('#go').onclick=submitInput;
+$('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitInput();}});
+$('#cam').onclick=function(){camStream?stopCam():startCam()};
+$('#q').addEventListener('input',renderMiss);
+$('#big').onclick=function(){document.body.classList.toggle('big');if(document.documentElement.requestFullscreen&&document.body.classList.contains('big'))document.documentElement.requestFullscreen().catch(function(){});};
+$('#save').onclick=function(){
+  cfg.url=$('#cfgUrl').value.trim();cfg.key=$('#cfgKey').value;LS.set('cfgUrl',cfg.url);LS.set('cfgKey',cfg.key);state.demo=false;
+  refresh().then(function(){showTab('scan')});
+};
+$('#demo').onclick=function(){state.demo=true;demoData=makeDemo();state.queue=[];saveQueue();setOnline(true,'試玩模式');refresh().then(function(){setOnline(true,'試玩模式');showTab('scan')});};
+$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('cfgUrl');LS.del('cfgKey');cfg={url:'',key:''};$('#cfgUrl').value='';$('#cfgKey').value='';};
+
+/* ---------- 啟動 ---------- */
+$('#cfgUrl').value=cfg.url;$('#cfgKey').value=cfg.key;saveQueue();renderRecent();
+if(/[?&]demo=1/.test(location.search)){state.demo=true;demoData=makeDemo();setOnline(true,'試玩模式');refresh().then(function(){showTab('scan')});}
+else if(cfg.url&&cfg.key){refresh();showTab('scan');}
+else{showTab('cfg');setOnline(false,'尚未設定');}
+setInterval(function(){if(document.hidden)return;flush();refresh();},8000);
+setInterval(flush,4000);
+window.addEventListener('online',function(){flush();refresh();});
+})();
+</script>
+</body>
+</html>
