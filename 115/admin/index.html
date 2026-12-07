@@ -78,9 +78,34 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .ver{font-size:11px;opacity:.7;white-space:nowrap}
+
+.chips{display:flex;gap:8px;margin:2px 0 10px}
+.chips button{flex:1;min-height:40px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:15px;font-weight:600;color:#556;cursor:pointer}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tr1{border-bottom:1px solid var(--line)}
+.tr1:last-child{border-bottom:0}
+.hd{display:grid;grid-template-columns:1.2em 4em 1fr auto;gap:8px;align-items:center;width:100%;min-height:48px;padding:6px 2px;background:none;border:0;text-align:left;font-size:16px;color:var(--txt);cursor:pointer;font-family:inherit}
+.hd .cv{transition:transform .15s;color:#778}
+.hd.open .cv{transform:rotate(90deg)}
+.hd .tr{height:12px;background:#e8ecf4;border-radius:6px;overflow:hidden}
+.hd .fi{height:100%;background:var(--ok)}
+.hd .n{color:#556;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.hd.g2{padding-left:14px;min-height:44px;font-size:15px}
+.hd .sy{justify-self:start;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+.hd .sy.full{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.hd .sy.part{background:var(--warnbg);color:var(--warn)}
+.sub{padding:0 0 6px 6px}
+.mem{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 28px;border-top:1px dashed var(--line);font-size:16px}
+.mem .no{color:#778;font-size:13px;min-width:2.6em;font-variant-numeric:tabular-nums}
+.mem .nm{flex:1;min-width:0}
+.mem .nm small{display:block;color:#778;font-size:12px}
+.st2{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.st2.in{background:var(--okbg);color:var(--ok)}.st2.out{background:#eceef3;color:#667}
+.cp{font-size:12px;color:#556;white-space:nowrap}.cp.low{color:var(--warn);font-weight:700}
+.big .chips,.big .sub,.big .hd .cv{display:none}
+.big .hd{cursor:default}
 </style></head>
 <body>
-<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.3 · 12/07 18:45</span></header>
+<header><h1>報到即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.4 · 12/07 19:10</span></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -102,7 +127,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
   </div>
   <div class="tiles" id="tiles"></div>
   <div class="card" style="margin-top:12px"><h2>最近報到</h2><ul class="rec" id="recent"></ul></div>
-  <div class="card"><h2>各區</h2><div id="byArea"></div></div>
+  <div class="card"><h2>各區（點開看成員）</h2><div class="chips" id="flt" role="group" aria-label="成員篩選"><button data-f="all" class="on">全部</button><button data-f="miss">只看未到</button><button data-f="in">只看已到</button></div><div id="byArea"></div></div>
   <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
   <div class="card"><h2>各考場</h2><div id="byRoom"></div></div>
   <div class="card"><h2>各組（✓全到　◐部分到　○未到）</h2><div class="grid" id="byGroup"></div></div>
@@ -174,6 +199,30 @@ function bars(el,order,m){
   $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k];
     return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';}).join('');
 }
+
+var openK={},fltM='all';
+function memHtml(p){var a=!!state.scans[p.no],ci=p.compIn||0;
+  if(fltM==='miss'&&a)return'';if(fltM==='in'&&!a)return'';
+  return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+ci+'/'+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
+function hd(k,open,cls,label,x){var f=x.a===x.t,sy=cls==='g2'?'<span class="sy '+(f?'full':(x.a?'part':''))+'">'+(f?'全到':(x.a?'部分':'未到'))+'</span>':'';
+  return '<button class="hd '+cls+(open?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+(open?'true':'false')+'"><span class="cv">›</span><span>'+label+'</span>'+(cls==='g2'?sy:'<div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div>')+'<span class="n"><b>'+x.a+'</b> / '+x.t+'</span></button>';}
+function renderTree(){
+  var areas=AREAS.slice();state.roster.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});
+  var out='';
+  areas.forEach(function(ar){
+    var ps=state.roster.filter(function(p){return p.area===ar});if(!ps.length)return;
+    var x={t:ps.length,a:ps.filter(function(p){return state.scans[p.no]}).length},ok='a:'+ar,open=!!openK[ok];
+    var h='<div class="tr1">'+hd(ok,open,'g1',esc(ar),x);
+    if(open){var gs={},go=[];ps.forEach(function(p){if(!gs[p.group]){gs[p.group]=[];go.push(p.group)}gs[p.group].push(p)});
+      go.sort(function(a,b){var na=parseInt(a,10),nb=parseInt(b,10);return(isNaN(na)||isNaN(nb))?(a<b?-1:1):na-nb});
+      h+='<div class="sub">'+go.map(function(g){var m=gs[g],gx={t:m.length,a:m.filter(function(p){return state.scans[p.no]}).length},gk='g:'+ar+'|'+g,go2=!!openK[gk];
+        var body='';if(go2){m.sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});body=m.map(memHtml).join('')||'<div class="mem hint">沒有符合的成員</div>';}
+        return hd(gk,go2,'g2',isNaN(parseInt(g,10))?esc(g):'第'+esc(g)+'組',gx)+body;}).join('')+'</div>';}
+    out+=h+'</div>';});
+  $('#byArea').innerHTML=out;
+}
+$('#byArea').addEventListener('click',function(e){var b=e.target.closest('.hd');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k');openK[k]=!openK[k];renderTree();});
+$('#flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fltM=b.getAttribute('data-f');[].forEach.call($('#flt').children,function(c){c.classList.toggle('on',c===b)});renderTree();});
 function renderDash(){
   var t=state.roster.length,a=0,compT=0,compI=0;
   state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
@@ -184,7 +233,7 @@ function renderDash(){
    '<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>';
   var rec=state.order.slice(-8).reverse();
   $('#recent').innerHTML=rec.map(function(n){var p=state.byNo[n];return p?'<li><b>'+two(n)+'</b> '+esc(p.name)+'<span class="hint">　'+esc(p.area)+'｜第'+esc(p.group)+'組｜'+esc(p.room)+'</span></li>':'';}).join('')||'<li class="hint">尚無報到</li>';
-  var ar=groupBy(function(p){return p.area});bars('#byArea',AREAS.concat(Object.keys(ar).filter(function(k){return AREAS.indexOf(k)<0})),ar);
+  renderTree();
   var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
   var rm=groupBy(function(p){return p.room});bars('#byRoom',Object.keys(rm).sort(),rm);
   var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
