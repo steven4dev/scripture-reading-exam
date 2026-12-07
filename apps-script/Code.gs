@@ -3,6 +3,7 @@
  * 綁定在「115報到系統」試算表：擴充功能 → Apps Script，貼上本檔。
  * 1. 專案設定 → 指令碼屬性 → 新增 KEY = 你自訂的存取密碼
  * 2. 部署 → 新增部署作業 → 網頁應用程式：執行身分「我」、存取權「所有人」
+ * 2b.（選用）再新增 VIEW_KEY = 唯讀密碼，給管理頁 /115/admin/ 使用，只能讀取統計
  * 3. 複製網頁應用程式網址，到網頁「設定」貼上，並輸入同一組 KEY
  */
 var SCAN = '掃碼記錄', ROSTER = '名冊', MAXROW = 600;
@@ -15,8 +16,11 @@ function doPost(e) {
 }
 
 function handle_(p) {
-  var key = PropertiesService.getScriptProperties().getProperty('KEY');
-  if (!key || p.key !== key) return out_({ ok: false, error: 'unauthorized' });
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('KEY'), vkey = props.getProperty('VIEW_KEY');
+  var full = key && p.key === key;
+  var viewOnly = vkey && p.key === vkey && p.action === 'roster';
+  if (!full && !viewOnly) return out_({ ok: false, error: 'unauthorized' });
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
