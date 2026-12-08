@@ -115,7 +115,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.16 · 12/08 12:20</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.17 · 12/08 12:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -345,6 +345,7 @@ function renderMiss(){
     var a=all.filter(function(p){return state.scans[p.no]}).length,full=a===all.length;
     var open=!!q||!!openA[ar];
     out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(full?' z':'')+'">'+(full?W.all:'')+W.arr+a+' / '+all.length+'</span></button>';
+    if(open&&VM&&!full&&!q)out+='<button class="btn confirm" data-all="'+esc(ar)+'" style="width:100%;margin:6px 0 10px">'+esc(ar)+' 全部正確，一次確認（'+(all.length-a)+' 位）</button><div class="hint" style="margin:-4px 0 8px">家屬人數不對的，先點那位調整後再按這顆；姓名或組別有錯，用 LINE 告訴主辦單位即可。</div>';
     if(open){
       ms.sort(function(x,y){return x.no-y.no}).forEach(function(p){
         var d=!!state.scans[p.no];
@@ -381,6 +382,10 @@ function closeSheet(){
   $('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');renderMiss();
 }
 $('#missList').addEventListener('click',function(e){
+  var ab=e.target.closest('[data-all]');if(ab){var ar=ab.getAttribute('data-all'),todo=state.roster.filter(function(p){return p.area===ar&&!state.scans[p.no]});
+    if(!todo.length||!confirm(ar+' 還有 '+todo.length+' 位未確認，全部標記為「資料正確」嗎？'))return;
+    todo.forEach(function(p){state.scans[p.no]=1;state.queue.push({action:'checkin',no:p.no});});
+    saveQueue();flush();try{if(navigator.vibrate)navigator.vibrate(30)}catch(x){}renderAll();return;}
   var h=e.target.closest('.arh');if(h){var a=h.getAttribute('data-a');openA[a]=!openA[a];renderMiss();return;}
   var b=e.target.closest('.pr');if(b)openSheet(parseInt(b.getAttribute('data-no'),10));
 });
