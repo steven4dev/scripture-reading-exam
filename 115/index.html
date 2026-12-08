@@ -115,7 +115,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.15 · 12/07 21:35</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.16 · 12/08 12:20</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -171,7 +171,9 @@ button{-webkit-user-select:none;user-select:none}
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var state={roster:[],byNo:{},scans:{},recent:[],cur:null,demo:false,online:false,queue:[]};
-(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}catch(e){}}})();
+var VM=/[?&]v=1/.test(location.search);/* 名單檢核模式 */
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+(VM?'?v=1':''))}catch(e){}}})();
+var W=VM?{ck:'確認',ok:'✓ 名單檢核成功',done:'✓ 已確認',undo:'撤銷確認',arr:'已確認 ',all:'全部確認　'}:{ck:'報到',ok:'✓ 報到成功',done:'✓ 已報到',undo:'撤銷報到',arr:'已到 ',all:'全到　'};
 var cfg={url:LS.get('cfgUrl')||''};
 try{state.queue=JSON.parse(LS.get('queue')||'[]')}catch(e){state.queue=[]}
 var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
@@ -241,13 +243,13 @@ function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
 function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function personHtml(p,label){
-  var ok=String(label).charAt(0)==='✓';
+  var ok=String(label).charAt(0)==='✓'&&!VM;
   return '<div class="st">'+label+'</div>'+
   (ok?'<div class="goto"><span>請前往考場</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'')+
   '<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
   '<div class="step"><span class="sl">陪考家屬<small>應到 '+p.comp+' 位</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
-  '<button class="btn red undo" id="undo">撤銷報到</button>';
+  '<button class="btn red undo" id="undo">'+W.undo+'</button>';
 }
 function bindStep(p){
   var set=function(n){n=Math.max(0,Math.min(20,n));p.compIn=n;$('#cn').textContent=n;state.queue.push({action:'companions',no:p.no,n:n});saveQueue();flush();renderAll();};
@@ -282,7 +284,7 @@ function checkin(raw){
     if(j.status==='unknown'){showResult('bad','<div class="st" style="color:var(--bad)">✗ 查無此號：'+two(no)+'</div>');beep(false);addRecent({no:no,name:'（查無此號）'},'查無','bad');return;}
     var pp=j.person||p;state.byNo[pp.no]=state.byNo[pp.no]||pp;pp=state.byNo[pp.no];state.scans[pp.no]=1;
     if(j.status==='dup'){showResult('dup',personHtml(pp,'⚠ 已報到過（重複掃碼）'));addRecent(pp,'重複','dup');beep(false);}
-    else{showResult('ok',personHtml(pp,'✓ 報到成功'));addRecent(pp,'成功');beep(true);}
+    else{showResult('ok',personHtml(pp,W.ok));addRecent(pp,'成功');beep(true);}
     bindStep(pp);applyPend(pp.no);setOnline(true);renderAll();
   }).catch(function(){
     if(!p){showResult('bad','<div class="st" style="color:var(--bad)">離線且尚未載入名單，請連線後再試</div>');return;}
@@ -334,7 +336,7 @@ function renderMiss(){
   var q=($('#q').value||'').trim();
   var list=state.roster.filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
   var inN=state.roster.filter(function(p){return state.scans[p.no]}).length;
-  $('#missCount').textContent='已到 '+inN+' / '+state.roster.length+' 人'+(q?'　搜尋到 '+list.length+' 人':'');
+  $('#missCount').textContent=W.arr+inN+' / '+state.roster.length+' 人'+(q?'　搜尋到 '+list.length+' 人':'');
   var areas=AREAS.slice();state.roster.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});
   var out='';
   areas.forEach(function(ar){
@@ -342,11 +344,11 @@ function renderMiss(){
     var ms=list.filter(function(p){return p.area===ar});if(q&&!ms.length)return;
     var a=all.filter(function(p){return state.scans[p.no]}).length,full=a===all.length;
     var open=!!q||!!openA[ar];
-    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+all.length+'</span></button>';
+    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-a="'+esc(ar)+'" aria-expanded="'+open+'"><span class="cv">›</span><span>'+esc(ar)+'</span><span class="n'+(full?' z':'')+'">'+(full?W.all:'')+W.arr+a+' / '+all.length+'</span></button>';
     if(open){
       ms.sort(function(x,y){return x.no-y.no}).forEach(function(p){
         var d=!!state.scans[p.no];
-        out+='<button class="pr'+(d?' done':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:'')+'</small></span>'+(d?'<span class="go ok">'+CHK+' 已報到</span>':'<span class="go">點我報到 ›</span>')+'</button>';});
+        out+='<button class="pr'+(d?' done':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:'')+'</small></span>'+(d?'<span class="go ok">'+CHK+' '+W.done.slice(2)+'</span>':'<span class="go">點我'+W.ck+' ›</span>')+'</button>';});
     }
     out+='</div>';});
   $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">沒有符合的考生</div>';
@@ -358,18 +360,18 @@ function openSheet(no){
   var p=state.byNo[no];if(!p)return;
   var r=$('#result');if(!shHome){shHome=document.createComment('result-home');r.parentNode.insertBefore(shHome,r);}
   $('#shBody').appendChild(r);
-  if(state.scans[no]){showResult('ok',personHtml(p,'✓ 已報到'));bindStep(p);$('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');return;}
-  showResult('','<div class="st" style="color:#556">確認報到？</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+  if(state.scans[no]){showResult('ok',personHtml(p,W.done));bindStep(p);$('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');return;}
+  showResult('','<div class="st" style="color:#556">'+(VM?'這位考生的資料正確嗎？':'確認報到？')+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
     '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
-    (p.comp?'<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到</small></span><span class="sc"><button id="pcm" aria-label="減少一位">−</button><b id="pcn">0</b><button id="pcp" aria-label="增加一位">＋</button></span></div>':'')+
-    '<button class="btn confirm" id="doCk">確認報到</button>');
-  var pn=0;
-  if(p.comp){var up=function(n){pn=Math.max(0,Math.min(20,n));$('#pcn').textContent=pn;};$('#pcm').onclick=function(){up(pn-1)};$('#pcp').onclick=function(){up(pn+1)};}
+    ((p.comp||VM)?'<div class="step"><span class="sl">陪考家屬<small>'+(VM?'報名 '+p.comp+' 位・不對請調整':'報名 '+p.comp+' 位・請按實到')+'</small></span><span class="sc"><button id="pcm" aria-label="減少一位">−</button><b id="pcn">'+(VM?p.comp:0)+'</b><button id="pcp" aria-label="增加一位">＋</button></span></div>':'')+
+    (VM?'<div class="hint" style="margin:8px 0">姓名或組別有錯，請先按確認，再用 LINE 告訴主辦單位。</div>':'')+'<button class="btn confirm" id="doCk">'+(VM?'資料正確，確認':'確認報到')+'</button>');
+  var pn=VM?p.comp:0;
+  if(p.comp||VM){var up=function(n){pn=Math.max(0,Math.min(20,n));$('#pcn').textContent=pn;};$('#pcm').onclick=function(){up(pn-1)};$('#pcp').onclick=function(){up(pn+1)};}
   $('#doCk').onclick=function(){
     if(state.scans[no])return;
     try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
-    p.compIn=pn;if(pn)pendCmp[no]=pn;
-    showResult('ok',personHtml(p,'✓ 報到成功<small style="font-weight:400;color:#556">（傳送中…）</small>'));bindStep(p);
+    p.compIn=pn;if(pn||VM)pendCmp[no]=pn;
+    showResult('ok',personHtml(p,W.ok+'<small style="font-weight:400;color:#556">（傳送中…）</small>'));bindStep(p);
     checkin(String(no));
   };
   $('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');
@@ -409,8 +411,9 @@ $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定
 
 /* ---------- 啟動 ---------- */
 $('#cfgUrl').value=cfg.url;saveQueue();renderRecent();
-if(/[?&]demo=1/.test(location.search)){state.demo=true;demoData=makeDemo();setOnline(true,'試玩模式');refresh().then(function(){showTab('scan')});}
-else if(cfg.url){refresh();showTab('scan');}
+if(VM){document.title='小狀元讀經會考 名單檢核';$('header h1').textContent='名單檢核';$('#tabs').style.display='none';$('#gear').style.display='none';}
+if(/[?&]demo=1/.test(location.search)){state.demo=true;demoData=makeDemo();setOnline(true,'試玩模式');refresh().then(function(){showTab(VM?'miss':'scan')});}
+else if(cfg.url){refresh();showTab(VM?'miss':'scan');}
 else{showTab('cfg');setOnline(false,'尚未設定');}
 setInterval(function(){if(document.hidden)return;flush();refresh();},8000);
 setInterval(flush,4000);
