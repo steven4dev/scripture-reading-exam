@@ -58,13 +58,16 @@ textarea{width:100%;font-size:16px;padding:10px;border:2px solid var(--line);bor
 </style>
 </head>
 <body>
-<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.3 · 12/07 22:30</span></header>
+<header><h1 id="ttl">名冊確認</h1><span class="ver">v1.5 · 12/08 12:05</span></header>
 <main id="app"><div class="card"><div class="hint">載入中…</div></div></main>
 <div class="bar hide" id="bar"><div class="in"><div class="hint" id="barHint"></div><button class="btn big ok" id="send"></button></div></div>
 <script>
 (function(){
 var qs=new URLSearchParams(location.search),demo=qs.get('demo')==='1';
 var U=qs.get('u'),AREA=qs.get('a'),TOK=qs.get('t');
+/* 離線模式：名單包在連結 #d= 之後（不經過伺服器），回報內容由窗口用 LINE 傳回 */
+var OFF=null,lastMsg='';
+try{var mm=/[#&]d=([^&]+)/.exec(location.hash);if(mm){var bn=atob(mm[1].replace(/-/g,'+').replace(/_/g,'/')),by=new Uint8Array(bn.length);for(var q=0;q<bn.length;q++)by[q]=bn.charCodeAt(q);OFF=JSON.parse(new TextDecoder().decode(by));if(OFF.all&&!OFF.a){AREA=null}else AREA=OFF.a;}}catch(e){OFF=null}
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function two(n){return('000'+n).slice(-3)}
@@ -72,6 +75,7 @@ var rows=[],ed={},openNo=null,note='',submitted=false,KEY='tch:'+(AREA||'demo');
 function save(){try{localStorage.setItem(KEY,JSON.stringify({ed:ed,note:note}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){ed=d.ed||{};note=d.note||''}}catch(e){}}
 function api(payload){
+  if(OFF)return Promise.resolve(payload.action==='teacherRoster'?{ok:true,area:OFF.a,rows:OFF.r.map(function(x){return{no:x[0],name:x[1],comp:x[2],ident:typeof x[3]==='number'?ORDER[x[3]]:x[3]}})}:{ok:true});
   if(demo)return new Promise(function(r){setTimeout(function(){
     if(payload.action==='teacherRoster')r({ok:true,area:'至善',rows:demoRows()});else r({ok:true,saved:1});},300)});
   if(!U||!AREA||!TOK)return Promise.reject(new Error('連結不完整，請使用主辦單位提供的完整連結'));
@@ -91,11 +95,16 @@ function changes(){var out=[];rows.forEach(function(r){var e=ed[r.no];if(!e)retu
   if(e.comp!=null&&e.comp!==r.comp)out.push({no:r.no,field:'家屬人數',from:r.comp,to:e.comp});});return out;}
 function modifiedNos(){var s={};changes().forEach(function(c){s[c.no]=1});return s}
 function render(){
+  if(submitted&&OFF){$('#bar').classList.add('hide');var u='https://line.me/R/share?text='+encodeURIComponent(lastMsg);
+    $('#app').innerHTML='<div class="card done"><h2>最後一步：把回報傳給主辦單位</h2><p>按下面綠色按鈕，選擇主辦單位的 LINE 傳送即可。</p><pre style="text-align:left;white-space:pre-wrap;background:#f4f6fb;border-radius:10px;padding:12px;font-size:15px;line-height:1.6">'+esc(lastMsg)+'</pre><a class="btn big ok" style="display:block;text-decoration:none;text-align:center;margin-bottom:10px" href="'+u+'">用 LINE 傳送</a><button class="btn sec" id="cpy" style="width:100%;margin-bottom:10px">複製回報內容</button><button class="btn sec" id="again" style="width:100%">回去再修改</button></div>';
+    $('#again').onclick=function(){submitted=false;render()};
+    $('#cpy').onclick=function(){var b=this;try{navigator.clipboard.writeText(lastMsg).then(function(){b.textContent='已複製 ✓'})}catch(e){var t=document.createElement('textarea');t.value=lastMsg;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='已複製 ✓'}};
+    return;}
   if(submitted){$('#bar').classList.add('hide');$('#app').innerHTML='<div class="card done"><div class="big">✓</div><h2>已送出，謝謝您！</h2><p>主辦單位已收到 '+esc(AREA||'至善')+' 的回報。<br>如果還有要更正的，可以再修改後重新送出。</p><button class="btn sec" id="again">再修改</button></div>';$('#again').onclick=function(){submitted=false;render()};return;}
   var mod=modifiedNos(),nc=changes().length,gs={},go=[];
   rows.forEach(function(r){var g=eff(r).group;if(!gs[g]){gs[g]=[];go.push(g)}gs[g].push(r)});
   var oo=opts();go.sort(function(a,b){return oo.indexOf(a)-oo.indexOf(b)});
-  var h='<div class="card intro"><h2>'+esc(AREA||'至善')+'　名冊確認</h2><p>請核對每位考生的<b>姓名</b>、<b>組別</b>、<b>家屬人數</b>。</p><p>全部正確，直接按最下方綠色按鈕就好；有錯的才點「有誤」修改。</p><div class="stat"><div><b>'+rows.length+'</b>考生</div><div><b>'+rows.reduce(function(a,r){return a+eff(r).comp},0)+'</b>家屬</div><div><b>'+Object.keys(mod).length+'</b>已修改</div></div></div><div class="card">';
+  var h='<div class="card intro">'+(OFF&&OFF.all?'<button class="btn sec" id="chg" style="float:right;min-height:36px;padding:4px 12px">換一區</button>':'')+'<h2>'+esc(AREA||'至善')+'　名冊確認</h2><p>請核對每位考生的<b>姓名</b>、<b>組別</b>、<b>家屬人數</b>。</p><p>全部正確，直接按最下方綠色按鈕就好；有錯的才點「有誤」修改。</p><div class="stat"><div><b>'+rows.length+'</b>考生</div><div><b>'+rows.reduce(function(a,r){return a+eff(r).comp},0)+'</b>家屬</div><div><b>'+Object.keys(mod).length+'</b>已修改</div></div></div><div class="card">';
   go.forEach(function(g){var cc=col(g);h+='<div class="gh" style="background:'+cc[0]+';color:'+cc[1]+'">'+esc(g)+'　'+gs[g].length+' 位</div>';
     gs[g].sort(function(a,b){return a.no-b.no}).forEach(function(r){
       var e=eff(r),m=!!mod[r.no],op=openNo===r.no;
@@ -105,7 +114,7 @@ function render(){
   h+='</div><div class="card"><label for="note" style="font-weight:700;display:block;margin-bottom:6px">其他備註（選填）</label><textarea id="note" placeholder="例如：名單漏了誰、某位不參加、其他需要說明的事">'+esc(note)+'</textarea></div>';
   $('#app').innerHTML=h;
   $('#bar').classList.remove('hide');
-  $('#send').textContent=nc?'送出回報（'+nc+' 項修改）':'全部正確，送出';
+  $('#send').textContent=OFF?(nc?'下一步：傳回報（'+nc+' 項修改）':'全部正確，下一步'):(nc?'送出回報（'+nc+' 項修改）':'全部正確，送出');
   $('#send').className='btn big '+(nc?'pri':'ok');
   $('#barHint').textContent=nc?'確認修改內容無誤後送出':'名單都沒問題，按一下就完成';
   $('#note').oninput=function(){note=this.value;save()};
@@ -124,13 +133,27 @@ $('#app').addEventListener('click',function(ev){
   if(b.id==='em'||b.id==='ep'){var c=parseInt($('#ec').textContent,10)||0;c=Math.max(0,Math.min(20,c+(b.id==='ep'?1:-1)));$('#ec').textContent=c;}
 });
 $('#send').onclick=function(){
-  var btn=this,cs=changes();btn.disabled=true;btn.textContent='送出中…';
+  var btn=this,cs=changes();
+  if(OFF){var L=['【'+AREA+' 名冊回報】',cs.length?'共 '+cs.length+' 項修改：':'名單全部正確，沒有修改。'];
+    cs.forEach(function(c){var r=rows.filter(function(x){return x.no===c.no})[0];L.push(two(c.no)+' '+r.name+'　'+c.field+'：'+c.from+' → '+c.to)});
+    if(note.trim())L.push('備註：'+note.trim());lastMsg=L.join('\n');submitted=true;save();render();return;}
+  btn.disabled=true;btn.textContent='送出中…';
   api({action:'teacherSubmit',allOk:cs.length===0,changes:cs,note:note}).then(function(){submitted=true;save();render();})
   .catch(function(e){btn.disabled=false;render();alert('送出失敗：'+e.message+'\n請確認網路後再按一次。');});
 };
 $('#app').addEventListener('input',function(){});
+function boot(){KEY='tch:'+(AREA||'demo');ed={};note='';submitted=false;openNo=null;
 api({action:'teacherRoster'}).then(function(j){rows=j.rows;AREA=j.area||AREA;$('#ttl').textContent=(demo?'示範：':'')+AREA+'　名冊確認';load();render();})
-.catch(function(e){$('#app').innerHTML='<div class="card err">'+esc(e.message)+'</div>';});
+.catch(function(e){$('#app').innerHTML='<div class="card err">'+esc(e.message)+'</div>';});}
+function picker(){$('#bar').classList.add('hide');$('#ttl').textContent='名冊確認';var h='<div class="card intro"><h2>請選擇您的區</h2><p>點選後會顯示該區的考生名單，請核對姓名、組別、家屬人數。</p></div><div class="card">';
+  Object.keys(OFF.all).forEach(function(a){h+='<button class="btn big pri" data-area="'+esc(a)+'" style="width:100%;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;min-height:56px"><span>'+esc(a)+'</span><span>'+OFF.all[a].length+' 位</span></button>'});
+  $('#app').innerHTML=h+'</div>';}
+$('#app').addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.area){AREA=b.dataset.area;OFF.a=AREA;OFF.r=OFF.all[AREA];boot();}
+  else if(b.id==='chg'){if(!confirm('換區會清除目前這區尚未傳送的修改，確定嗎？'))return;AREA=null;OFF.a=null;picker();}
+});
+if(OFF&&OFF.all&&!AREA)picker();else boot();
 })();
 </script>
 </body>
