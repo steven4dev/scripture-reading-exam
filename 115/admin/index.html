@@ -140,7 +140,7 @@ button{-webkit-user-select:none;user-select:none}
 .rn{margin-top:8px;padding:10px;border-radius:10px;background:#f7f9fc;font-size:14px;line-height:1.6}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.10 · 12/07 22:30</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.11 · 12/08 13:20</span><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -196,6 +196,8 @@ button{-webkit-user-select:none;user-select:none}
 </main>
 <button class="btn sec" id="exitBig">離開大螢幕</button>
 <script>
+var VERIFY=true;/* 名單檢核期間暫時用；正式報到前改 false */
+document.addEventListener('DOMContentLoaded',function(){if(VERIFY){var b=document.querySelector('#tabs button[data-t=rep]');if(b)b.style.display='none';}});
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
 (function(){
 'use strict';
@@ -243,7 +245,7 @@ function bars(el,order,m){
 var openK={},fltM='all';
 function memHtml(p){var a=!!state.scans[p.no],ci=p.compIn||0;
   if(fltM==='miss'&&a)return'';if(fltM==='in'&&!a)return'';
-  return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+ci+'/'+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
+  return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+(VERIFY?'':ci+'/')+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
 function hd(k,open,cls,label,x){var f=x.a===x.t,sy=cls==='g2'?'<span class="sy '+(f?'full':(x.a?'part':''))+'">'+(f?'全到':(x.a?'部分':'未到'))+'</span>':'';
   return '<button class="hd '+cls+(open?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+(open?'true':'false')+'"><span class="cv">›</span><span>'+label+'</span>'+(cls==='g2'?sy:'<div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div>')+'<span class="n"><b>'+x.a+'</b> / '+x.t+'</span></button>';}
 function renderTree(){
@@ -288,7 +290,7 @@ function renderDash(){
    '<div class="tile"><div class="k">考生已到</div><div class="v">'+a+'</div><div class="s">應到 '+t+'</div></div>'+
    '<div class="tile"><div class="k">考生未到</div><div class="v">'+(t-a)+'</div></div>'+
    '<div class="tile"><div class="k">報到率</div><div class="v">'+pct(a,t)+'%</div></div>'+
-   '<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>';
+   (VERIFY?'<div class="tile"><div class="k">家屬（報名）</div><div class="v">'+compT+'</div></div>':'<div class="tile"><div class="k">家屬已到</div><div class="v">'+compI+'</div><div class="s">應到 '+compT+'</div></div>');
   var rec=state.order.slice(-8).reverse();
   $('#recent').innerHTML=rec.map(function(n){var p=state.byNo[n];return p?'<li><b>'+two(n)+'</b> '+esc(p.name)+'<span class="hint">　'+esc(p.area)+'｜第'+esc(p.group)+'組｜'+esc(p.room)+'</span></li>':'';}).join('')||'<li class="hint">尚無報到</li>';
   renderTree();
@@ -366,6 +368,16 @@ if(/[?&]demo=1/.test(location.search)){startDemo().then(unlock);}
 else if(cfg.key&&cfg.url){unlock();refresh();}
 else{$('main').classList.add('hide');$('#tabs').classList.add('hide');}
 setInterval(function(){if(!document.hidden&&!state.demo)refresh();},5000);
+})();
+
+/* ===== 名單檢核期間（暫時）：畫面用語改成「確認」。正式報到前把 VERIFY 改成 false ===== */
+(function(){if(!VERIFY)return;
+  var R=[[/報到率/g,'確認率'],[/最近報到/g,'最近確認'],[/未報到/g,'未確認'],[/已報到/g,'已確認'],[/報到即時統計/g,'名單檢核統計'],[/報到/g,'確認'],[/考生已到/g,'考生已確認'],[/考生未到/g,'考生未確認'],[/家屬已到/g,'家屬（報名）'],[/只看未到/g,'只看未確認'],[/全到/g,'全確認'],[/部分到/g,'部分確認'],[/未到/g,'未確認'],[/已到/g,'已確認'],[/應到/g,'共'],[/部分/g,'部分']];
+  function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,t;while(n=w.nextNode()){t=n.nodeValue;if(!/[報到]/.test(t))continue;var o=t;R.forEach(function(r){t=t.replace(r[0],r[1])});if(t!==o)n.nodeValue=t;}
+    [].forEach.call(root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label]'):[],function(e){['placeholder','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v&&/報到|到/.test(v)){var o=v;R.forEach(function(r){v=v.replace(r[0],r[1])});if(v!==o)e.setAttribute(a,v)}})});}
+  var busy=false;function run(){if(busy)return;busy=true;fix(document.body);document.title=document.title.replace(/報到即時統計/,'名單檢核統計');busy=false;}
+  new MutationObserver(function(){if(!busy)run()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  run();
 })();
 </script>
 </body>
