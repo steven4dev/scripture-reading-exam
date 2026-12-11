@@ -115,6 +115,17 @@ header h1{white-space:nowrap;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chip{min-height:44px;padding:6px 12px;border-radius:22px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:15px;color:var(--txt)}
 .fxl{display:block;font-weight:700;margin:10px 0 4px}.fxi{background:var(--card);color:var(--txt);width:100%;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit}
 .pr .go.ok{display:flex;align-items:center;gap:4px;color:var(--ok);font-weight:700}
+
+.plate{border:2px solid var(--pc3);border-radius:14px;overflow:hidden;background:linear-gradient(var(--pc0),var(--pc0)),#fff;margin:8px 0 4px;color:#6d6d6d}
+.plate .pt{background:var(--pc1);color:var(--pc2);font-size:12.5px;font-weight:700;padding:6px 10px;text-align:center;letter-spacing:.5px}
+.plate .pm{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:10px;align-items:center}
+.plate .sc{height:34px;border-radius:6px;background:#fbc02d;border:2px solid #d99a00;color:#5b2c00;font-weight:800;font-size:20px;text-align:center;line-height:30px;letter-spacing:1px;position:relative}
+.plate .sc:before,.plate .sc:after{content:"";position:absolute;top:-5px;bottom:-5px;width:6px;border-radius:3px;background:#e08a00}
+.plate .sc:before{left:-7px}.plate .sc:after{right:-7px}
+.plate .nb{background:#fff;border-radius:12px;padding:8px 6px 6px;text-align:center}
+.plate .nb b{display:block;font-size:44px;line-height:1.1;font-weight:700;color:#707070;letter-spacing:2px}
+.plate .nb span{display:block;font-size:22px;color:#707070;margin-top:2px}
+.plate .pb{background:var(--pc1);padding:6px 12px;text-align:right;font-size:18px;font-weight:700;color:#6d6d6d}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{-webkit-user-select:none;user-select:none}
 :root[data-theme=dark]{color-scheme:dark;--stepbg:rgba(255,255,255,.07);--hdr:#1a2742;--navy:#a9c1f2;--blue:#4c78c9;--card:#172033;--soft:#263149;--soft2:#202b41;--soft3:#1c2539;--mut:#9aa6bd;--mut2:#7f8ca6;--ok:#5fd183;--okbg:#14301f;--warn:#f0b24a;--warnbg:#33290f;--bad:#ff8a84;--badbg:#3a1a19;--line:#2c374e;--bg:#0e1420;--txt:#e6eaf2}
@@ -140,7 +151,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.20 · 12/11 14:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.21 · 12/11 14:30</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -271,12 +282,14 @@ function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
 function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(l){l=String(l);var c=l.charAt(0);if(c==='✓')return CHK.replace('width="16" height="16"','width="18" height="18" style="vertical-align:-3px"')+' '+l.slice(2);if(c==='⚠')return WARN+l.slice(2);return l;}
+function plateHtml(p){var c=gcol(p.ident);var tint=c[0]+'55';
+  return '<div class="plate" style="--pc0:'+c[0]+'55;--pc1:'+c[0]+';--pc2:'+c[1]+';--pc3:'+c[2]+'"><div class="pt">115 年度基礎忠恕瑞周全真小狀元讀經會考</div><div class="pm"><div class="sc">'+two(p.no)+'</div><div class="nb"><b>'+esc(p.name)+'</b><span>'+esc(p.area)+'</span></div></div><div class="pb">第 '+esc(p.group)+' 組　'+esc(p.room)+'</div></div>';}
 function personHtml(p,label){
   var ok=String(label).charAt(0)==='✓'&&!VM;
   return '<div class="st">'+ico(label)+'</div>'+
   (ok?'<div class="goto"><span>請前往考場</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'')+
-  '<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
-  '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>'+
+  (VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+  '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
   '<div class="step"><span class="sl">陪考家屬<small>應到 '+p.comp+' 位</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
   '<button class="btn red undo" id="undo">'+W.undo+'</button>';
 }
@@ -394,9 +407,9 @@ function openSheet(no){
   var r=$('#result');if(!shHome){shHome=document.createComment('result-home');r.parentNode.insertBefore(shHome,r);}
   $('#shBody').appendChild(r);
   if(state.scans[no]){showResult('ok',personHtml(p,W.done));bindStep(p);$('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');return;}
-  showResult('','<div class="st" style="color:var(--mut)">'+(VM?'這位考生的資料正確嗎？':'確認報到？')+'</div><div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
+  showResult('','<div class="st" style="color:var(--mut)">'+(VM?'這位考生的資料正確嗎？':'確認報到？')+'</div>'+(VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>':'')+
     (VM?'<div class="meta"><div>區域：<b>'+esc(p.area)+'</b></div><div>組別：<b>'+esc(p.ident)+'</b></div><div>家屬人數：<b>'+p.comp+' 位</b></div></div>':
-    '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
+    plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
     ((p.comp&&!VM)?'<div class="step"><span class="sl">陪考家屬<small>'+(VM?'報名 '+p.comp+' 位・不對請調整':'報名 '+p.comp+' 位・請按實到')+'</small></span><span class="sc"><button id="pcm" aria-label="減少一位">−</button><b id="pcn">'+(VM?p.comp:0)+'</b><button id="pcp" aria-label="增加一位">＋</button></span></div>':'')+
     '<button class="btn confirm" id="doCk">'+(VM?'資料正確，確認':'確認報到')+'</button>'+(VM?'<div class="hint" style="margin-top:10px;text-align:center">資料有錯？請<b>不要</b>按確認，直接在群組回報。</div>':''));
   var pn=0;
