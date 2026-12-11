@@ -31,6 +31,7 @@ button.btn:disabled{opacity:.5}
 #scanBox input{flex:1;min-width:0;font-size:28px;letter-spacing:2px}
 #scanBox .btn{min-width:84px;font-size:20px}
 #cam{width:100%;min-height:52px}
+#camRow.hide{display:none!important}
 #scanBox input:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(47,85,151,.25)}
 #result{min-height:120px;border-radius:14px;padding:16px;border:3px solid var(--line);background:var(--card)}
 #result.ok{background:var(--okbg);border-color:var(--ok)}
@@ -151,7 +152,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.25 · 12/11 16:55</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.26 · 12/11 17:10</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -165,6 +166,7 @@ button{-webkit-user-select:none;user-select:none}
     </div>
     <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
       <div class="hint" style="margin-top:6px;text-align:center">掃碼槍可直接掃；手機請用相機。</div></div>
+    <div id="camRow" class="hide" style="margin-top:8px;display:flex;align-items:center;gap:8px"><label for="camSel" style="font-size:13px;color:var(--mut);white-space:nowrap">鏡頭</label><select id="camSel" style="flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;padding:0 8px"></select></div>
     <video id="vid" class="hide" playsinline muted></video>
   </div>
   <div id="result"><div class="st" style="color:var(--mut2);text-align:center;padding-top:30px">請掃描名牌 QR，或輸入流水號</div></div>
@@ -360,10 +362,34 @@ function loadJsQR(){
     var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);
   });
 }
-function startCam(){
+function camLabel(d,i){var l=d.label||('鏡頭 '+(i+1));
+  return l.replace(/Back /i,'後置 ').replace(/Front /i,'前置 ').replace(/Ultra Wide/i,'超廣角').replace(/Dual Wide/i,'雙鏡頭（廣角）').replace(/Dual/i,'雙鏡頭（自動切換）').replace(/Triple/i,'三鏡頭（自動切換）').replace(/Telephoto/i,'望遠').replace(/Camera/i,'相機');}
+function isAuto(l){return /dual|triple|雙|三鏡/i.test(l);}
+function setupCamSel(st,forced){
+  /* 回傳 true 代表已改用指定鏡頭重新啟動，這一輪不用再往下跑 */
+  if(!navigator.mediaDevices.enumerateDevices)return false;
+  var cur=st.getVideoTracks()[0],curId=cur&&cur.getSettings&&cur.getSettings().deviceId;
+  navigator.mediaDevices.enumerateDevices().then(function(ds){
+    var cams=ds.filter(function(d){return d.kind==='videoinput'});if(cams.length<2){$('#camRow').classList.add('hide');return;}
+    var sel=$('#camSel');sel.innerHTML=cams.map(function(d,i){return '<option value="'+esc(d.deviceId)+'">'+esc(camLabel(d,i))+'</option>'}).join('');
+    $('#camRow').classList.remove('hide');
+    var want=LS.get('camId');
+    var ok=cams.some(function(d){return d.deviceId===want});
+    if(!ok){ /* 沒選過：預設挑「單一、非自動切換、非超廣角」的後置鏡頭 */
+      var pick=cams.filter(function(d){var l=d.label||'';return /back|rear|後置|environment/i.test(l)&&!isAuto(l)&&!/ultra|超廣角|tele|望遠/i.test(l)})[0];
+      want=pick?pick.deviceId:curId;}
+    sel.value=want;
+    if(!forced&&want&&want!==curId){stopCam();LS.set('camId',want);startCam(want);}
+    else if(!ok&&want){LS.set('camId',want);}
+  }).catch(function(){});
+  return false;
+}
+function startCam(forceId){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('此瀏覽器不支援相機，請改用掃碼槍或手動輸入');return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(st){
+  var cons=forceId?{deviceId:{exact:forceId}}:{facingMode:'environment'};
+  navigator.mediaDevices.getUserMedia({video:cons,audio:false}).then(function(st){
     camStream=st;var v=$('#vid');v.srcObject=st;v.classList.remove('hide');v.play();$('#cam').textContent='關閉相機';
+    setupCamSel(st,!!forceId);
     var useBD=('BarcodeDetector' in window);
     if(useBD){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){useBD=false}}
     var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
@@ -377,7 +403,7 @@ function startCam(){
       },150);
     };
     if(useBD)go();else loadJsQR().then(go).catch(function(){alert('無法載入掃碼元件，請改用掃碼槍或手動輸入');stopCam();});
-  }).catch(function(){alert('無法開啟相機，請允許相機權限');});
+  }).catch(function(){if(forceId){LS.del('camId');startCam();return;}alert('無法開啟相機，請允許相機權限');});
 }
 
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
@@ -493,7 +519,8 @@ $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data
 $('#gear').onclick=function(){var open=!$('#p-cfg').classList.contains('hide');showTab(open?'scan':'cfg');};
 $('#go').onclick=submitInput;
 $('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitInput();}});
-$('#cam').onclick=function(){camStream?stopCam():startCam()};
+$('#cam').onclick=function(){camStream?stopCam():startCam(LS.get('camId')||undefined)};
+$('#camSel').onchange=function(){LS.set('camId',this.value);stopCam();startCam(this.value);};
 $('#q').addEventListener('input',renderMiss);
 $('#save').onclick=function(){
   cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);state.demo=false;
