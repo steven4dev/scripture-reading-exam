@@ -151,7 +151,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.23 · 12/11 16:25</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.24 · 12/11 16:40</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -348,7 +348,13 @@ function stopCam(){if(camTimer){clearInterval(camTimer);camTimer=null}if(camStre
 var multiOn=false;
 function hintMulti(on){if(on===multiOn)return;multiOn=on;var h=document.getElementById('multiHint');if(h)h.style.display=on?'block':'none';}
 function onCode(txt){
-  var now=Date.now();if(txt===lastCode&&now-lastAt<3000)return;lastCode=txt;lastAt=now;checkin(txt);
+  var now=Date.now();
+  var sh=document.getElementById('sheet');if(sh&&!sh.classList.contains('hide'))return;   /* 確認視窗開著時不再處理新掃描 */
+  if(txt===lastCode&&now-lastAt<3000)return;lastCode=txt;lastAt=now;
+  /* 手機相機掃到：先跳出名牌讓人核對，按「確認報到」才算；掃碼槍／手動輸入仍直接報到 */
+  var no=parseInt(String(txt).replace(/\D/g,''),10);
+  if(!VM&&no&&state.byNo[no]&&!state.scans[no]){try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}beep(true);openSheet(no);return;}
+  checkin(txt);
 }
 function loadJsQR(){
   return new Promise(function(res,rej){
@@ -463,7 +469,7 @@ function fixForm(p){
     renderMiss();
   };
 }
-function closeSheet(){
+function closeSheet(){lastAt=Date.now();
   if(shHome&&shHome.parentNode){shHome.parentNode.insertBefore($('#result'),shHome.nextSibling);}
   $('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');renderMiss();
 }
