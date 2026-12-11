@@ -333,8 +333,15 @@ function renderMiss(){
 function absList(){var o=AREAS.slice();return state.roster.filter(function(p){return !state.scans[p.no]}).sort(function(x,y){var ix=o.indexOf(x.area),iy=o.indexOf(y.area);return (ix<0?99:ix)-(iy<0?99:iy)||x.no-y.no});}
 function nowStr(){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
 document.addEventListener('DOMContentLoaded',function(){
-  $('#exCopy').onclick=function(){var L=absList(),t='缺考名單（'+nowStr()+'，共'+L.length+'人）\n',cur='';
-    L.forEach(function(p){if(p.area!==cur){cur=p.area;t+='\n【'+cur+'】\n'}t+=two(p.no)+' '+p.name+'　第'+p.group+'組 '+p.room+'\n'});
+  $('#exCopy').onclick=function(){
+    /* LINE 一行約 12 字：每行 序號+姓名+組別 控制在 12 字內；依單位（區）分段 */
+    var L=absList(),n=nowStr().slice(5),by={};L.forEach(function(p){(by[p.area]=by[p.area]||[]).push(p)});
+    var ord=AREAS.slice();Object.keys(by).forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
+    state.roster.forEach(function(p){if(ord.indexOf(p.area)<0)ord.push(p.area)});
+    var t='缺考名單\n'+n+'\n共 '+L.length+' 人\n';
+    ord.forEach(function(a){var x=by[a];if(!x){if(state.roster.some(function(p){return p.area===a}))t+='\n【'+a+'】全到\n';return}
+      t+='\n【'+a+'】缺'+x.length+'人\n';
+      x.forEach(function(p){t+=two(p.no)+' '+p.name+' '+p.group+'組\n'});});
     var done=function(){var b=$('#exCopy'),o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1500)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('請手動複製',t)});else prompt('請手動複製',t);};
 });
