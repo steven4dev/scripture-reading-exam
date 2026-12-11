@@ -151,7 +151,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.24 · 12/11 16:40</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.25 · 12/11 16:55</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -166,7 +166,6 @@ button{-webkit-user-select:none;user-select:none}
     <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
       <div class="hint" style="margin-top:6px;text-align:center">掃碼槍可直接掃；手機請用相機。</div></div>
     <video id="vid" class="hide" playsinline muted></video>
-    <div id="multiHint" class="hint" style="display:none;text-align:center;margin-top:6px;color:var(--warn);font-weight:700">畫面內有多個 QR，請靠近、只對準一個</div>
   </div>
   <div id="result"><div class="st" style="color:var(--mut2);text-align:center;padding-top:30px">請掃描名牌 QR，或輸入流水號</div></div>
   <div class="card" style="margin-top:12px">
@@ -345,8 +344,7 @@ function submitInput(){var v=$('#no').value;$('#no').value='';checkin(v);$('#no'
 /* ---------- 相機掃碼 ---------- */
 var camStream=null,camTimer=null,det=null,lastCode='',lastAt=0,jsqrLoaded=false;
 function stopCam(){if(camTimer){clearInterval(camTimer);camTimer=null}if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}$('#vid').classList.add('hide');hintMulti(false);$('#cam').textContent='開啟相機掃碼';}
-var multiOn=false;
-function hintMulti(on){if(on===multiOn)return;multiOn=on;var h=document.getElementById('multiHint');if(h)h.style.display=on?'block':'none';}
+function hintMulti(){}
 function onCode(txt){
   var now=Date.now();
   var sh=document.getElementById('sheet');if(sh&&!sh.classList.contains('hide'))return;   /* 確認視窗開著時不再處理新掃描 */
@@ -364,25 +362,19 @@ function loadJsQR(){
 }
 function startCam(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('此瀏覽器不支援相機，請改用掃碼槍或手動輸入');return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(st){
     camStream=st;var v=$('#vid');v.srcObject=st;v.classList.remove('hide');v.play();$('#cam').textContent='關閉相機';
     var useBD=('BarcodeDetector' in window);
     if(useBD){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){useBD=false}}
     var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
     var go=function(){
-      var cand=null,candN=0;
-      var feed=function(vals){
-        /* 只認「畫面內剛好一個 QR，且連續兩次讀到同一個」才報到，避免移動手機時掃到旁邊那列 */
-        if(vals.length!==1){cand=null;candN=0;if(vals.length>1)hintMulti(true);return;}
-        hintMulti(false);
-        if(vals[0]===cand){candN++}else{cand=vals[0];candN=1}
-        if(candN>=2){candN=0;onCode(cand)}
-      };
+      var busy=false;
       camTimer=setInterval(function(){
-        if(!v.videoWidth)return;
-        if(useBD){det.detect(v).then(function(r){feed((r||[]).map(function(x){return x.rawValue}).filter(Boolean))}).catch(function(){});}
-        else{cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var im=cx.getImageData(0,0,cv.width,cv.height);var c=window.jsQR(im.data,cv.width,cv.height);feed(c&&c.data?[c.data]:[]);}
-      },200);
+        if(!v.videoWidth||busy)return;
+        /* 讀到就交給 onCode；真正把關靠「確認報到」視窗，所以這裡不再要求連讀兩次 */
+        if(useBD){busy=true;det.detect(v).then(function(r){busy=false;if(r&&r.length){var m=r[0],i,a,best=0;for(i=0;i<r.length;i++){a=(r[i].boundingBox?r[i].boundingBox.width*r[i].boundingBox.height:0);if(a>best){best=a;m=r[i]}}onCode(m.rawValue)}}).catch(function(){busy=false});}
+        else{cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var im=cx.getImageData(0,0,cv.width,cv.height);var c=window.jsQR(im.data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(c&&c.data)onCode(c.data);}
+      },150);
     };
     if(useBD)go();else loadJsQR().then(go).catch(function(){alert('無法載入掃碼元件，請改用掃碼槍或手動輸入');stopCam();});
   }).catch(function(){alert('無法開啟相機，請允許相機權限');});
