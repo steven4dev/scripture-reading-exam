@@ -196,6 +196,10 @@ button{-webkit-user-select:none;user-select:none}
   <div class="card">
     <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" aria-label="搜尋未報到" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="exCsv" type="button" style="flex:1;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:10px;font-size:15px;font-weight:600">匯出缺考名單 CSV</button>
+      <button id="exCopy" type="button" style="flex:1;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:10px;font-size:15px;font-weight:600">複製名單文字</button>
+    </div>
   </div>
   <div class="card tw">
     <table><thead><tr><th>序號</th><th>姓名</th><th>區域</th><th>組別</th><th>考場</th><th>家屬</th></tr></thead><tbody id="missBody"></tbody></table>
@@ -327,6 +331,17 @@ function renderMiss(){
   $('#missCount').textContent='未報到 '+list.length+' 人';
   $('#missBody').innerHTML=list.map(function(p){return '<tr><td>'+two(p.no)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.group)+'</td><td>'+esc(p.room)+'</td><td>'+p.comp+'</td></tr>';}).join('');
 }
+function absList(){var o=AREAS.slice();return state.roster.filter(function(p){return !state.scans[p.no]}).sort(function(x,y){var ix=o.indexOf(x.area),iy=o.indexOf(y.area);return (ix<0?99:ix)-(iy<0?99:iy)||x.no-y.no});}
+function nowStr(){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
+document.addEventListener('DOMContentLoaded',function(){
+  $('#exCsv').onclick=function(){var L=absList(),rows=[['序號','姓名','區域','對象','組別','考場','陪同人數']].concat(L.map(function(p){return [two(p.no),p.name,p.area,p.ident,p.group,p.room,p.comp]}));
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='缺考名單-'+nowStr().replace(/[\/: ]/g,'')+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);};
+  $('#exCopy').onclick=function(){var L=absList(),t='缺考名單（'+nowStr()+'，共'+L.length+'人）\n',cur='';
+    L.forEach(function(p){if(p.area!==cur){cur=p.area;t+='\n【'+cur+'】\n'}t+=two(p.no)+' '+p.name+'　第'+p.group+'組 '+p.room+'\n'});
+    var done=function(){var b=$('#exCopy'),o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('請手動複製',t)});else prompt('請手動複製',t);};
+});
 function renderAll(){renderDash();renderMiss();}
 
 var repData=[],repOpen={};
