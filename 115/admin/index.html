@@ -217,7 +217,7 @@ button{-webkit-user-select:none;user-select:none}
 </main>
 <button class="btn sec" id="exitBig">離開大螢幕</button>
 <script>
-var VERIFY=true;/* 名單檢核期間暫時用；正式報到前改 false */
+var VERIFY=false;/* 名單檢核期間暫時用；正式報到前改 false */
 document.addEventListener('DOMContentLoaded',function(){if(VERIFY){var b=document.querySelector('#tabs button[data-t=rep]');if(b)b.style.display='none';}});
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
 (function(){
