@@ -165,7 +165,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.34 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.36 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -393,6 +393,7 @@ function loadJsQR(){
   });
 }
 function camLabel(d,i){var l=d.label||('鏡頭 '+(i+1));
+  if(/facing back/i.test(l))return '後置鏡頭 '+(i+1)+(i===0?'（通常是主鏡頭）':'');
   return l.replace(/Back /i,'後置 ').replace(/Front /i,'前置 ').replace(/Ultra Wide/i,'超廣角').replace(/Dual Wide/i,'雙鏡頭（廣角）').replace(/Dual/i,'雙鏡頭（自動切換）').replace(/Triple/i,'三鏡頭（自動切換）').replace(/Telephoto/i,'望遠').replace(/Camera/i,'相機');}
 function isAuto(l){return /dual|triple|雙|三鏡/i.test(l);}
 function setupCamSel(st,forced){
@@ -421,6 +422,7 @@ function startCam(forceId){
   navigator.mediaDevices.getUserMedia({video:cons,audio:false}).then(function(st){
     camStream=st;var v=$('#vid');v.srcObject=st;v.classList.remove('hide');v.play();$('#cam').textContent='關閉相機';
     setupCamSel(st,!!forceId);
+    try{var tk=st.getVideoTracks()[0],cp=tk.getCapabilities&&tk.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.indexOf('continuous')>=0)tk.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});}catch(e){}
     var useBD=('BarcodeDetector' in window);
     if(useBD){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){useBD=false}}
     var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
@@ -460,7 +462,7 @@ function renderMiss(){
       ms.sort(function(x,y){return x.no-y.no}).forEach(function(p){
         var d=!!state.scans[p.no];
         var fx=false;
-        out+='<button class="pr'+(d?' done':'')+(fx?' fxr':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+(VM?esc(p.ident)+'｜家屬 '+p.comp+' 位':esc(p.ident)+'｜'+esc(p.room)+(p.comp?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:''))+'</small></span>'+(d?'<span class="go ok">'+CHK+' '+W.done.slice(2)+'</span>':fx?'<span class="go fx">已回報更正 ›</span>':'<span class="go">點我'+W.ck+' ›</span>')+'</button>';});
+        out+='<button class="pr'+(d?' done':'')+(fx?' fxr':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+(VM?esc(p.ident)+'｜家屬 '+p.comp+' 位':esc(p.ident)+'｜'+esc(p.room)+((p.comp||p.compIn)?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:''))+'</small></span>'+(d?'<span class="go ok">'+CHK+' '+W.done.slice(2)+'</span>':fx?'<span class="go fx">已回報更正 ›</span>':'<span class="go">點我'+W.ck+' ›</span>')+'</button>';});
     }
     out+='</div>';});
   $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">沒有符合的考生</div>';
