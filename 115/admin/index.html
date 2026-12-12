@@ -50,7 +50,7 @@ ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .tile .k{font-size:14px;color:var(--mut)}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:var(--mut)}
 .bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:'l n' 't t';gap:4px 8px;align-items:baseline;margin:10px 0;font-size:16px}
-.bar>span:first-child{grid-area:l;font-weight:600}.bar .n{grid-area:n}.bar .tr{grid-area:t}
+.bar>span:first-child{grid-area:l;font-weight:600;display:flex;align-items:center;gap:6px}.bar.ex{cursor:pointer;min-height:44px}.bar .cv{display:inline-flex;transition:transform .15s;color:var(--mut2)}.bar.open .cv{transform:rotate(90deg)}.bar .n{grid-area:n}.bar .tr{grid-area:t}
 .bar .tr{height:14px;background:var(--soft);border-radius:9px;overflow:hidden}
 .bar .fi{height:100%;background:var(--ok)}
 .bar .n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -168,7 +168,7 @@ button{-webkit-user-select:none;user-select:none}
 .df .ic{width:.9em;height:.9em}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.19 · 12/12 11:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.20 · 12/12 11:35</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -266,15 +266,22 @@ function refresh(){
   }).catch(function(e){setOnline(false,'離線：'+e.message);});
 }
 function groupBy(f){var m={};state.roster.forEach(function(p){var k=f(p);if(k==null)return;m[k]=m[k]||{t:0,a:0};m[k].t++;if(state.scans[p.no])m[k].a++;});return m;}
-function bars(el,order,m){
-  $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k];
-    return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';}).join('');
+var openS=null;
+function stageOf(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident}
+function bars(el,order,m,ex){
+  $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k],o=ex&&openS===k;
+    var h='<div class="bar'+(ex?' ex':'')+(o?' open':'')+'"'+(ex?' role="button" tabindex="0" data-s="'+esc(k)+'" aria-expanded="'+o+'"':'')+'><span>'+(ex?'<span class="cv">'+ICN.chev+'</span>':'')+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
+    if(o){var ps=state.roster.filter(function(p){return stageOf(p)===k}).sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
+      h+='<div class="rp gp"><div class="mem" style="padding-left:12px;border-top:0"><b>'+esc(k)+'</b><span class="hint" style="margin-left:auto">未到 '+(x.t-x.a)+' 人／共 '+x.t+' 人</span></div>'+(ps.map(function(p){return memHtml(p,'s')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
+    return h;}).join('');
 }
+$('#byStage').addEventListener('click',function(e){var b=e.target.closest('.bar.ex');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-s');openS=(openS===k?null:k);renderDash();});
+$('#byStage').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var b=e.target.closest('.bar.ex');if(!b)return;e.preventDefault();b.click();});
 
 var openK={},fltM='all';
 function stg(t){t=String(t||'');var N={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6},m=t.match(/^國小組(.)(.)年級/);if(m&&N[m[1]]&&N[m[2]])return '國小'+N[m[1]]+'-'+N[m[2]]+'年';return t.replace(/組$/,'')}
 function rms(r){return String(r||'').replace(/^一樓/,'1F').replace(/^二樓/,'2F').replace(/^三樓/,'3F').replace(/廂$/,'')}
-function memHtml(p,mode){var a=!!state.scans[p.no],ci=p.compIn||0,G=isNaN(parseInt(p.group,10))?esc(p.group):'第'+esc(p.group)+'組',sub=(mode==='g'?[esc(p.area)]:mode==='r'?[esc(p.area),G]:[G,esc(rms(p.room))]).concat([esc(stg(p.ident))]).join('・');
+function memHtml(p,mode){var a=!!state.scans[p.no],ci=p.compIn||0,G=isNaN(parseInt(p.group,10))?esc(p.group):'第'+esc(p.group)+'組',sub=(mode==='s'?[esc(p.area),G,esc(rms(p.room))]:(mode==='g'?[esc(p.area)]:mode==='r'?[esc(p.area),G]:[G,esc(rms(p.room))]).concat([esc(stg(p.ident))])).join('・');
   if(fltM==='miss'&&a)return'';if(fltM==='in'&&!a)return'';
   return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+sub+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+(VERIFY?'':ci+'/')+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
 function hd(k,open,cls,label,x){var f=x.a===x.t,sy=cls==='g2'?'<span class="sy '+(f?'full':(x.a?'part':''))+'">'+(f?'全到':(x.a?'部分':'未到'))+'</span>':'';
@@ -322,7 +329,7 @@ function renderDash(){
   var rec=state.order.slice(-8).reverse();
   $('#recent').innerHTML=rec.map(function(n){var p=state.byNo[n];return p?'<li><b>'+two(n)+'</b> '+esc(p.name)+'<span class="hint">　'+esc(p.area)+'｜第'+esc(p.group)+'組｜'+esc(p.room)+'</span></li>':'';}).join('')||'<li class="hint">尚無報到</li>';
   renderTree();
-  var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
+  var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st,true);
   renderRooms();
   var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
   $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到');return '<button type="button" class="g '+c+(openG===k?' open':'')+'" data-g="'+esc(k)+'" aria-expanded="'+(openG===k)+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span></button>';}).join('');
