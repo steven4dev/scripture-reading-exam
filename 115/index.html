@@ -88,7 +88,7 @@ td{white-space:nowrap}
 .tw th{position:sticky;top:0;z-index:1}
 .hide{display:none}
 .big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
-.hint{font-size:14px;color:var(--mut)}
+.hint{text-wrap:balance;font-size:14px;color:var(--mut)}
 .cfgline{margin:10px 0}
 label{font-weight:600;display:block;margin:10px 0 4px}
 button:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
@@ -165,7 +165,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.32 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.33 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -179,11 +179,11 @@ button{-webkit-user-select:none;user-select:none}
     </div>
     <div id="sres" class="hide"></div>
     <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
-      <div class="hint" style="margin-top:6px;text-align:center">現場工作人員會提供 QR Code，可用相機掃碼；也可以直接在上方輸入姓名、單位（區）找人。</div></div>
+      <div class="hint" style="margin-top:6px;text-align:center">現場工作人員會提供 QR Code，可用相機掃碼，<br>也可以直接在上方輸入找人。</div></div>
     <div id="camRow" class="hide" style="margin-top:8px;display:flex;align-items:center;gap:8px"><label for="camSel" style="font-size:13px;color:var(--mut);white-space:nowrap">鏡頭</label><select id="camSel" style="flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;padding:0 8px"></select></div>
     <video id="vid" class="hide" playsinline muted></video>
   </div>
-  <div id="result"><div class="st" style="color:var(--mut2);text-align:center;padding-top:30px">輸入姓名、單位或流水號找人<small style="display:block;margin-top:10px;font-size:15px;font-weight:400;line-height:1.5">現場工作人員會提供 QR Code，<br>也可以用相機或掃碼槍掃描報到。</small></div></div>
+  <div id="result"><div class="st" style="text-wrap:balance;color:var(--mut2);text-align:center;padding-top:30px">輸入姓名、單位或流水號找人<small style="display:block;margin-top:10px;font-size:15px;font-weight:400;line-height:1.5">現場工作人員會提供 QR Code，<br>也可以用相機或掃碼槍掃描報到。</small></div></div>
   <div class="card" style="margin-top:12px">
     <h2>最近報到</h2>
     <ul class="rec" id="recent"></ul>
