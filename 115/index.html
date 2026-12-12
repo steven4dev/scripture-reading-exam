@@ -162,10 +162,14 @@ button{-webkit-user-select:none;user-select:none}
 .df .ic{width:.9em;height:.9em}
 :root[data-theme=dark] #sheetBg{background:rgba(0,0,0,.6)}
 :root[data-theme=dark] .goto em{color:#ffd666}
+
+/* 一般使用者不顯示連線設定（網址加 ?cfg=1 才出現） */
+body:not(.adm) #gear{display:none!important}
+body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2,body:not(.adm) #queueCard{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.36 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.37 · 12/12 13:50</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -210,7 +214,7 @@ button{-webkit-user-select:none;user-select:none}
     </div>
     <p class="hint">網址只存在這支裝置的瀏覽器裡，不會上傳。考生名單不在本網站，而是從你的 Google 試算表讀取。</p>
   </div>
-  <div class="card"><h2>待上傳的離線紀錄</h2><div id="queueInfo" class="hint">0 筆</div></div>
+  <div class="card" id="queueCard"><h2>待上傳的離線紀錄</h2><div id="queueInfo" class="hint">0 筆</div></div>
 </section>
 </main>
 
@@ -564,12 +568,13 @@ $('#save').onclick=function(){
 $('#demo').onclick=function(){state.demo=true;demoData=makeDemo();state.queue=[];saveQueue();setOnline(true,'試玩模式');refresh().then(function(){setOnline(true,'試玩模式');showTab('scan')});};
 $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？'))return;LS.del('cfgUrl');cfg={url:''};$('#cfgUrl').value='';};
 
+document.addEventListener('DOMContentLoaded',function(){if(/[?&]cfg=1/.test(location.search))document.body.classList.add('adm')});
 /* ---------- 啟動 ---------- */
 $('#cfgUrl').value=cfg.url;saveQueue();renderRecent();
 if(VM){document.title='小狀元讀經會考 名單檢核';$('header h1').textContent='名單檢核';$('#tabs').style.display='none';$('#gear').style.display='none';}
 if(/[?&]demo=1/.test(location.search)){state.demo=true;demoData=makeDemo();setOnline(true,'試玩模式');refresh().then(function(){showTab(VM?'miss':'scan')});}
 else if(cfg.url){refresh();showTab(VM?'miss':'scan');}
-else{showTab('cfg');setOnline(false,'尚未設定');}
+else{showTab('cfg');setOnline(false,'尚未設定');if(!/[?&]cfg=1/.test(location.search))$('#p-cfg').insertAdjacentHTML('afterbegin','<div class="card"><p class="hint" style="font-size:15px">尚未連線。請用主辦提供的連結開啟，<br>或按下方「試玩」先熟悉操作。</p></div>');}
 setInterval(function(){if(document.hidden)return;flush();refresh();},8000);
 setInterval(flush,4000);
 window.addEventListener('online',function(){flush();refresh();});

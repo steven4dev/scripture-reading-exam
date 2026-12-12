@@ -169,9 +169,13 @@ button{-webkit-user-select:none;user-select:none}
 .sy .ic{width:1.05em;height:1.05em;margin-right:2px}
 .hd .cv .ic{width:16px;height:16px;vertical-align:middle}
 .df .ic{width:.9em;height:.9em}
+
+/* 一般使用者不顯示連線設定（網址加 ?cfg=1 才出現） */
+body:not(.adm) #gear{display:none!important}
+body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.22 · 12/12 12:05</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.23 · 12/12 13:50</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -205,7 +209,9 @@ button{-webkit-user-select:none;user-select:none}
     <input id="q" type="search" placeholder="搜尋姓名／區域／組別／考場" aria-label="搜尋未報到" style="font-size:18px">
     <div class="hint" id="missCount" style="margin-top:6px"></div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <button id="exCopy" type="button" style="flex:1;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:10px;font-size:15px;font-weight:600">複製名單文字</button>
+      <button id="exLine" type="button" style="flex:1 1 100%;min-height:48px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:16px;font-weight:700">回報到 LINE 群組</button>
+      <button id="exCopy" type="button" style="flex:1 1 100%;min-height:40px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:10px;font-size:14px;font-weight:600">只複製名單文字</button>
+      <div id="exParts" style="flex:1 1 100%"></div>
     </div>
   </div>
   <div class="card tw">
@@ -247,7 +253,7 @@ function makeDemo(){
   var rooms=['一樓西一廂','一樓東三廂','二樓懷恩堂','二樓會議室','三樓西廂','三樓東廂','B1東一廂','B1東二廂'];
   var ids=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'];
   var r=[],s=[],i;
-  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:i%2?i%3:0});if(i%3!==0)s.push(i);}
+  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:i%2?i%3:0,judge:'示範考官'+(((i-1)%12)+1)});if(i%3!==0)s.push(i);}
   return {roster:r,scans:s};
 }
 function api(){
@@ -346,7 +352,7 @@ function placeGroupPanel(){
   var ps=state.roster.filter(function(p){return String(p.group)===openG}).sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
   var miss=ps.filter(function(p){return !state.scans[p.no]}).length;
   var d=document.createElement('div');d.className='rp gp';
-  d.innerHTML='<div class="mem" style="padding-left:12px;border-top:0"><b>'+(isNaN(parseInt(openG,10))?esc(openG):'第'+esc(openG)+'組')+'</b><span class="hint">'+esc((ps[0]&&ps[0].room)||'')+'</span><span class="hint" style="margin-left:auto">未到 '+miss+' 人／共 '+ps.length+' 人</span></div>'+(ps.map(function(p){return memHtml(p,'g')}).join('')||'<div class="mem hint">這一組沒有考生</div>');
+  d.innerHTML='<div class="mem" style="padding-left:12px;border-top:0"><b>'+(isNaN(parseInt(openG,10))?esc(openG):'第'+esc(openG)+'組')+'</b><span class="hint">'+esc((ps[0]&&ps[0].room)||'')+'</span>'+(ps[0]&&ps[0].judge?'<span class="hint">考官 '+esc(ps[0].judge)+'</span>':'')+'<span class="hint" style="margin-left:auto">未到 '+miss+' 人／共 '+ps.length+' 人</span></div>'+(ps.map(function(p){return memHtml(p,'g')}).join('')||'<div class="mem hint">這一組沒有考生</div>');
   var n=(getComputedStyle(g).gridTemplateColumns.split(' ').length)||1,at=Math.min(cells.length-1,Math.floor(idx/n)*n+n-1);
   cells[at].insertAdjacentElement('afterend',d);
 }
@@ -360,17 +366,34 @@ function renderMiss(){
 function absList(){var o=AREAS.slice();return state.roster.filter(function(p){return !state.scans[p.no]}).sort(function(x,y){var ix=o.indexOf(x.area),iy=o.indexOf(y.area);return (ix<0?99:ix)-(iy<0?99:iy)||x.no-y.no});}
 function nowStr(){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
 document.addEventListener('DOMContentLoaded',function(){
-  $('#exCopy').onclick=function(){
-    /* LINE 一行約 12 字：每行 序號+姓名+組別 控制在 12 字內；依單位（區）分段 */
-    var L=absList(),n=nowStr().slice(5),by={};L.forEach(function(p){(by[p.area]=by[p.area]||[]).push(p)});
+  /* LINE 一行約 12 字：每行 序號+姓名+組別 控制在 12 字內；依單位（區）分段 */
+  function missBlocks(){
+    var L=absList(),by={};L.forEach(function(p){(by[p.area]=by[p.area]||[]).push(p)});
     var ord=AREAS.slice();Object.keys(by).forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
     state.roster.forEach(function(p){if(ord.indexOf(p.area)<0)ord.push(p.area)});
-    var t='缺考名單\n'+n+'\n共 '+L.length+' 人\n';
-    ord.forEach(function(a){var x=by[a];if(!x){if(state.roster.some(function(p){return p.area===a}))t+='\n【'+a+'】全到\n';return}
-      t+='\n【'+a+'】缺'+x.length+'人\n';
-      x.forEach(function(p){t+=two(p.no)+' '+p.name+' '+p.group+'組\n'});});
-    var done=function(){var b=$('#exCopy'),o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1500)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('請手動複製',t)});else prompt('請手動複製',t);};
+    var bl=[];
+    ord.forEach(function(a){var x=by[a],t;if(!x){if(!state.roster.some(function(p){return p.area===a}))return;t='\u3010'+a+'\u3011\u5168\u5230\n'}
+      else{t='\u3010'+a+'\u3011\u7f3a'+x.length+'\u4eba\n';x.forEach(function(p){t+=two(p.no)+' '+p.name+' '+p.group+'\u7d44\n'})}
+      bl.push(t)});
+    return {n:L.length,bl:bl};
+  }
+  function missParts(){
+    var m=missBlocks(),head='\u7f3a\u8003\u540d\u55ae\n'+nowStr().slice(5)+'\n\u5171 '+m.n+' \u4eba\n',parts=[],cur='';
+    m.bl.forEach(function(t){if(cur&&(cur+t).length>300){parts.push(cur);cur=''}cur+='\n'+t});
+    if(cur)parts.push(cur);if(!parts.length)parts=['\n'];
+    return parts.map(function(t,i){return (i?'\u7f3a\u8003\u540d\u55ae\uff08'+(i+1)+'/'+parts.length+'\uff09\n':head+(parts.length>1?'\uff08'+1+'/'+parts.length+'\uff09\n':''))+t.replace(/^\n/,'')});
+  }
+  var lineUrl=function(t){return 'https://line.me/R/share?text='+encodeURIComponent(t)};
+  $('#exLine').onclick=function(){
+    var ps=missParts(),box=$('#exParts');box.innerHTML='';
+    if(ps.length===1){location.href=lineUrl(ps[0]);return}
+    box.innerHTML='<div class="hint" style="margin:8px 0">\u540d\u55ae\u8f03\u9577\uff0c\u5206 '+ps.length+' \u5247\u50b3\u9001\uff0c\u4f9d\u5e8f\u6309\uff1a</div>'+ps.map(function(t,i){return '<button type="button" class="exp" data-i="'+i+'" style="width:100%;min-height:44px;margin-bottom:8px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:16px;font-weight:700">\u50b3\u7b2c '+(i+1)+' \u5247\u5230 LINE</button>'}).join('');
+    box.onclick=function(e){var b=e.target.closest('.exp');if(b)location.href=lineUrl(ps[+b.getAttribute('data-i')])};
+  };
+  $('#exCopy').onclick=function(){
+    var t=missParts().join('\n');
+    var done=function(){var b=$('#exCopy'),o=b.textContent;b.textContent='\u5df2\u8907\u88fd';setTimeout(function(){b.textContent=o},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('\u8acb\u624b\u52d5\u8907\u88fd',t)});else prompt('\u8acb\u624b\u52d5\u8907\u88fd',t);};
 });
 function renderAll(){renderDash();renderMiss();}
 

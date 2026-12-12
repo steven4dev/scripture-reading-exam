@@ -48,9 +48,12 @@ function roster_() {
   var sh = SpreadsheetApp.getActive().getSheetByName(ROSTER);
   var n = sh.getLastRow() - 1;
   var v = sh.getRange(2, 1, n, 9).getValues();
+  /* 考官對照表：名冊 N 欄（組別）、O 欄（考官），第 2～51 列 */
+  var jd = {};
+  sh.getRange(2, 14, 50, 2).getValues().forEach(function (j) { if (j[0] !== '') jd[String(j[0])] = String(j[1] || ''); });
   return v.filter(function (r) { return r[0] !== ''; }).map(function (r) {
     return { no: Number(r[0]), name: r[1], area: r[2], ident: r[3], group: String(r[4]),
-             room: r[5], comp: Number(r[6]) || 0, compIn: Number(r[8]) || 0 };
+             room: r[5], comp: Number(r[6]) || 0, compIn: Number(r[8]) || 0, judge: jd[String(r[4])] || '' };
   });
 }
 
