@@ -121,6 +121,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .cell .rn{font-size:15px;font-weight:700}.cell .rc{font-size:20px;font-weight:800;color:var(--navy);margin-top:2px}.cell .rc small{font-size:13px;font-weight:400;color:var(--mut)}
 .cell .tr{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.cell .fi{height:100%;background:var(--ok)}
 .cell.full{background:var(--okbg);border-color:var(--ok)}.cell.none .rc{color:var(--mut2)}
+.cell.open,.cell.open.full,.cell.open.none{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 2px var(--navy);color:var(--card)}
+:root .cell.open .rn,:root .cell.open .rc,:root .cell.open.none .rc,:root .cell.open.full .rc,:root .cell.open .rc small{color:var(--card)}
+.cell.open .tr{background:rgba(255,255,255,.35)}.cell.open .fi{background:var(--card)}
 .cell.empty{visibility:hidden}
 .rp{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px 0}
 .rp .mem{padding-left:12px}
@@ -153,7 +156,7 @@ button{-webkit-user-select:none;user-select:none}
 :root[data-theme=dark] button.btn{color:#fff}
 :root[data-theme=dark] button.btn.red{background:#b3342f}
 :root[data-theme=dark] .bdg{color:#1a1200}
-:root[data-theme=dark] .chips button.on,:root[data-theme=dark] .cell.open{color:#fff}
+:root[data-theme=dark] .chips button.on{color:#fff}
 :root[data-theme=dark] .g.part{border-color:#8a6a10}
 :root[data-theme=dark] .rc.changed{border-color:#8a6a10}
 :root[data-theme=dark] .cell .rc,:root[data-theme=dark] .tile .v{color:var(--navy)}
@@ -168,7 +171,7 @@ button{-webkit-user-select:none;user-select:none}
 .df .ic{width:.9em;height:.9em}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.20 · 12/12 11:35</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.21 · 12/12 11:55</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -307,13 +310,13 @@ function renderRooms(){
   var other=[];state.roster.forEach(function(p){if(p.room&&!known[p.room]&&other.indexOf(p.room)<0)other.push(p.room)});
   var fl=ROOMS.concat(other.length?[['其他',other]]:[]),out='';
   fl.forEach(function(f){
-    var open=null,cells=f[1].map(function(r){
+    var open=null,openR='',cells=f[1].map(function(r){
       var ps=state.roster.filter(function(p){return p.room===r});
       if(!ps.length)return '<div class="cell empty"></div>';
-      var a=ps.filter(function(p){return state.scans[p.no]}).length,k='r:'+r,o=!!openK[k];if(o)open=ps;
+      var a=ps.filter(function(p){return state.scans[p.no]}).length,k='r:'+r,o=!!openK[k];if(o){open=ps;openR=r;}
       return '<button class="cell '+(a===ps.length?'full':(a?'':'none'))+(o?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+o+'"><div class="rn">'+esc(r.replace(/^(三樓|二樓|一樓|B1)/,''))+'</div><div class="rc">'+a+'<small> / '+ps.length+'</small></div><div class="tr"><div class="fi" style="width:'+pct(a,ps.length)+'%"></div></div></button>';}).join('');
     var panel='';
-    if(open){var m=open.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});panel='<div class="rp">'+(m.map(function(p){return memHtml(p,'r')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
+    if(open){var m=open.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});panel='<div class="rp gp"><div class="mem" style="padding-left:12px;border-top:0"><b>'+esc(openR)+'</b><span class="hint" style="margin-left:auto">未到 '+open.filter(function(p){return !state.scans[p.no]}).length+' 人／共 '+open.length+' 人</span></div>'+(m.map(function(p){return memHtml(p,'r')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
     out+='<div class="fl"><div class="lv">'+esc(f[0])+'</div><div class="cells">'+cells+panel+'</div></div>';});
   $('#byRoom').innerHTML=out;
 }
