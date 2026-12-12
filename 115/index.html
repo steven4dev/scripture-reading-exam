@@ -42,12 +42,16 @@ button.btn:disabled{opacity:.5}
 #result .no{display:inline-block;vertical-align:middle;margin:0 10px 0 0!important;font-size:18px!important}
 #result .meta{font-size:17px;line-height:1.8;color:var(--txt)}
 #result .no{display:inline-block;background:var(--hdr);color:#fff;border-radius:8px;padding:2px 10px;font-size:20px;margin-right:8px}
-.step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px;background:var(--stepbg);border-radius:12px;font-size:18px;font-weight:600}
-.step .sl small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
-.step .sc{display:flex;align-items:center;gap:4px}
-.step button{width:52px;height:52px;font-size:28px;line-height:1;border-radius:12px;border:0;background:var(--hdr);color:#fff;touch-action:manipulation}
-.step button:active{transform:scale(.95)}
-.step b{min-width:2.2ch;text-align:center;font-size:32px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px;background:var(--warnbg);border:2px solid var(--warn);border-radius:14px;font-size:20px;font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent)}
+.step{flex-wrap:wrap;justify-content:center}
+.step .sl{flex:1 1 100%;text-align:center;line-height:1.25;white-space:nowrap}
+.step .sl small{display:block;font-size:14px;font-weight:600;color:var(--warn);margin-top:2px}
+.step .sc{display:flex;align-items:center;justify-content:center;gap:18px}
+.step button{width:64px;height:64px;font-size:36px;font-weight:700;line-height:1;border-radius:14px;border:0;color:#fff;touch-action:manipulation;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.step button[id$=m]{background:#b3342f}
+.step button[id$=p]{background:#23824a}
+.step button:active{transform:scale(.94)}
+.step b{min-width:2ch;text-align:center;font-size:44px;line-height:1;color:var(--txt)}
 .undo{width:100%;margin-top:10px;min-height:48px;font-size:16px!important;background:var(--bad)!important;color:#fff!important}
 video{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:none;background:#000;border-radius:10px;object-fit:cover;margin-top:10px}
 ul.rec{list-style:none;margin:0;padding:0}
@@ -152,7 +156,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.27 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.29 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -292,7 +296,7 @@ function personHtml(p,label){
   (ok?'<div class="goto"><span>請前往考場</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'')+
   (VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
-  '<div class="step"><span class="sl">陪考家屬<small>應到 '+p.comp+' 位</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
+  '<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到人數 −／＋</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
   '<button class="btn red undo" id="undo">'+W.undo+'</button>';
 }
 function bindStep(p){
