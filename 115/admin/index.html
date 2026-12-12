@@ -57,6 +57,7 @@ h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .g{border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;border:1px solid var(--line);background:var(--card)}
 .g b{display:block;font-size:17px}
+.g{font:inherit;font-size:13px;color:inherit;cursor:pointer;min-height:44px}.g.open{outline:2px solid var(--navy)}
 .g.full{background:var(--okbg);border-color:var(--ok)}.g.part{background:var(--warnbg);border-color:#e6b800}.g.none{background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
@@ -162,7 +163,7 @@ button{-webkit-user-select:none;user-select:none}
 .df .ic{width:.9em;height:.9em}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.13 · 12/12 09:55</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.14 · 12/12 10:10</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -266,9 +267,9 @@ function bars(el,order,m){
 }
 
 var openK={},fltM='all';
-function memHtml(p){var a=!!state.scans[p.no],ci=p.compIn||0;
+function memHtml(p,mode){var a=!!state.scans[p.no],ci=p.compIn||0,sub=(mode==='g'?'':(isNaN(parseInt(p.group,10))?esc(p.group):'第'+esc(p.group)+'組')+'・')+esc(p.ident);
   if(fltM==='miss'&&a)return'';if(fltM==='in'&&!a)return'';
-  return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.ident)+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+(VERIFY?'':ci+'/')+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
+  return '<div class="mem"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+sub+'</small></span>'+(p.comp?'<span class="cp'+(a&&ci<p.comp?' low':'')+'">家屬 '+(VERIFY?'':ci+'/')+p.comp+'</span>':'')+'<span class="st2 '+(a?'in">已到':'out">未到')+'</span></div>';}
 function hd(k,open,cls,label,x){var f=x.a===x.t,sy=cls==='g2'?'<span class="sy '+(f?'full':(x.a?'part':''))+'">'+(f?'全到':(x.a?'部分':'未到'))+'</span>':'';
   return '<button class="hd '+cls+(open?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+(open?'true':'false')+'"><span class="cv">'+ICN.chev+'</span><span>'+label+'</span>'+(cls==='g2'?sy:'<div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div>')+'<span class="n"><b>'+x.a+'</b> / '+x.t+'</span></button>';}
 function renderTree(){
@@ -278,11 +279,8 @@ function renderTree(){
     var ps=state.roster.filter(function(p){return p.area===ar});if(!ps.length)return;
     var x={t:ps.length,a:ps.filter(function(p){return state.scans[p.no]}).length},ok='a:'+ar,open=!!openK[ok];
     var h='<div class="tr1">'+hd(ok,open,'g1',esc(ar),x);
-    if(open){var gs={},go=[];ps.forEach(function(p){if(!gs[p.group]){gs[p.group]=[];go.push(p.group)}gs[p.group].push(p)});
-      go.sort(function(a,b){var na=parseInt(a,10),nb=parseInt(b,10);return(isNaN(na)||isNaN(nb))?(a<b?-1:1):na-nb});
-      h+='<div class="sub">'+go.map(function(g){var m=gs[g],gx={t:m.length,a:m.filter(function(p){return state.scans[p.no]}).length},gk='g:'+ar+'|'+g,go2=!!openK[gk];
-        var body='';if(go2){m.sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});body=m.map(memHtml).join('')||'<div class="mem hint">沒有符合的成員</div>';}
-        return hd(gk,go2,'g2',isNaN(parseInt(g,10))?esc(g):'第'+esc(g)+'組',gx)+body;}).join('')+'</div>';}
+    if(open){var m=ps.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
+      h+='<div class="sub">'+(m.map(function(p){return memHtml(p,'a')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
     out+=h+'</div>';});
   $('#byArea').innerHTML=out;
 }
@@ -301,7 +299,7 @@ function renderRooms(){
       var a=ps.filter(function(p){return state.scans[p.no]}).length,k='r:'+r,o=!!openK[k];if(o)open=ps;
       return '<button class="cell '+(a===ps.length?'full':(a?'':'none'))+(o?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+o+'"><div class="rn">'+esc(r.replace(/^(三樓|二樓|一樓|B1)/,''))+'</div><div class="rc">'+a+'<small> / '+ps.length+'</small></div><div class="tr"><div class="fi" style="width:'+pct(a,ps.length)+'%"></div></div></button>';}).join('');
     var panel='';
-    if(open){var m=open.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});panel='<div class="rp">'+(m.map(memHtml).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
+    if(open){var m=open.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});panel='<div class="rp">'+(m.map(function(p){return memHtml(p,'r')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
     out+='<div class="fl"><div class="lv">'+esc(f[0])+'</div><div class="cells">'+cells+panel+'</div></div>';});
   $('#byRoom').innerHTML=out;
 }
@@ -320,8 +318,22 @@ function renderDash(){
   var st=groupBy(function(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident});bars('#byStage',STAGES,st);
   renderRooms();
   var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
-  $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到');return '<div class="g '+c+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span></div>';}).join('');
+  $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到');return '<button type="button" class="g '+c+(openG===k?' open':'')+'" data-g="'+esc(k)+'" aria-expanded="'+(openG===k)+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span></button>';}).join('');
+  placeGroupPanel();
 }
+var openG=null;
+function placeGroupPanel(){
+  var g=$('#byGroup'),old=g.querySelector('.rp');if(old)old.remove();
+  if(openG==null||document.body.classList.contains('big'))return;
+  var cells=[].slice.call(g.querySelectorAll('.g')),idx=-1;cells.forEach(function(c,i){if(c.getAttribute('data-g')===openG)idx=i});if(idx<0)return;
+  var ps=state.roster.filter(function(p){return String(p.group)===openG}).sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
+  var miss=ps.filter(function(p){return !state.scans[p.no]}).length;
+  var d=document.createElement('div');d.className='rp';
+  d.innerHTML='<div class="mem" style="padding-left:12px;border-top:0"><b>'+(isNaN(parseInt(openG,10))?esc(openG):'第'+esc(openG)+'組')+'</b><span class="hint" style="margin-left:auto">未到 '+miss+' 人／共 '+ps.length+' 人</span></div>'+(ps.map(function(p){return memHtml(p,'g')}).join('')||'<div class="mem hint">這一組沒有考生</div>');
+  var n=(getComputedStyle(g).gridTemplateColumns.split(' ').length)||1,at=Math.min(cells.length-1,Math.floor(idx/n)*n+n-1);
+  cells[at].insertAdjacentElement('afterend',d);
+}
+$('#byGroup').addEventListener('click',function(e){var b=e.target.closest('.g');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-g');openG=(openG===k?null:k);[].forEach.call($('#byGroup').querySelectorAll('.g'),function(c){var o=c.getAttribute('data-g')===openG;c.classList.toggle('open',o);c.setAttribute('aria-expanded',o)});placeGroupPanel();});
 function renderMiss(){
   var q=($('#q').value||'').trim();
   var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
