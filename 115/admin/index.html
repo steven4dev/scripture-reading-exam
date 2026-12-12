@@ -170,10 +170,13 @@ button{-webkit-user-select:none;user-select:none}
 </nav>
 <div id="lock" class="card" style="max-width:420px;margin:24px auto">
   <h2>管理人員登入</h2>
+  <form id="pwForm" autocomplete="on" onsubmit="return false">
+  <input type="text" name="username" value="115管理" autocomplete="username" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <label for="pw">管理密碼</label>
-  <input id="pw" type="password" autocomplete="off" style="font-size:20px" placeholder="請輸入管理密碼">
+  <input id="pw" name="password" type="password" autocomplete="current-password" style="font-size:20px" placeholder="請輸入管理密碼">
   <div id="pwMsg" class="hint" style="color:var(--bad);min-height:20px"></div>
-  <div class="row" style="margin-top:8px"><button class="btn" id="pwGo">進入</button><button class="btn sec" id="lockDemo">看示範</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="pwGo" type="submit">進入</button><button class="btn sec" id="lockDemo" type="button">看示範</button></div>
+  </form>
 </div>
 <main>
 <section id="p-dash">
