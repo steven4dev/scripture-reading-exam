@@ -28,7 +28,8 @@ button.btn.sec{background:var(--soft);color:var(--navy)}
 button.btn.red,button.btn.sec.red{background:var(--bad);color:#fff}
 button.btn:disabled{opacity:.5}
 #scanBox{display:flex;gap:8px}
-#scanBox input{flex:1;min-width:0;font-size:28px;letter-spacing:2px}
+#scanBox input{flex:1;min-width:0;font-size:24px;letter-spacing:1px}
+#scanBox input::placeholder{font-size:15px;letter-spacing:0}
 #scanBox .btn{min-width:84px;font-size:20px}
 #cam{width:100%;min-height:52px}
 #camRow.hide{display:none!important}
@@ -52,6 +53,14 @@ button.btn:disabled{opacity:.5}
 .step button[id$=p]{background:#23824a}
 .step button:active{transform:scale(.94)}
 .step b{min-width:2ch;text-align:center;font-size:44px;line-height:1;color:var(--txt)}
+.sh{font-size:14px;color:var(--mut);padding:10px 2px 4px}
+.sr{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 6px;background:none;border:0;border-top:1px solid var(--line);text-align:left;font:inherit;color:var(--txt);cursor:pointer;touch-action:manipulation}
+.sr .no{color:var(--mut2);font-size:14px;min-width:2.6em;font-variant-numeric:tabular-nums}
+.sr .nm{flex:1;min-width:0;font-size:18px;font-weight:700}
+.sr .nm small{display:block;font-size:12px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr .st2{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft)}
+.sr .st2.in{background:var(--okbg);color:var(--ok)}
+.sr:active{background:var(--soft2)}
 .undo{width:100%;margin-top:10px;min-height:48px;font-size:16px!important;background:var(--bad)!important;color:#fff!important}
 video{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:none;background:#000;border-radius:10px;object-fit:cover;margin-top:10px}
 ul.rec{list-style:none;margin:0;padding:0}
@@ -156,7 +165,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.29 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.30 · 12/11 17:20</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -165,15 +174,16 @@ button{-webkit-user-select:none;user-select:none}
 <section id="p-scan">
   <div class="card">
     <div id="scanBox">
-      <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="流水號" aria-label="流水號">
-      <button class="btn" id="go">報到</button>
+      <input id="no" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入姓名／單位／流水號" aria-label="輸入姓名、單位或流水號">
+      <button class="btn" id="go">搜尋</button>
     </div>
+    <div id="sres" class="hide"></div>
     <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
-      <div class="hint" style="margin-top:6px;text-align:center">掃碼槍可直接掃；手機請用相機。</div></div>
+      <div class="hint" style="margin-top:6px;text-align:center">掃碼槍可直接掃；手機請用相機，或直接輸入姓名、單位（區）找人。</div></div>
     <div id="camRow" class="hide" style="margin-top:8px;display:flex;align-items:center;gap:8px"><label for="camSel" style="font-size:13px;color:var(--mut);white-space:nowrap">鏡頭</label><select id="camSel" style="flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;padding:0 8px"></select></div>
     <video id="vid" class="hide" playsinline muted></video>
   </div>
-  <div id="result"><div class="st" style="color:var(--mut2);text-align:center;padding-top:30px">請掃描名牌 QR，或輸入流水號</div></div>
+  <div id="result"><div class="st" style="color:var(--mut2);text-align:center;padding-top:30px">請掃描名牌 QR，或輸入姓名／單位／流水號</div></div>
   <div class="card" style="margin-top:12px">
     <h2>最近報到</h2>
     <ul class="rec" id="recent"></ul>
@@ -345,7 +355,23 @@ function beep(ok){
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(actx.currentTime+(ok?.12:.35));}catch(e){}
   if(navigator.vibrate)try{navigator.vibrate(ok?40:[80,60,80])}catch(e){}
 }
-function submitInput(){var v=$('#no').value;$('#no').value='';checkin(v);$('#no').focus();}
+function nz(t){try{return String(t||'').normalize('NFKC').trim()}catch(e){return String(t||'').trim()}}
+function searchRoster(q){var tk=nz(q).toLowerCase().split(/\s+/).filter(Boolean);if(!tk.length)return [];
+  return state.roster.filter(function(p){var h=[p.name,p.area,p.group,'第'+p.group+'組',p.room,p.ident,two(p.no)].join(' ').toLowerCase();return tk.every(function(t){return h.indexOf(t)>=0})}).sort(function(x,y){var ax=state.scans[x.no]?1:0,ay=state.scans[y.no]?1:0;return ax-ay||x.no-y.no});}
+function hideSearch(){var r=$('#sres');r.classList.add('hide');r.innerHTML='';}
+function renderSearch(v){var r=$('#sres'),L=searchRoster(v),MAX=30;
+  if(!state.roster.length){r.innerHTML='<div class="hint" style="padding:8px 2px">名單尚未載入，請稍候或確認連線。</div>';r.classList.remove('hide');return;}
+  if(!L.length){r.innerHTML='<div class="hint" style="padding:8px 2px">找不到「'+esc(nz(v))+'」。可輸入姓名、單位（區）、組別、考場或流水號。</div>';r.classList.remove('hide');return;}
+  var miss=L.filter(function(p){return !state.scans[p.no]}).length;
+  r.innerHTML='<div class="sh">符合 '+L.length+' 位・未到 '+miss+' 位</div>'+L.slice(0,MAX).map(function(p){var d=!!state.scans[p.no];
+    return '<button type="button" class="sr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.area)+'・第'+esc(p.group)+'組・'+esc(p.room||'')+'</small></span><span class="st2 '+(d?'in">已到':'out">未到')+'</span></button>';}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請再多輸入幾個字縮小範圍。</div>':'');
+  r.classList.remove('hide');}
+function pickSearch(no){$('#no').value='';hideSearch();$('#go').textContent='搜尋';try{$('#no').blur()}catch(e){}openSheet(no);}
+function onNoInput(){var v=nz($('#no').value);$('#go').textContent=/^\d+$/.test(v)?'報到':'搜尋';if(!v||/^\d+$/.test(v)){hideSearch();return;}renderSearch(v);}
+function submitInput(){var v=nz($('#no').value);if(!v)return;
+  if(/^\d+$/.test(v)){$('#no').value='';hideSearch();$('#go').textContent='搜尋';checkin(v);$('#no').focus();return;}
+  var L=searchRoster(v);if(L.length===1){pickSearch(L[0].no);return;}renderSearch(v);}
+
 
 /* ---------- 相機掃碼 ---------- */
 var camStream=null,camTimer=null,det=null,lastCode='',lastAt=0,jsqrLoaded=false;
@@ -523,7 +549,9 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var
 $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
 $('#gear').onclick=function(){var open=!$('#p-cfg').classList.contains('hide');showTab(open?'scan':'cfg');};
 $('#go').onclick=submitInput;
-$('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitInput();}});
+$('#no').addEventListener('keydown',function(e){if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;e.preventDefault();submitInput();}});
+$('#no').addEventListener('input',onNoInput);
+$('#sres').addEventListener('click',function(e){var b=e.target.closest('.sr');if(b)pickSearch(parseInt(b.getAttribute('data-no'),10));});
 $('#cam').onclick=function(){camStream?stopCam():startCam(LS.get('camId')||undefined)};
 $('#camSel').onchange=function(){LS.set('camId',this.value);stopCam();startCam(this.value);};
 $('#q').addEventListener('input',renderMiss);
