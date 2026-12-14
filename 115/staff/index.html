@@ -73,6 +73,10 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .arh .n{font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}.arh .n.z{color:var(--ok)}
 .arh .sub{font-size:13px;font-weight:400;color:var(--mut)}
 .allbtn{width:100%;margin:6px 0 10px;font-size:16px!important}
+.allbtn.sub{margin:2px 0 6px;padding:8px 12px!important;font-size:15px!important}
+.sdiv{display:flex;align-items:center;gap:10px;margin:16px 0 6px;padding-top:10px;border-top:2px dashed var(--box);font-weight:800;color:var(--box);font-size:16px}
+.sdiv small{margin-left:auto;font-weight:600;color:var(--mut);font-size:13px}
+.arb .sdiv:first-of-type{margin-top:4px}
 ul.rec{list-style:none;margin:0;padding:0}
 ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
 ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
@@ -117,7 +121,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.7 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.8 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -226,7 +230,14 @@ function fmtT(t){return new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hou
 function visRow(r){return !!st.cats[r.cat]}
 function visPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return p.as.some(visRow)})}
 function asText(r){return (r.cat==='工作人員'?(r.unit?r.unit+'・':'')+r.group:r.unit+'・'+r.cat)+(r.role&&r.role!=='司機'?'（'+r.role+'）':'')}
-function gKey(r){if(st.by==='unit')return r.unit||r.group||'（未填區班）';return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
+function gKey(r){if(st.by==='unit')return r.unit||r.group||'（未填區班）';if(isEval(r))return EVAL;return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
+/* 考官都歸在「評鑑組」框裡；框內先列評鑑組工作人員，再用分隔線依區列考官 */
+var EVAL='評鑑組',EVAL_AR=['至善','天龍','天選','天如','天儲','天隆','德容','參健'];
+function isEval(r){return r.cat==='考官'||(r.cat==='工作人員'&&r.group===EVAL)}
+function sKey(r){return r.cat==='考官'?'考官・'+(r.unit||'未填區'):(r.unit?r.unit+' ':'')+r.group}
+function sRank(k){if(k.indexOf('考官・')!==0)return 0;var i=EVAL_AR.indexOf(k.slice(3));return 1+(i<0?50:i)}
+function evalSecs(g){var S={},o=[];st.rows.forEach(function(r){if(!visRow(r)||!isEval(r))return;var k=sKey(r);if(!S[k]){S[k]={k:k,ids:[],staff:r.cat!=='考官'};o.push(k);}if(S[k].ids.indexOf(r.id)<0)S[k].ids.push(r.id);});
+  o.sort(function(a,b){return sRank(a)-sRank(b)});return o.map(function(k){return S[k]});}
 function hay(p){return [p.name,p.id].concat(p.as.map(function(r){return [r.unit,r.group,r.cat,r.role,r.note].join(' ')})).join(' ').toLowerCase()}
 function match(p,q){var tk=nz(q).toLowerCase().split(' ').filter(Boolean);if(!tk.length)return true;var h=hay(p);return tk.every(function(t){return h.indexOf(t)>=0})}
 function beep(ok){try{var a=beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(a.currentTime+(ok?.12:.35));}catch(e){}if(navigator.vibrate)try{navigator.vibrate(ok?40:[80,60,80])}catch(e){}}
@@ -325,7 +336,7 @@ function doUndo(id){var p=st.people[id];if(!p||!confirm('確定撤銷 '+p.name+'
 function groups(filterQ){
   var G={},order=[];
   st.rows.forEach(function(r){if(!visRow(r))return;var k=gKey(r);if(!G[k]){G[k]={k:k,ids:[],sub:''};order.push(k);}if(G[k].ids.indexOf(r.id)<0)G[k].ids.push(r.id);
-    if(r.role==='負責人'&&st.by!=='unit')G[k].lead=st.people[r.id].name;});
+    if(r.role==='負責人'&&st.by!=='unit'){var ln=st.people[r.id].name;if(!G[k].lead)G[k].lead=ln;else if(G[k].lead.split('、').indexOf(ln)<0)G[k].lead+='、'+ln;}});
   return order.map(function(k){return G[k]});
 }
 function renderList(){
@@ -340,12 +351,22 @@ function renderList(){
     out+='<div class="ar'+(open?' open':'')+'"><button class="arh'+(open?' open':'')+'" data-g="'+esc(g.k)+'" aria-expanded="'+open+'"><span class="cv">'+CV+'</span><span>'+esc(g.k)+(g.lead?' <span class="sub">負責人 '+esc(g.lead)+'</span>':'')+'</span><span class="n'+(full?' z':'')+'">'+(full?W.full+'　':'')+W.inn+' '+a+' / '+ps.length+'</span></button>';
     if(open){
       out+='<div class="arb">';
-      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">全區 '+ps.length+' 位全數'+W.v+'</button>';
-      ms.sort(function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)}).forEach(function(p){
+      var ev=g.k===EVAL&&st.by!=='unit';
+      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">'+(ev?'評鑑組':'全區')+' '+ps.length+' 位全數'+W.v+'</button>';
+      var one=function(p,sk){
         var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
+        if(sk){other=other.concat(mine.filter(function(r){return sKey(r)!==sk}).map(asText));mine=mine.filter(function(r){return sKey(r)===sk});}
         var sub=(st.by==='unit'?mine.map(function(r){return r.cat==='工作人員'?r.group:r.cat}).join('、'):'')+(other.length?(st.by==='unit'?'　':'')+'也在：'+other.join('、'):'')+(mine.some(function(r){return r.note&&/未具名|待確認/.test(r.note)})?'　'+mine[0].note:'');
-        out+=personBtn(p,sub);});
+        out+=personBtn(p,sub);};
+      var byIn=function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)};
+      if(ev){evalSecs(g).forEach(function(sc){
+          var sp=sc.ids.map(function(id){return st.people[id]}),sm=sp.filter(function(p){return ms.indexOf(p)>=0});if(!sm.length)return;
+          var sa=sp.filter(function(p){return st.ins[p.id]}).length;
+          out+='<div class="sdiv"><span>'+esc(sc.staff?sc.k:sc.k.replace('考官・','考官　'))+'</span><small>'+W.inn+' '+sa+' / '+sp.length+'</small></div>';
+          if(sa<sp.length&&!q)out+='<button class="btn sec allbtn sub" data-all="'+esc(g.k)+'" data-sk="'+esc(sc.k)+'">這'+(sc.staff?'組':'區')+' '+sp.length+' 位全數'+W.v+'</button>';
+          sm.sort(byIn).forEach(function(p){one(p,sc.k)});});}
+      else ms.sort(byIn).forEach(function(p){one(p,'')});
       out+='</div>';
     }
     out+='</div>';
@@ -361,6 +382,7 @@ document.querySelectorAll('[data-by]').forEach(function(b){b.onclick=function(){
 $('#listBody').addEventListener('click',function(e){
   var ab=e.target.closest('[data-all]');
   if(ab){var g=groups().filter(function(x){return x.k===ab.getAttribute('data-all')})[0];if(!g)return;
+    var sk=ab.getAttribute('data-sk');if(sk){g=evalSecs(g).filter(function(x){return x.k===sk})[0];if(!g)return;}
     var todo=g.ids.filter(function(id){return !st.ins[id]});
     if(!todo.length||!confirm(W.allQ(g.k,todo.map(function(id){return st.people[id].name}))))return;
     todo.forEach(function(id){var at=Date.now();st.ins[id]=at;st.queue.push({action:'staffCheckin',id:id,at:at});addRecent(st.people[id],'整組','q');});
