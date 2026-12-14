@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f3864">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>小狀元讀經會考 工作人員・考官報到</title>
+<style>
+:root{--hdr:#1f3864;--navy:#1f3864;--card:#fff;--soft:#e8ecf4;--soft2:#eef1f7;--mut:#667;--mut2:#778;--blue:#2f5597;--ok:#1e8e3e;--okbg:#e6f4ea;--warn:#b06000;--warnbg:#fef7e0;--bad:#c5221f;--badbg:#fce8e6;--line:#d9dee7;--bg:#f4f6fa;--txt:#1b2333}
+:root[data-theme=dark]{color-scheme:dark;--hdr:#1a2742;--navy:#a9c1f2;--blue:#4c78c9;--card:#172033;--soft:#263149;--soft2:#202b41;--mut:#9aa6bd;--mut2:#7f8ca6;--ok:#5fd183;--okbg:#14301f;--warn:#f0b24a;--warnbg:#33290f;--bad:#ff8a84;--badbg:#3a1a19;--line:#2c374e;--bg:#0e1420;--txt:#e6eaf2}
+:root:not([data-theme]){color-scheme:light}
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+button{-webkit-user-select:none;user-select:none;font-family:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--hdr);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+header h1{font-size:15px;margin:0;flex:1;font-weight:700;white-space:nowrap}
+#sync{white-space:nowrap;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut2);display:inline-block;margin-right:4px}
+.dot.ok{background:#4cd964}.dot.off{background:#ff6b6b}
+.ver{font-size:10px;opacity:.7;white-space:nowrap}
+.hb{width:44px;height:44px;margin:-6px -4px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;opacity:.85}
+.hb:active,.hb.on{background:rgba(255,255,255,.18);opacity:1}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:44px;z-index:4}
+nav button{flex:1;padding:12px 4px;border:0;background:none;font-size:16px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);border-color:var(--blue)}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search],input[type=url]{width:100%;font-size:22px;padding:12px;border:2px solid var(--line);border-radius:10px;outline:none;background:var(--card);color:var(--txt)}
+input:focus{border-color:var(--blue)}
+#sBox{display:flex;gap:8px}#sBox input{flex:1;min-width:0}#sBox input::placeholder{font-size:15px}
+button.btn{font-size:18px;padding:12px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.btn.sec{background:var(--soft);color:var(--navy)}
+button.btn.red{background:var(--bad);color:#fff}
+:root[data-theme=dark] button.btn.red{background:#b3342f}
+.hint{text-wrap:balance;font-size:14px;color:var(--mut)}
+h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:4px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;color:var(--txt);cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.chip small{opacity:.8;margin-left:4px}
+.ct{font-size:13px;color:var(--mut);margin-right:2px}
+.sh{font-size:14px;color:var(--mut);padding:10px 2px 4px}
+.pr{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 6px;background:none;border:0;border-top:1px solid var(--line);text-align:left;font-size:inherit;color:var(--txt);cursor:pointer}
+.pr:active{background:var(--soft2)}
+.pr .nm{flex:1;min-width:0;font-size:19px;font-weight:700}
+.pr .nm small{display:block;font-size:13px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .st2{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.pr .st2.in{background:var(--okbg);color:var(--ok)}
+.pr.done .nm{color:var(--mut2)}
+.lead{font-size:11px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px;vertical-align:2px}
+.ar{border-bottom:1px solid var(--line)}.ar:last-child{border-bottom:0}
+.arh{display:grid;grid-template-columns:1.2em 1fr auto;gap:8px;align-items:center;width:100%;min-height:52px;background:none;border:0;font-size:18px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;padding:4px 2px}
+.arh .cv{color:var(--mut2);transition:transform .15s}.arh.open .cv{transform:rotate(90deg)}
+.arh .n{font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}.arh .n.z{color:var(--ok)}
+.arh .sub{font-size:13px;font-weight:400;color:var(--mut)}
+.allbtn{width:100%;margin:6px 0 10px;font-size:16px!important}
+ul.rec{list-style:none;margin:0;padding:0}
+ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
+ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--navy);white-space:nowrap}
+.tag.dup{background:var(--warnbg);color:var(--warn)}.tag.q{background:var(--soft2);color:var(--mut)}.tag.un{background:var(--badbg);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .k{font-size:14px;color:var(--mut)}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:8.5em 1fr 6.5em;gap:8px;align-items:center;margin:7px 0;font-size:16px}
+.bar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:18px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar .fi{height:100%;background:var(--ok)}
+.bar .n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.bar.full .n{color:var(--ok);font-weight:700}
+.big main{max-width:none}.big .tile .v{font-size:56px}.big .bar{font-size:20px}
+#res{border-radius:14px;padding:16px;border:3px solid var(--line);background:var(--card)}
+#res.ok{background:var(--okbg);border-color:var(--ok)}
+#res.dup{background:var(--warnbg);border-color:var(--warn)}
+#res .st{font-size:20px;font-weight:700}
+#res .nm{font-size:42px;font-weight:800;margin:8px 0;line-height:1.15;letter-spacing:2px}
+#res .as{list-style:none;padding:0;margin:0 0 6px}
+#res .as li{font-size:19px;line-height:1.6}
+#res .as b{color:var(--navy)}
+#res .nt{font-size:14px;color:var(--mut);margin-top:4px}
+.confirm{width:100%;margin-top:14px;min-height:60px;font-size:22px!important}
+.undo{width:100%;margin-top:10px;min-height:48px;font-size:16px!important}
+#sheetBg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:20}
+:root[data-theme=dark] #sheetBg{background:rgba(0,0,0,.6)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
+.sh-top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:flex-end;padding:10px 0 6px}
+#shClose{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--soft);color:var(--navy);font-weight:700;font-size:15px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.0 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<nav id="tabs" role="tablist">
+  <button data-t="scan" class="on">報到</button>
+  <button data-t="list">名冊</button>
+  <button data-t="dash">統計</button>
+</nav>
+<main>
+<div class="card" id="catCard" style="padding:10px 14px"><div class="chips" id="cats"></div></div>
+
+<section id="p-scan">
+  <div class="card">
+    <div id="sBox"><input id="q1" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="姓名 or 區班 or 組別" aria-label="輸入姓名、區班或組別"><button class="btn" id="go">搜尋</button></div>
+    <div id="sres"></div>
+    <div class="hint" id="sHint" style="margin-top:8px;text-align:center">請問姓名（考官可看名牌），輸入一兩個字即可，<br>點選本人後按「確認報到」。</div>
+  </div>
+  <div class="card"><h2>最近報到</h2><ul class="rec" id="recent"></ul></div>
+</section>
+
+<section id="p-list" class="hide">
+  <div class="card">
+    <div class="chips" style="margin-bottom:10px"><span class="ct">分組方式</span><button class="chip on" data-by="group">依組別</button><button class="chip" data-by="unit">依區班</button><button class="chip" data-by="miss">只看未到</button></div>
+    <input id="q2" type="search" placeholder="姓名 or 區班 or 組別" style="font-size:18px">
+    <div class="hint" id="listCount" style="margin-top:6px"></div>
+  </div>
+  <div class="card" id="listBody"></div>
+</section>
+
+<section id="p-dash" class="hide">
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">各組報到進度</h2><button class="btn sec" id="bigBtn" style="font-size:14px;padding:8px 12px">大螢幕</button></div><div id="bars"></div></div>
+</section>
+
+<section id="p-cfg" class="hide">
+  <div class="card">
+    <h2 class="admOnly">連線設定</h2>
+    <label class="admOnly" for="cfgUrl">Apps Script 網頁應用程式網址</label>
+    <input class="admOnly" id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:16px">
+    <div class="row" style="margin:10px 0">
+      <button class="btn admOnly" id="save">儲存並連線</button>
+      <button class="btn sec" id="demo">試玩（假資料）</button>
+      <button class="btn red admOnly" id="clear">清除設定</button>
+    </div>
+    <p class="hint admOnly">網址只存在這支裝置的瀏覽器裡，和考生報到頁共用同一個設定。工作人員名單不在本網站，而是從 Google 試算表「工作人員名冊」分頁讀取。</p>
+  </div>
+  <div class="card admOnly"><h2>待上傳的離線紀錄</h2><div id="queueInfo" class="hint">0 筆</div></div>
+</section>
+</main>
+
+<div id="sheetBg" class="hide"></div>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="工作人員報到"><div class="sh-top"><button id="shClose">關閉</button></div><div id="res"></div></div>
+
+<script>
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+(/[?&]cfg=1/.test(location.search)?'?cfg=1':''))}catch(e){}}})();
+var CATS=['工作人員','考官','師資','闖關','表演'];
+var st={rows:[],people:{},order:[],ins:{},queue:[],recent:[],demo:false,cats:{},by:'group',open:{}};
+var cfg={url:LS.get('cfgUrl')||''};
+try{st.queue=JSON.parse(LS.get('staffQueue')||'[]')}catch(e){st.queue=[]}
+try{var cs=JSON.parse(LS.get('staffCats')||'null');if(cs&&cs.length)cs.forEach(function(c){st.cats[c]=1});else{st.cats['工作人員']=1;st.cats['考官']=1}}catch(e){st.cats['工作人員']=1;st.cats['考官']=1}
+
+/* ---------- 後端（含試玩） ---------- */
+var demo=null;
+function makeDemo(){
+  var fam='王李陳林張黃吳周徐蔡劉楊許鄭謝郭洪曾賴廖'.split(''),giv=['志明','淑芬','雅婷','家豪','美玲','俊傑','怡君','建宏','麗華','文雄','秀英','冠宇'];
+  var G=[['至善','主辦',6],['至善','文書組',5],['天龍','場地組',7],['天選','人事組',3],['天選','廚務組',2],['天隆','總務組',5],['德容','活動組',8],['參健','服務組',6],['初一','人事組',8],['初三','禮節組',9],['高四','場地組',6],['','影音組',6]];
+  var r=[],k=0;
+  G.forEach(function(g){for(var i=0;i<g[2];i++){k++;r.push({id:'S'+('00'+k).slice(-3),name:fam[k%20]+giv[(k*7)%12],cat:'工作人員',unit:g[0],group:g[1],role:i===0?'負責人':'',note:''});}});
+  r.push({id:'S003',name:r[2].name,cat:'工作人員',unit:'高四',group:'場地組',role:'',note:'同一人在兩組'});
+  [['考官','至善',5],['考官','天如',4],['師資','天儲',5],['師資','至善',4],['闖關','天選',4],['表演','德容',3]].forEach(function(g){for(var i=0;i<g[2];i++){k++;r.push({id:'S'+('00'+k).slice(-3),name:fam[(k*3)%20]+giv[(k*5)%12],cat:g[0],unit:g[1],group:g[0]==='師資'?'陪考師資':g[0],role:'',note:''});}});
+  r.push({id:'S'+(++k),name:'（未具名）司機1',cat:'工作人員',unit:'天儲',group:'司機',role:'司機',note:'名冊沒有姓名'});
+  return {staff:r,ins:{}};
+}
+function api(p){
+  if(st.demo){return new Promise(function(res){setTimeout(function(){
+    var id=String(p.id||'').toUpperCase(),rows=demo.staff.filter(function(r){return r.id===id});
+    if(p.action==='staffRoster')return res({ok:true,staff:demo.staff,ins:JSON.parse(JSON.stringify(demo.ins))});
+    if(p.action==='staffCheckin'){if(!rows.length)return res({ok:true,status:'unknown',id:id});if(demo.ins[id])return res({ok:true,status:'dup',id:id,at:demo.ins[id],rows:rows});demo.ins[id]=Date.now();return res({ok:true,status:'ok',id:id,at:demo.ins[id],rows:rows});}
+    if(p.action==='staffUndo'){delete demo.ins[id];return res({ok:true,status:'undone'});}
+    res({ok:false,error:'bad action'});},120);});}
+  if(!cfg.url)return Promise.reject(new Error('尚未設定連線'));
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify(p),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)throw new Error(j.error==='bad action'?'後端還沒更新（請貼上新版 Code.gs 並部署新版本）':(j.error||'伺服器錯誤'));return j;});
+}
+function setOnline(on,txt){$('#sync .dot').className='dot '+(on?'ok':'off');$('#syncTxt').textContent=st.demo&&on?'試玩模式':(txt||(on?'已連線':'離線'));}
+function apply(j){
+  st.rows=j.staff;st.people={};st.order=[];
+  j.staff.forEach(function(r){var p=st.people[r.id];if(!p){p=st.people[r.id]={id:r.id,name:r.name,cats:{},as:[]};st.order.push(r.id);}p.as.push(r);p.cats[r.cat]=1;});
+  var ins={};Object.keys(j.ins||{}).forEach(function(k){ins[k]=j.ins[k]});
+  st.queue.forEach(function(q){if(q.action==='staffCheckin')ins[q.id]=ins[q.id]||q.at;if(q.action==='staffUndo')delete ins[q.id];});
+  st.ins=ins;
+}
+function refresh(){return api({action:'staffRoster'}).then(function(j){apply(j);setOnline(true);renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});}
+function saveQueue(){LS.set('staffQueue',JSON.stringify(st.queue));$('#queueInfo').textContent=st.queue.length+' 筆';}
+function flush(){
+  if(!st.queue.length||st.flushing)return;st.flushing=true;var q=st.queue[0];
+  api({action:q.action,id:q.id}).then(function(){st.queue.shift();saveQueue();st.flushing=false;flush();}).catch(function(){st.flushing=false;});
+}
+
+/* ---------- 工具 ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nz(t){try{return String(t||'').normalize('NFKC').replace(/\s+/g,' ').trim()}catch(e){return String(t||'').trim()}}
+function fmtT(t){return new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'})}
+function visRow(r){return !!st.cats[r.cat]}
+function visPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return p.as.some(visRow)})}
+function asText(r){return (r.cat==='工作人員'?(r.unit?r.unit+'・':'')+r.group:r.unit+'・'+r.cat)+(r.role&&r.role!=='司機'?'（'+r.role+'）':'')}
+function gKey(r){if(st.by==='unit')return r.unit||'（未填區班）';return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
+function hay(p){return [p.name,p.id].concat(p.as.map(function(r){return [r.unit,r.group,r.cat,r.role,r.note].join(' ')})).join(' ').toLowerCase()}
+function match(p,q){var tk=nz(q).toLowerCase().split(' ').filter(Boolean);if(!tk.length)return true;var h=hay(p);return tk.every(function(t){return h.indexOf(t)>=0})}
+function beep(ok){try{var a=beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(a.currentTime+(ok?.12:.35));}catch(e){}if(navigator.vibrate)try{navigator.vibrate(ok?40:[80,60,80])}catch(e){}}
+var CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg>';
+var CV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><polyline points="9 6 15 12 9 18"/></svg>';
+function personBtn(p,sub){var d=!!st.ins[p.id],lead=p.as.some(function(r){return r.role==='負責人'});
+  return '<button type="button" class="pr'+(d?' done':'')+'" data-id="'+esc(p.id)+'"><span class="nm">'+esc(p.name)+(lead?'<span class="lead">負責人</span>':'')+'<small>'+esc(sub)+'</small></span><span class="st2'+(d?' in">'+CHK+' '+fmtT(st.ins[p.id]):'">未到')+'</span></button>';}
+
+/* ---------- 類別切換 ---------- */
+function renderCats(){
+  var n={};st.rows.forEach(function(r){n[r.cat]=n[r.cat]||{};n[r.cat][r.id]=1});
+  var cats=CATS.slice();st.rows.forEach(function(r){if(cats.indexOf(r.cat)<0)cats.push(r.cat)});
+  $('#cats').innerHTML='<span class="ct">報到對象</span>'+cats.map(function(c){var k=n[c]?Object.keys(n[c]).length:0;return '<button class="chip'+(st.cats[c]?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+k+'</small></button>'}).join('');
+}
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=b.getAttribute('data-c');
+  if(st.cats[c]){if(Object.keys(st.cats).length===1)return;delete st.cats[c];}else st.cats[c]=1;
+  LS.set('staffCats',JSON.stringify(Object.keys(st.cats)));renderAll();});
+
+/* ---------- 報到頁：搜尋 ---------- */
+function renderSearch(){
+  var v=nz($('#q1').value),r=$('#sres');$('#sHint').classList.toggle('hide',!!v);
+  if(!v){r.innerHTML='';return;}
+  if(!st.order.length){r.innerHTML='<div class="hint" style="padding:8px 2px">名單尚未載入，請稍候或確認連線。</div>';return;}
+  var L=visPeople().filter(function(p){return match(p,v)}).sort(function(a,b){return (st.ins[a.id]?1:0)-(st.ins[b.id]?1:0)});
+  if(!L.length){var other=st.order.map(function(id){return st.people[id]}).filter(function(p){return match(p,v)}).length;
+    r.innerHTML='<div class="hint" style="padding:8px 2px">找不到「'+esc(v)+'」。'+(other?'其他類別有 '+other+' 位符合，請在上方加選類別。':'可輸入姓名、區班或組別；同音字請換個字試試。')+'</div>';return;}
+  var miss=L.filter(function(p){return !st.ins[p.id]}).length,MAX=40;
+  r.innerHTML='<div class="sh">符合 '+L.length+' 位・未到 '+miss+' 位</div>'+L.slice(0,MAX).map(function(p){return personBtn(p,p.as.filter(visRow).map(asText).join('、'))}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請多輸入幾個字。</div>':'');
+}
+function submitSearch(){var v=nz($('#q1').value);if(!v)return;var L=visPeople().filter(function(p){return match(p,v)});if(L.length===1){openSheet(L[0].id);return;}renderSearch();}
+$('#q1').addEventListener('input',renderSearch);
+$('#q1').addEventListener('keydown',function(e){if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;e.preventDefault();submitSearch();}});
+$('#go').onclick=submitSearch;
+document.addEventListener('click',function(e){var b=e.target.closest('.pr');if(b&&b.closest('main'))openSheet(b.getAttribute('data-id'));});
+
+/* ---------- 確認卡 ---------- */
+var curId=null;
+function sheetHtml(p,state,extra){
+  var d=st.ins[p.id];
+  var head=state==='ask'?'<div class="st" style="color:var(--mut)">確認報到？</div>':state==='ok'?'<div class="st" style="color:var(--ok)">'+CHK+' 報到成功</div>':'<div class="st" style="color:'+(state==='dup'?'var(--warn)':'var(--ok)')+'">'+(state==='dup'?'⚠ 已經報到過了':CHK+' 已報到')+(d?'<small style="font-weight:400;color:var(--mut)">　'+fmtT(d)+'</small>':'')+'</div>';
+  var notes=p.as.map(function(r){return r.note}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i});
+  return head+'<div class="nm">'+esc(p.name)+'</div><ul class="as">'+p.as.map(function(r){return '<li><b>'+esc(r.cat==='工作人員'?(r.unit?r.unit+'　':'')+r.group:r.unit+'　'+r.cat)+'</b>'+(r.role?'　'+esc(r.role):'')+(r.cat!=='工作人員'&&r.group&&r.group!==r.cat?'<span class="hint">　'+esc(r.group)+'</span>':'')+'</li>'}).join('')+'</ul>'+
+    (notes.length?'<div class="nt">'+notes.map(esc).join('<br>')+'</div>':'')+(extra||'')+
+    (state==='ask'?'<button class="btn confirm" id="doCk">確認報到</button>':'<button class="btn red undo" id="undo">撤銷報到</button>');
+}
+function openSheet(id,state){
+  var p=st.people[id];if(!p)return;curId=id;
+  state=state||(st.ins[id]?'done':'ask');
+  var r=$('#res');r.className=state==='ok'||state==='done'?'ok':state==='dup'?'dup':'';
+  r.innerHTML=sheetHtml(p,state,state==='ok'&&st.offline?'<div class="nt">離線中，已暫存，連線後自動上傳。</div>':'');
+  var b=$('#doCk');if(b)b.onclick=function(){doCheckin(id)};
+  var u=$('#undo');if(u)u.onclick=function(){doUndo(id)};
+  $('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');
+}
+function closeSheet(){curId=null;$('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');if(!$('#p-scan').classList.contains('hide')){$('#q1').value='';renderSearch();$('#q1').focus();}}
+$('#shClose').onclick=closeSheet;$('#sheetBg').onclick=closeSheet;
+function addRecent(p,tag,cls){st.recent.unshift({p:p,t:Date.now(),tag:tag,cls:cls});st.recent=st.recent.slice(0,15);renderRecent();}
+function renderRecent(){$('#recent').innerHTML=st.recent.map(function(x){return '<li><span class="t">'+fmtT(x.t)+'</span><span style="flex:1"><b>'+esc(x.p.name)+'</b> <span class="hint">'+esc(x.p.as.map(asText).join('、'))+'</span></span><span class="tag '+(x.cls||'')+'">'+x.tag+'</span></li>'}).join('')||'<li class="hint">尚無紀錄</li>';}
+function doCheckin(id){
+  var p=st.people[id];if(!p||st.ins[id])return openSheet(id);
+  var item={action:'staffCheckin',id:id,at:Date.now()};
+  st.ins[id]=item.at;st.offline=false;
+  api(item).then(function(j){
+    if(j.status==='unknown'){delete st.ins[id];alert('試算表裡找不到這位（可能剛被刪除），請重新整理名單。');refresh();closeSheet();return;}
+    st.ins[id]=j.at||item.at;
+    if(j.status==='dup'){beep(false);addRecent(p,'重複','dup');if(curId===id)openSheet(id,'dup');}
+    else{beep(true);addRecent(p,'成功');if(curId===id)openSheet(id,'ok');}
+    setOnline(true);renderAll();
+  }).catch(function(e){
+    if(/後端還沒更新/.test(e.message)){delete st.ins[id];alert(e.message);closeSheet();return;}
+    st.queue.push(item);saveQueue();st.offline=true;beep(true);addRecent(p,'離線','q');
+    if(curId===id)openSheet(id,'ok');setOnline(false,'離線，已暫存 '+st.queue.length+' 筆');renderAll();
+  });
+  if(curId===id)openSheet(id,'ok');
+}
+function doUndo(id){var p=st.people[id];if(!p||!confirm('確定撤銷 '+p.name+' 的報到？'))return;
+  delete st.ins[id];
+  var had=st.queue.some(function(q){return q.action==='staffCheckin'&&q.id===id});
+  st.queue=st.queue.filter(function(q){return !(q.action==='staffCheckin'&&q.id===id)});
+  if(!had)st.queue.push({action:'staffUndo',id:id});saveQueue();flush();
+  addRecent(p,'已撤銷','un');closeSheet();renderAll();}
+
+/* ---------- 名冊（依組別／區班） ---------- */
+function groups(filterQ){
+  var G={},order=[];
+  st.rows.forEach(function(r){if(!visRow(r))return;var k=gKey(r);if(!G[k]){G[k]={k:k,ids:[],sub:''};order.push(k);}if(G[k].ids.indexOf(r.id)<0)G[k].ids.push(r.id);
+    if(r.role==='負責人'&&st.by!=='unit')G[k].lead=st.people[r.id].name;});
+  return order.map(function(k){return G[k]});
+}
+function renderList(){
+  var q=nz($('#q2').value),onlyMiss=!!st.missOnly,out='';
+  var all=visPeople(),inN=all.filter(function(p){return st.ins[p.id]}).length;
+  var gs=groups(),shown=0;
+  gs.forEach(function(g){
+    var ps=g.ids.map(function(id){return st.people[id]}),a=ps.filter(function(p){return st.ins[p.id]}).length,full=a===ps.length;
+    var ms=ps.filter(function(p){return match(p,q)&&(!onlyMiss||!st.ins[p.id])});
+    if((q||onlyMiss)&&!ms.length)return;shown+=ms.length;
+    var open=!!q||onlyMiss||!!st.open[g.k],rest=ps.length-a;
+    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-g="'+esc(g.k)+'" aria-expanded="'+open+'"><span class="cv">'+CV+'</span><span>'+esc(g.k)+(g.lead?' <span class="sub">負責人 '+esc(g.lead)+'</span>':'')+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+ps.length+'</span></button>';
+    if(open){
+      if(rest>1&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">其餘 '+rest+' 位全部報到</button>';
+      ms.sort(function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)}).forEach(function(p){
+        var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
+        var mine=p.as.filter(function(r){return gKey(r)===g.k});
+        var sub=(st.by==='unit'?mine.map(function(r){return r.cat==='工作人員'?r.group:r.cat}).join('、'):'')+(other.length?(st.by==='unit'?'　':'')+'也在：'+other.join('、'):'')+(mine.some(function(r){return r.note&&/未具名|待確認/.test(r.note)})?'　'+mine[0].note:'');
+        out+=personBtn(p,sub);});
+    }
+    out+='</div>';
+  });
+  $('#listCount').textContent='已到 '+inN+' / '+all.length+' 人'+(q?'　搜尋到 '+shown+' 人':'');
+  $('#listBody').innerHTML=out||'<div class="hint" style="padding:8px">'+(st.order.length?'沒有符合的人':'名單尚未載入')+'</div>';
+}
+$('#q2').addEventListener('input',renderList);
+document.querySelectorAll('[data-by]').forEach(function(b){b.onclick=function(){
+  if(b.dataset.by==='miss'){st.missOnly=!st.missOnly;b.classList.toggle('on',st.missOnly);}
+  else{st.by=b.dataset.by;document.querySelectorAll('[data-by=group],[data-by=unit]').forEach(function(x){x.classList.toggle('on',x===b)});st.open={};}
+  renderList();};});
+$('#listBody').addEventListener('click',function(e){
+  var ab=e.target.closest('[data-all]');
+  if(ab){var g=groups().filter(function(x){return x.k===ab.getAttribute('data-all')})[0];if(!g)return;
+    var todo=g.ids.filter(function(id){return !st.ins[id]});
+    if(!todo.length||!confirm(g.k+' 還有 '+todo.length+' 位未報到：\n'+todo.map(function(id){return st.people[id].name}).join('、')+'\n\n確定這些人都已到場，一次全部報到？'))return;
+    todo.forEach(function(id){var at=Date.now();st.ins[id]=at;st.queue.push({action:'staffCheckin',id:id,at:at});addRecent(st.people[id],'整組','q');});
+    saveQueue();flush();beep(true);renderAll();return;}
+  var h=e.target.closest('.arh');if(h){var k=h.getAttribute('data-g');st.open[k]=!st.open[k];renderList();}
+});
+
+/* ---------- 統計 ---------- */
+function renderDash(){
+  var tiles='',all=visPeople(),inAll=all.filter(function(p){return st.ins[p.id]}).length;
+  var pc=function(a,t){return t?Math.round(a*1000/t)/10:0};
+  tiles+='<div class="tile"><div class="k">已到 / 應到</div><div class="v">'+inAll+'<span style="font-size:.5em;color:var(--mut)"> / '+all.length+'</span></div><div class="s">報到率 '+pc(inAll,all.length)+'%・未到 '+(all.length-inAll)+'</div></div>';
+  CATS.concat(Object.keys(st.cats).filter(function(c){return CATS.indexOf(c)<0})).forEach(function(c){if(!st.cats[c])return;
+    var ids={};st.rows.forEach(function(r){if(r.cat===c)ids[r.id]=1});var t=Object.keys(ids),a=t.filter(function(id){return st.ins[id]}).length;
+    if(t.length)tiles+='<div class="tile"><div class="k">'+esc(c)+'</div><div class="v">'+a+'<span style="font-size:.5em;color:var(--mut)"> / '+t.length+'</span></div><div class="s">'+pc(a,t.length)+'%</div></div>';});
+  $('#tiles').innerHTML=tiles;
+  var keep=st.by;st.by='group';var gs=groups();st.by=keep;
+  $('#bars').innerHTML=gs.map(function(g){var a=g.ids.filter(function(id){return st.ins[id]}).length,t=g.ids.length;
+    return '<div class="bar'+(a===t?' full':'')+'"><span class="l" title="'+esc(g.k)+'">'+esc(g.k)+'</span><span class="tr"><span class="fi" style="display:block;width:'+pc(a,t)+'%"></span></span><span class="n">'+a+' / '+t+'</span></div>'}).join('')||'<div class="hint">名單尚未載入</div>';
+}
+$('#bigBtn').onclick=function(){document.body.classList.toggle('big')};
+
+function renderAll(){renderCats();renderSearch();renderList();renderDash();if(curId&&!$('#sheet').classList.contains('hide')){}}
+
+/* ---------- 分頁、設定 ---------- */
+function showTab(t){
+  ['scan','list','dash','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  $('#catCard').classList.toggle('hide',t==='cfg');
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  $('#gear').classList.toggle('on',t==='cfg');
+  if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=$('#theme');b.innerHTML=t==='dark'?SUN:MOON;b.title=t==='dark'?'切換為亮色':'切換為暗色';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1a2742':'#1f3864';}
+applyTheme(document.documentElement.getAttribute('data-theme')||'light');
+$('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
+$('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':'scan')};
+$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab('scan')});};
+function startDemo(){st.demo=true;demo=makeDemo();st.queue=[];saveQueue();setOnline(true);refresh().then(function(){showTab('scan')});}
+$('#demo').onclick=startDemo;
+$('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？（考生報到頁也會一起清除）'))return;LS.del('cfgUrl');cfg={url:''};$('#cfgUrl').value='';};
+
+/* ---------- 啟動 ---------- */
+if(/[?&]cfg=1/.test(location.search))document.body.classList.add('adm');
+$('#cfgUrl').value=cfg.url;saveQueue();renderRecent();renderAll();
+if(/[?&]demo=1/.test(location.search))startDemo();
+else if(cfg.url){refresh();showTab('scan');}
+else{showTab('cfg');setOnline(false,'尚未設定');$('#p-cfg').insertAdjacentHTML('afterbegin','<div class="card"><p class="hint" style="font-size:15px">尚未連線。請用主辦提供的連結開啟，<br>或按下方「試玩」先熟悉操作。</p></div>');}
+setInterval(function(){if(document.hidden||st.demo&&false)return;flush();refresh();},8000);
+setInterval(flush,4000);
+window.addEventListener('online',function(){flush();refresh();});
+})();
+</script>
+</body>
+</html>

@@ -31,6 +31,9 @@ function handle_(p) {
       case 'teacherRoster': return out_(teacherRoster_(p));
       case 'teacherSubmit': return out_(teacherSubmit_(p));
       case 'reports': return out_(reports_(p));
+      case 'staffRoster': return out_(staffState_());
+      case 'staffCheckin': return out_(staffCheckin_(p));
+      case 'staffUndo': return out_(staffUndo_(p));
       default: return out_({ ok: false, error: 'bad action' });
     }
   } catch (err) {
@@ -201,4 +204,74 @@ function reports_(p) {
     return { area: a[0], total: a[3], last: last, status: !last ? 'none' : (items.length ? 'changed' : 'ok'), items: items, note: note };
   });
   return { ok: true, areas: out };
+}
+
+
+/* ================= 工作人員報到（115/staff/） =================
+ * 工作人員沒有名牌，報到頁用姓名／區班／組別搜尋後點選報到。
+ * 一次性設定：在 Apps Script 編輯器選 setupStaff → 執行，會建立兩個分頁：
+ *   「工作人員名冊」A 編號、B 姓名、C 類別（工作人員／考官／師資／闖關／表演）、D 區班、E 組別、F 職務、G 備註
+ *   「工作人員報到」A 編號、B 姓名、C 報到時間（由報到頁寫入，撤銷時刪掉該列）
+ * 名冊從匯入用 CSV 貼到「工作人員名冊」第 2 列起。同一人出現在兩個組別時兩列用同一個編號，報到一次兩組都算。
+ * 名冊可隨時在試算表增刪改，報到頁 8 秒內會讀到。改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
+ */
+var STAFF = '工作人員名冊', STAFFIN = '工作人員報到';
+
+function setupStaff() {
+  var ss = SpreadsheetApp.getActive();
+  var a = ss.getSheetByName(STAFF) || ss.insertSheet(STAFF);
+  if (a.getLastRow() < 1) a.getRange(1, 1, 1, 7).setValues([['編號', '姓名', '類別', '區班', '組別', '職務', '備註']]).setFontWeight('bold');
+  var b = ss.getSheetByName(STAFFIN) || ss.insertSheet(STAFFIN);
+  if (b.getLastRow() < 1) b.getRange(1, 1, 1, 3).setValues([['編號', '姓名', '報到時間']]).setFontWeight('bold');
+}
+
+function staffRoster_() {
+  var sh = SpreadsheetApp.getActive().getSheetByName(STAFF);
+  if (!sh) throw new Error('找不到「' + STAFF + '」分頁，請先執行 setupStaff');
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 7).getValues().filter(function (r) { return String(r[0]).trim() !== '' && String(r[1]).trim() !== ''; })
+    .map(function (r) {
+      return { id: String(r[0]).trim().toUpperCase(), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
+               unit: String(r[3]).trim(), group: String(r[4]).trim(), role: String(r[5]).trim(), note: String(r[6]).trim() };
+    });
+}
+
+function staffInSheet_() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(STAFFIN);
+  if (!sh) { setupStaff(); sh = ss.getSheetByName(STAFFIN); }
+  return sh;
+}
+
+function staffIns_() {
+  var sh = staffInSheet_(), n = sh.getLastRow() - 1, out = {};
+  if (n < 1) return out;
+  sh.getRange(2, 1, n, 3).getValues().forEach(function (r) {
+    var id = String(r[0]).trim().toUpperCase();
+    if (id && !out[id]) out[id] = r[2] instanceof Date ? r[2].getTime() : 1;
+  });
+  return out;
+}
+
+function staffState_() { return { ok: true, staff: staffRoster_(), ins: staffIns_(), ts: new Date().getTime() }; }
+
+function staffCheckin_(p) {
+  var id = String(p.id || '').trim().toUpperCase();
+  var rows = staffRoster_().filter(function (r) { return r.id === id; });
+  if (!rows.length) return { ok: true, status: 'unknown', id: id };
+  var ins = staffIns_();
+  if (ins[id]) return { ok: true, status: 'dup', id: id, at: ins[id], rows: rows };
+  var now = new Date();
+  staffInSheet_().appendRow([id, rows[0].name, now]);
+  return { ok: true, status: 'ok', id: id, at: now.getTime(), rows: rows };
+}
+
+function staffUndo_(p) {
+  var id = String(p.id || '').trim().toUpperCase();
+  var sh = staffInSheet_(), n = sh.getLastRow() - 1, k = 0;
+  if (n < 1) return { ok: true, status: 'none' };
+  var v = sh.getRange(2, 1, n, 1).getValues();
+  for (var i = v.length - 1; i >= 0; i--) if (String(v[i][0]).trim().toUpperCase() === id) { sh.deleteRow(i + 2); k++; }
+  return { ok: true, status: k ? 'undone' : 'none' };
 }
