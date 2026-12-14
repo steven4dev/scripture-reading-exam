@@ -122,7 +122,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v2.3 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v2.4 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -179,15 +179,12 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 'use strict';
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-/* ?k=1：考官專用連結（發到考官 LINE 群），只看考官、開在搜尋頁，由考官本人確認 */
-var KMODE=/[?&]k=1(&|$)/.test(location.search);
-(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));var q=[];if(/[?&]cfg=1/.test(location.search))q.push('cfg=1');if(KMODE)q.push('k=1');history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''))}catch(e){}}})();
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+(/[?&]cfg=1/.test(location.search)?'?cfg=1':''))}catch(e){}}})();
 var CATS=['工作人員','考官','師資','闖關','表演'];
 var st={rows:[],people:{},order:[],ins:{},queue:[],recent:[],demo:false,cats:{},by:'group',open:{}};
 var cfg={url:LS.get('cfgUrl')||''};
 try{st.queue=JSON.parse(LS.get('staffQueue')||'[]')}catch(e){st.queue=[]}
 try{var cs=JSON.parse(LS.get('staffCats')||'null');if(cs&&cs.length)cs.forEach(function(c){st.cats[c]=1});else{st.cats['工作人員']=1;st.cats['考官']=1}}catch(e){st.cats['工作人員']=1;st.cats['考官']=1}
-if(KMODE)st.cats={'考官':1};
 
 /* ---------- 後端（含試玩） ---------- */
 var demo=null;
@@ -274,8 +271,7 @@ var W=MODE==='confirm'?{v:'確認',page:'名單確認',inn:'已確認',miss:'未
  :{v:'報到',page:'報到',inn:'已到',miss:'未到',full:'全到',ask:'確認報到？',tap:'未到',doBtn:'確認報到',ok:'報到成功',dup:'已經報到過了',was:'已報到',undo:'撤銷報到',rate:'報到率',kIn:'已到 / 應到',
   hint:'請問姓名（考官可看名牌），輸入一兩個字即可，<br>點選本人後按「確認報到」。',
   allQ:function(k,L){return k+' 還有 '+L.length+' 位未報到：\n'+L.join('、')+'\n\n確定這些人都已到場，一次全部報到？'}};
-if(KMODE&&MODE==='confirm')W.hint='請輸入您自己的姓名，一兩個字即可，<br>點選本人後按「確認無誤」。<br>考官請各自確認，區別不對請在 LINE 群回覆。';
-(function(){var t=MODE==='confirm'?(KMODE?'考官名單確認':'工作人員・考官名單確認'):(KMODE?'考官報到':'工作人員・考官報到');document.title='小狀元讀經會考 '+t;
+(function(){var t=MODE==='confirm'?'工作人員・考官名單確認':'工作人員・考官報到';document.title='小狀元讀經會考 '+t;
   var set=function(id,v,html){var e=document.getElementById(id);if(e){if(html)e.innerHTML=v;else e.textContent=v;}};
   set('hTitle',t);set('tabScan',W.page);set('hRecent','最近'+W.v);set('chipMiss','只看'+W.miss);set('hProg',W.v+'進度');set('sHint',W.hint,1);
   var sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','工作人員'+W.v);})();
@@ -366,7 +362,7 @@ function renderList(){
     if(open){
       out+='<div class="arb">';
       var multi=st.by!=='unit'&&g.secs&&g.secs.length>1;
-      if(rest>0&&!q&&st.by!=='unit'&&!(g.secs&&g.secs.some(function(s){return s.ex})))out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">'+(multi?esc(g.k):'全區')+' '+ps.length+' 位全數'+W.v+'</button>';
+      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">'+(multi?esc(g.k):'全區')+' '+ps.length+' 位全數'+W.v+'</button>';
       var one=function(p,sk){
         var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
@@ -380,8 +376,7 @@ function renderList(){
           var sp=sc.ids.map(function(id){return st.people[id]}),sm=sp.filter(function(p){return ms.indexOf(p)>=0});if(!sm.length)return;
           var sa=sp.filter(function(p){return st.ins[p.id]}).length,tt=secTitle(sc);
           out+='<div class="sdiv"><span>'+esc(tt)+(sc.lead?' <span class="sub">負責人 '+esc(sc.lead)+'</span>':'')+'</span><small>'+W.inn+' '+sa+' / '+sp.length+'</small></div>';
-          if(sc.ex&&sa<sp.length&&!q)out+='<div class="hint" style="margin:2px 0 6px">考官請本人點自己的名字確認</div>';
-          if(!sc.ex&&sa<sp.length&&!q)out+='<button class="btn sec allbtn sub" data-all="'+esc(g.k)+'" data-sk="'+esc(sc.k)+'">'+esc(tt)+' '+sp.length+' 位全數'+W.v+'</button>';
+          if(sa<sp.length&&!q)out+='<button class="btn sec allbtn sub" data-all="'+esc(g.k)+'" data-sk="'+esc(sc.k)+'">'+esc(tt)+' '+sp.length+' 位全數'+W.v+'</button>';
           sm.sort(byIn).forEach(function(p){one(p,sc.k)});});}
       else ms.sort(byIn).forEach(function(p){one(p,null)});
       out+='</div>';
@@ -434,7 +429,7 @@ function renderAll(){renderCats();renderSearch();renderList();renderDash();if(cu
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){
   ['scan','list','dash','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
-  $('#catCard').classList.toggle('hide',t==='cfg'||KMODE);
+  $('#catCard').classList.toggle('hide',t==='cfg');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
@@ -445,7 +440,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var
 applyTheme(document.documentElement.getAttribute('data-theme')||'light');
 $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
 /* 一進來先開哪一頁：名單確認期間開「名冊」，讓負責人整批確認；報到時開搜尋 */
-var HOME=MODE==='confirm'&&!KMODE?'list':'scan';
+var HOME=MODE==='confirm'?'list':'scan';
 if(HOME==='list'){var tb=document.querySelector('#tabs button[data-t=list]');tb.parentNode.insertBefore(tb,tb.parentNode.firstChild);}
 $('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':HOME)};
 $('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab(HOME)});};
