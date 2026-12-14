@@ -117,7 +117,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.6 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.7 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -403,9 +403,12 @@ var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="cur
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=$('#theme');b.innerHTML=t==='dark'?SUN:MOON;b.title=t==='dark'?'切換為亮色':'切換為暗色';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1a2742':'#1f3864';}
 applyTheme(document.documentElement.getAttribute('data-theme')||'light');
 $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
-$('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':'scan')};
-$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab('scan')});};
-function startDemo(){st.demo=true;demo=makeDemo();st.queue=[];saveQueue();setOnline(true);refresh().then(function(){showTab('scan')});}
+/* 一進來先開哪一頁：名單確認期間開「名冊」，讓負責人整批確認；報到時開搜尋 */
+var HOME=MODE==='confirm'?'list':'scan';
+if(HOME==='list'){var tb=document.querySelector('#tabs button[data-t=list]');tb.parentNode.insertBefore(tb,tb.parentNode.firstChild);}
+$('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':HOME)};
+$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab(HOME)});};
+function startDemo(){st.demo=true;demo=makeDemo();st.queue=[];saveQueue();setOnline(true);refresh().then(function(){showTab(HOME)});}
 $('#demo').onclick=startDemo;
 $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？（考生報到頁也會一起清除）'))return;LS.del('cfgUrl');cfg={url:''};$('#cfgUrl').value='';};
 
@@ -413,7 +416,7 @@ $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定
 if(/[?&]cfg=1/.test(location.search))document.body.classList.add('adm');
 $('#cfgUrl').value=cfg.url;saveQueue();renderRecent();renderAll();
 if(/[?&]demo=1/.test(location.search))startDemo();
-else if(cfg.url){refresh();showTab('scan');}
+else if(cfg.url){refresh();showTab(HOME);}
 else{showTab('cfg');setOnline(false,'尚未設定');$('#p-cfg').insertAdjacentHTML('afterbegin','<div class="card"><p class="hint" style="font-size:15px">尚未連線。請用主辦提供的連結開啟，<br>或按下方「試玩」先熟悉操作。</p></div>');}
 setInterval(function(){if(document.hidden||st.demo&&false)return;flush();refresh();},8000);
 setInterval(flush,4000);
