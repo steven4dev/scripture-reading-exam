@@ -62,6 +62,13 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .arh .n{font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}.arh .n.z{color:var(--ok)}
 .arh .sub{font-size:13px;font-weight:400;color:var(--mut)}
 .allbtn{width:100%;margin:6px 0 10px;font-size:16px!important}
+.lnbtn{border:0;background:#06c755;color:#fff;border-radius:10px;font-size:15px;font-weight:700;min-height:44px;padding:6px 12px;cursor:pointer}
+.cpbtn{border:1.5px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;font-size:15px;font-weight:700;min-height:44px;padding:6px 12px;cursor:pointer}
+.ckb{border:2px solid var(--box);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.ckb .ckh{display:flex;gap:8px;align-items:center;background:var(--boxbg);border-bottom:2px solid var(--box);padding:8px 12px}
+.ckb .ckh b{flex:1;font-size:19px;color:var(--navy)}
+.ckb pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-all;font:inherit;font-size:16px;line-height:1.6;color:var(--txt)}
+.ckb .warn{color:var(--warn);font-weight:700}
 ul.rec{list-style:none;margin:0;padding:0}
 ul.rec li{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:17px;align-items:center}
 ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
@@ -99,16 +106,27 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.3 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.4 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
-  <button data-t="scan" class="on">報到</button>
+  <button data-t="chk" class="on">名單檢核</button>
+  <button data-t="scan">報到</button>
   <button data-t="list">名冊</button>
   <button data-t="dash">統計</button>
 </nav>
 <main>
 <div class="card" id="catCard" style="padding:10px 14px"><div class="chips" id="cats"></div></div>
 
-<section id="p-scan">
+<section id="p-chk">
+  <div class="card">
+    <h2 style="margin-top:0">名單檢核</h2>
+    <p class="hint" style="font-size:15px;margin:0 0 10px">依區產生名單，傳到各區 LINE 群請大家確認姓名、組別和人數。名單有誤請在試算表「工作人員名冊」修正，這頁約 8 秒內會自動更新。訊息裡不會帶任何網址。</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="lnbtn" id="ckAllLine" style="flex:1">全部區一次傳到 LINE</button><button type="button" class="cpbtn" id="ckAllCopy">全部複製</button></div>
+    <div class="hint" id="ckSum" style="margin-top:8px"></div>
+  </div>
+  <div id="ckBody"></div>
+</section>
+
+<section id="p-scan" class="hide">
   <div class="card">
     <div id="sBox"><input id="q1" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="姓名 or 區班 or 組別" aria-label="輸入姓名、區班或組別"><button class="btn" id="go">搜尋</button></div>
     <div id="sres"></div>
@@ -158,6 +176,7 @@ var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 (function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+(/[?&]cfg=1/.test(location.search)?'?cfg=1':''))}catch(e){}}})();
 var CATS=['工作人員','考官','師資','闖關','表演'];
+var START='chk'; /* 活動前先開在「名單檢核」；活動當天改回 'scan' */
 var st={rows:[],people:{},order:[],ins:{},queue:[],recent:[],demo:false,cats:{},by:'group',open:{}};
 var cfg={url:LS.get('cfgUrl')||''};
 try{st.queue=JSON.parse(LS.get('staffQueue')||'[]')}catch(e){st.queue=[]}
@@ -338,6 +357,51 @@ $('#listBody').addEventListener('click',function(e){
   var h=e.target.closest('.arh');if(h){var k=h.getAttribute('data-g');st.open[k]=!st.open[k];renderList();}
 });
 
+/* ---------- 名單檢核（給各區 LINE 群確認） ---------- */
+var AREA8=['至善','天龍','天選','天如','天儲','天隆','德容','參健'];
+function ckUnit(r){return r.unit||r.group||'（未填區班）'}
+function ckStamp(){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return (d.getMonth()+1)+'/'+d.getDate()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function ckPlace(note){var a=String(note||'').split('；')[0];return a&&a.length<=4&&!/名|分頁/.test(a)?a:''}
+function ckBlocks(){
+  var U={},order=[];
+  st.rows.forEach(function(r){var u=ckUnit(r);if(!U[u]){U[u]={u:u,secs:{},sord:[],ids:{},cats:{}};order.push(u);}
+    var b=U[u],sk=(r.cat==='工作人員'?'0':String(CATS.indexOf(r.cat)+1))+'|'+(r.group||r.cat);
+    if(!b.secs[sk]){b.secs[sk]=[];b.sord.push(sk);}if(b.secs[sk].some(function(x){return x.id===r.id}))return;
+    b.secs[sk].push(r);b.ids[r.id]=1;b.cats[r.cat]=b.cats[r.cat]||{};b.cats[r.cat][r.id]=1;});
+  order.sort(function(x,y){var i=AREA8.indexOf(x),j=AREA8.indexOf(y);return (i<0?50:i)-(j<0?50:j)});
+  return order.map(function(u){var b=U[u],n=Object.keys(b.ids).length,flags=0;
+    var catLine=CATS.filter(function(c){return b.cats[c]}).map(function(c){return c+' '+Object.keys(b.cats[c]).length}).join('・');
+    var t='【'+u+'】名單確認\n共 '+n+' 位（'+catLine+'）\n';
+    b.sord.sort(function(x,y){return x.split('|')[0]-y.split('|')[0]});
+    b.sord.forEach(function(sk){var L=b.secs[sk],nm=sk.split('|')[1];
+      L.sort(function(x,y){return (y.role==='負責人')-(x.role==='負責人')});
+      var miss=/未填/.test(nm);if(miss)flags++;
+      t+='\n■ '+nm+'（'+L.length+'）'+(miss?'←請補組別':'')+'\n';
+      t+=L.map(function(r){var p=st.people[r.id],x=r.name,ex=[];
+        if(r.role==='負責人')ex.push('負責人');var pl=ckPlace(r.note);if(pl)ex.push(pl);
+        var other=p?p.as.filter(function(o){return o!==r&&!(ckUnit(o)===u&&o.group===r.group)}).map(asText):[];
+        if(other.length)ex.push('也在'+other.join('、'));
+        if(/未具名|待確認/.test(x)){x+='←請補姓名';flags++;}
+        return x+(ex.length?'（'+ex.join('；')+'）':'');}).join('、')+'\n';});
+    t+='\n請確認姓名、組別、人數是否正確，有誤或缺漏請直接回覆。';
+    return {u:u,n:n,flags:flags,t:t};});
+}
+function ckAllText(){var B=ckBlocks();return '工作人員・考官名單確認 '+ckStamp()+'\n共 '+B.length+' 區\n————————————\n'+B.map(function(b){return b.t}).join('\n————————————\n')}
+function ckLine(t){location.href='https://line.me/R/share?text='+encodeURIComponent(t)}
+function ckCopy(t,btn){var done=function(){if(!btn)return;var o=btn.textContent;btn.textContent='已複製';setTimeout(function(){btn.textContent=o},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('請手動複製',t)});else prompt('請手動複製',t);}
+function renderChk(){
+  if(!st.order.length){$('#ckBody').innerHTML='<div class="card hint">名單尚未載入，請稍候或確認連線。</div>';$('#ckSum').textContent='';return;}
+  var B=ckBlocks(),fl=B.reduce(function(a,b){return a+b.flags},0);
+  $('#ckSum').textContent='共 '+B.length+' 區、'+st.order.length+' 人（含全部類別）'+(fl?'　有 '+fl+' 處待補姓名或組別':'');
+  $('#ckBody').innerHTML=B.map(function(b,i){return '<div class="ckb"><div class="ckh"><b>'+esc(b.u)+'　'+b.n+' 位</b><button type="button" class="lnbtn" data-ckl="'+i+'">LINE</button><button type="button" class="cpbtn" data-ckc="'+i+'">複製</button></div><pre>'+esc(b.t).replace(/←請補(姓名|組別)/g,'<span class="warn">←請補$1</span>')+'</pre></div>'}).join('');
+}
+$('#ckBody').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var B=ckBlocks();
+  if(b.hasAttribute('data-ckl'))ckLine(B[+b.getAttribute('data-ckl')].t);
+  else if(b.hasAttribute('data-ckc'))ckCopy(B[+b.getAttribute('data-ckc')].t,b);});
+$('#ckAllLine').onclick=function(){var t=ckAllText();if(navigator.share)navigator.share({text:t}).catch(function(){});else ckLine(t);};
+$('#ckAllCopy').onclick=function(){ckCopy(ckAllText(),$('#ckAllCopy'))};
+
 /* ---------- 統計 ---------- */
 function renderDash(){
   var tiles='',all=visPeople(),inAll=all.filter(function(p){return st.ins[p.id]}).length;
@@ -358,12 +422,12 @@ function renderDash(){
 document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){st.dashBy=b.dataset.db;document.querySelectorAll('[data-db]').forEach(function(x){x.classList.toggle('on',x===b)});renderDash();};});
 $('#bigBtn').onclick=function(){document.body.classList.toggle('big')};
 
-function renderAll(){renderCats();renderSearch();renderList();renderDash();if(curId&&!$('#sheet').classList.contains('hide')){}}
+function renderAll(){renderCats();renderSearch();renderList();renderDash();renderChk();if(curId&&!$('#sheet').classList.contains('hide')){}}
 
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){
-  ['scan','list','dash','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
-  $('#catCard').classList.toggle('hide',t==='cfg');
+  ['chk','scan','list','dash','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  $('#catCard').classList.toggle('hide',t==='cfg'||t==='chk');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
@@ -373,9 +437,9 @@ var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="cur
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=$('#theme');b.innerHTML=t==='dark'?SUN:MOON;b.title=t==='dark'?'切換為亮色':'切換為暗色';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1a2742':'#1f3864';}
 applyTheme(document.documentElement.getAttribute('data-theme')||'light');
 $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
-$('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':'scan')};
-$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab('scan')});};
-function startDemo(){st.demo=true;demo=makeDemo();st.queue=[];saveQueue();setOnline(true);refresh().then(function(){showTab('scan')});}
+$('#gear').onclick=function(){showTab($('#p-cfg').classList.contains('hide')?'cfg':START)};
+$('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('cfgUrl',cfg.url);st.demo=false;refresh().then(function(){showTab(START)});};
+function startDemo(){st.demo=true;demo=makeDemo();st.queue=[];saveQueue();setOnline(true);refresh().then(function(){showTab(START)});}
 $('#demo').onclick=startDemo;
 $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定？（考生報到頁也會一起清除）'))return;LS.del('cfgUrl');cfg={url:''};$('#cfgUrl').value='';};
 
@@ -383,7 +447,7 @@ $('#clear').onclick=function(){if(!confirm('清除這支裝置上的連線設定
 if(/[?&]cfg=1/.test(location.search))document.body.classList.add('adm');
 $('#cfgUrl').value=cfg.url;saveQueue();renderRecent();renderAll();
 if(/[?&]demo=1/.test(location.search))startDemo();
-else if(cfg.url){refresh();showTab('scan');}
+else if(cfg.url){refresh();showTab(START);}
 else{showTab('cfg');setOnline(false,'尚未設定');$('#p-cfg').insertAdjacentHTML('afterbegin','<div class="card"><p class="hint" style="font-size:15px">尚未連線。請用主辦提供的連結開啟，<br>或按下方「試玩」先熟悉操作。</p></div>');}
 setInterval(function(){if(document.hidden||st.demo&&false)return;flush();refresh();},8000);
 setInterval(flush,4000);
