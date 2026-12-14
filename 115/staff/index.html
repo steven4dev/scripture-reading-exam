@@ -63,6 +63,7 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .pr .st2{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
 .pr .st2.in{background:var(--okbg);color:var(--ok)}
 .pr.done .nm{color:var(--mut2)}
+.lead.jian{color:var(--acc,#2563eb)}
 .lead{font-size:11px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px;vertical-align:2px}
 .ar{border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--card)}
 .ar.open{border:3px solid var(--box);box-shadow:0 3px 14px rgba(31,56,100,.25);margin:16px 0}
@@ -121,7 +122,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v2.1 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v2.2 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -212,6 +213,8 @@ function setOnline(on,txt){$('#sync .dot').className='dot '+(on?'ok':'off');$('#
 function apply(j){
   st.rows=j.staff;st.people={};st.order=[];
   j.staff.forEach(function(r){var p=st.people[r.id];if(!p){p=st.people[r.id]={id:r.id,name:r.name,cats:{},as:[]};st.order.push(r.id);}p.as.push(r);p.cats[r.cat]=1;});
+  /* 身兼多職：同一編號在幾個組就有幾筆；備註以「兼」開頭的是兼職那筆，人數只算主要那筆（名額算在那裡），便當不重複 */
+  st.order.forEach(function(id){var p=st.people[id];p.main=p.as.filter(function(r){return !/^兼/.test(r.note||'')})[0]||p.as[0];p.multi=p.as.length>1;});
   var ins={};Object.keys(j.ins||{}).forEach(function(k){ins[k]=j.ins[k]});
   st.queue.forEach(function(q){if(q.action==='staffCheckin')ins[q.id]=ins[q.id]||q.at;if(q.action==='staffUndo')delete ins[q.id];});
   st.ins=ins;
@@ -229,6 +232,7 @@ function nz(t){try{return String(t||'').normalize('NFKC').replace(/\s+/g,' ').tr
 function fmtT(t){return new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'})}
 function visRow(r){return !!st.cats[r.cat]}
 function visPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return p.as.some(visRow)})}
+function cntPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return visRow(p.main)})}
 function asText(r){return (r.cat==='工作人員'?(r.unit?r.unit+'・':'')+r.group:r.unit+'・'+r.cat)+(r.role&&r.role!=='司機'?'（'+r.role+'）':'')}
 function gKey(r){if(st.by==='unit')return r.unit||r.group||'（未填區班）';return r.cat==='考官'?'評鑑組':(r.group||'（未填組別）')}
 /* 名冊依組別：同一組別一框；框內每段＝原始簡表一列（區班＋負責人），各段可整批確認。考官歸評鑑組，排在評鑑組各列後面、依區分段 */
@@ -247,11 +251,11 @@ function beep(ok){try{var a=beep.a=beep.a||new (window.AudioContext||window.webk
 var CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg>';
 var CV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><polyline points="9 6 15 12 9 18"/></svg>';
 function personBtn(p,sub){var d=!!st.ins[p.id],lead=p.as.some(function(r){return r.role==='負責人'});
-  return '<button type="button" class="pr'+(d?' done':'')+'" data-id="'+esc(p.id)+'"><span class="nm">'+esc(p.name)+(lead?'<span class="lead">負責人</span>':'')+'<small>'+esc(sub)+'</small></span><span class="st2'+(d?' in">'+CHK+' '+fmtT(st.ins[p.id]):' todo">'+W.tap)+'</span></button>';}
+  return '<button type="button" class="pr'+(d?' done':'')+'" data-id="'+esc(p.id)+'"><span class="nm">'+esc(p.name)+(lead?'<span class="lead">負責人</span>':'')+(p.multi?'<span class="lead jian" title="身兼多職，人數只算一次">兼</span>':'')+'<small>'+esc(sub)+'</small></span><span class="st2'+(d?' in">'+CHK+' '+fmtT(st.ins[p.id]):' todo">'+W.tap)+'</span></button>';}
 
 /* ---------- 類別切換 ---------- */
 function renderCats(){
-  var n={};st.rows.forEach(function(r){n[r.cat]=n[r.cat]||{};n[r.cat][r.id]=1});
+  var n={};st.order.forEach(function(id){var c=st.people[id].main.cat;n[c]=n[c]||{};n[c][id]=1});
   var cats=CATS.slice();st.rows.forEach(function(r){if(cats.indexOf(r.cat)<0)cats.push(r.cat)});
   $('#cats').innerHTML='<span class="ct">'+W.v+'對象</span>'+cats.map(function(c){var k=n[c]?Object.keys(n[c]).length:0;return '<button class="chip'+(st.cats[c]?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+k+'</small></button>'}).join('');
 }
@@ -364,6 +368,8 @@ function renderList(){
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
         if(sk!==null){other=other.concat(mine.filter(function(r){return sKey(r)!==sk}).map(asText));mine=mine.filter(function(r){return sKey(r)===sk});}
         var sub=(st.by==='unit'?mine.map(function(r){return r.cat==='工作人員'?r.group:r.cat}).join('、'):'')+(other.length?(st.by==='unit'?'　':'')+'也在：'+other.join('、'):'')+(mine.some(function(r){return r.note&&/未具名|待確認/.test(r.note)})?'　'+mine[0].note:'');
+        if(p.multi){var lb=function(r){return asText(r).replace(/（.*）$/,'')},oth=p.as.filter(function(r){return mine.indexOf(r)<0}),pre=st.by==='unit'?mine.map(function(r){return r.cat==='工作人員'?r.group:r.cat}).join('、')+'　':'';
+          sub=pre+(mine.indexOf(p.main)>=0?'也兼：'+oth.map(lb).join('、'):'名額算在'+lb(p.main)+(oth.length>1?'；也兼：'+oth.filter(function(r){return r!==p.main}).map(lb).join('、'):''));}
         out+=personBtn(p,sub);};
       var byIn=function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)};
       if(multi){g.secs.forEach(function(sc){
@@ -398,18 +404,20 @@ $('#listBody').addEventListener('click',function(e){
 
 /* ---------- 統計 ---------- */
 function renderDash(){
-  var tiles='',all=visPeople(),inAll=all.filter(function(p){return st.ins[p.id]}).length;
+  var tiles='',all=cntPeople(),inAll=all.filter(function(p){return st.ins[p.id]}).length;
   var pc=function(a,t){return t?Math.round(a*1000/t)/10:0};
+  var allP=st.order.map(function(id){return st.people[id]}),nMul=allP.filter(function(p){return p.multi}).length;
+  tiles+='<div class="tile"><div class="k">不重複總人數（便當數，全部類別）</div><div class="v">'+allP.length+'</div><div class="s">名冊 '+st.rows.length+' 筆'+(nMul?'・身兼多職 '+nMul+' 人只算一次':'')+'</div></div>';
   tiles+='<div class="tile"><div class="k">'+W.kIn+'</div><div class="v">'+inAll+'<span style="font-size:.5em;color:var(--mut)"> / '+all.length+'</span></div><div class="s">'+W.rate+' '+pc(inAll,all.length)+'%・'+W.miss+' '+(all.length-inAll)+'</div></div>';
   CATS.concat(Object.keys(st.cats).filter(function(c){return CATS.indexOf(c)<0})).forEach(function(c){if(!st.cats[c])return;
-    var ids={};st.rows.forEach(function(r){if(r.cat===c)ids[r.id]=1});var t=Object.keys(ids),a=t.filter(function(id){return st.ins[id]}).length;
+    var t=all.filter(function(p){return p.main.cat===c}).map(function(p){return p.id}),a=t.filter(function(id){return st.ins[id]}).length;
     if(t.length)tiles+='<div class="tile"><div class="k">'+esc(c)+'</div><div class="v">'+a+'<span style="font-size:.5em;color:var(--mut)"> / '+t.length+'</span></div><div class="s">'+pc(a,t.length)+'%</div></div>';});
   $('#tiles').innerHTML=tiles;
   var keep=st.by;st.by=st.dashBy||'group';var gs=groups();st.by=keep;
   var AR=['至善','天龍','天選','天如','天儲','天隆','德容','參健'],uv=(st.dashBy==='unit');
   if(uv)gs.sort(function(x,y){var i=AR.indexOf(x.k),j=AR.indexOf(y.k);return (i<0?99:i)-(j<0?99:j)});
   var lastSec='';
-  $('#bars').innerHTML=gs.map(function(g){var sec=uv?(AR.indexOf(g.k)>=0?'各區':'各班與影音組'):'',hd=sec&&sec!==lastSec?'<div class="hint" style="margin:12px 0 2px;font-weight:700">'+sec+'</div>':'';lastSec=sec||lastSec;return hd+bar(g);}).join('')||'<div class="hint">名單尚未載入</div>';
+  $('#bars').innerHTML=gs.map(function(g){var sec=uv?(AR.indexOf(g.k)>=0?'各區':'各班與影音組'):'',hd=sec&&sec!==lastSec?'<div class="hint" style="margin:12px 0 2px;font-weight:700">'+sec+'</div>':'';lastSec=sec||lastSec;return hd+bar(g);}).join('')+(gs.length?'<div class="hint" style="margin-top:10px">身兼多職的人在每個組、班都會列出，所以各組加起來會比不重複總人數多；總人數和便當數以上方「不重複總人數」為準。</div>':'')||'<div class="hint">名單尚未載入</div>';
   function bar(g){var a=g.ids.filter(function(id){return st.ins[id]}).length,t=g.ids.length;
     return '<div class="bar'+(a===t?' full':'')+'"><span class="l" title="'+esc(g.title||g.k)+'">'+esc(g.title||g.k)+'</span><span class="tr"><span class="fi" style="display:block;width:'+pc(a,t)+'%"></span></span><span class="n">'+a+' / '+t+'</span></div>'}
 }
