@@ -121,7 +121,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.8 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.9 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -231,9 +231,9 @@ function visRow(r){return !!st.cats[r.cat]}
 function visPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return p.as.some(visRow)})}
 function asText(r){return (r.cat==='工作人員'?(r.unit?r.unit+'・':'')+r.group:r.unit+'・'+r.cat)+(r.role&&r.role!=='司機'?'（'+r.role+'）':'')}
 function gKey(r){if(st.by==='unit')return r.unit||r.group||'（未填區班）';if(isEval(r))return EVAL;return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
-/* 考官都歸在「評鑑組」框裡；框內先列評鑑組工作人員，再用分隔線依區列考官 */
-var EVAL='評鑑組',EVAL_AR=['至善','天龍','天選','天如','天儲','天隆','德容','參健'];
-function isEval(r){return r.cat==='考官'||(r.cat==='工作人員'&&r.group===EVAL)}
+/* 名冊照原始簡表：每一列（區班＋組別＋負責人）一框。考官歸評鑑組，放一框、用分隔線依區分段，排在各評鑑組後面 */
+var EVAL='評鑑組・考官',EVAL_AR=['至善','天龍','天選','天如','天儲','天隆','德容','參健'];
+function isEval(r){return r.cat==='考官'}
 function sKey(r){return r.cat==='考官'?'考官・'+(r.unit||'未填區'):(r.unit?r.unit+' ':'')+r.group}
 function sRank(k){if(k.indexOf('考官・')!==0)return 0;var i=EVAL_AR.indexOf(k.slice(3));return 1+(i<0?50:i)}
 function evalSecs(g){var S={},o=[];st.rows.forEach(function(r){if(!visRow(r)||!isEval(r))return;var k=sKey(r);if(!S[k]){S[k]={k:k,ids:[],staff:r.cat!=='考官'};o.push(k);}if(S[k].ids.indexOf(r.id)<0)S[k].ids.push(r.id);});
@@ -337,6 +337,8 @@ function groups(filterQ){
   var G={},order=[];
   st.rows.forEach(function(r){if(!visRow(r))return;var k=gKey(r);if(!G[k]){G[k]={k:k,ids:[],sub:''};order.push(k);}if(G[k].ids.indexOf(r.id)<0)G[k].ids.push(r.id);
     if(r.role==='負責人'&&st.by!=='unit'){var ln=st.people[r.id].name;if(!G[k].lead)G[k].lead=ln;else if(G[k].lead.split('、').indexOf(ln)<0)G[k].lead+='、'+ln;}});
+  if(G[EVAL]){var last=-1;order.forEach(function(k,i){if(k!==EVAL&&/評鑑組$/.test(k))last=i});
+    if(last>=0){order.splice(order.indexOf(EVAL),1);order.splice(last+1,0,EVAL);}}
   return order.map(function(k){return G[k]});
 }
 function renderList(){
@@ -352,7 +354,7 @@ function renderList(){
     if(open){
       out+='<div class="arb">';
       var ev=g.k===EVAL&&st.by!=='unit';
-      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">'+(ev?'評鑑組':'全區')+' '+ps.length+' 位全數'+W.v+'</button>';
+      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">'+(ev?'考官':'全區')+' '+ps.length+' 位全數'+W.v+'</button>';
       var one=function(p,sk){
         var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
