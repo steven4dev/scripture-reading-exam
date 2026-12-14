@@ -122,7 +122,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.0 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.1 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -179,7 +179,9 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 'use strict';
 var $=function(s){return document.querySelector(s)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+(/[?&]cfg=1/.test(location.search)?'?cfg=1':''))}catch(e){}}})();
+/* ?c=考官（可多個，用逗號）：這次打開只看指定類別，不記成這支手機的預設 */
+var ONLY=(function(){var m=/[?&]c=([^&]+)/.exec(location.search);if(!m)return null;try{return decodeURIComponent(m[1]).split(/[,，、]/).map(function(x){x=x.trim();return x==='評鑑官'?'考官':x}).filter(Boolean)}catch(e){return null}})();
+(function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('cfgUrl',decodeURIComponent(m[1]));var q=[];if(/[?&]cfg=1/.test(location.search))q.push('cfg=1');if(ONLY)q.push('c='+encodeURIComponent(ONLY.join(',')));history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''))}catch(e){}}})();
 var CATS=['工作人員','考官','點傳師','師資','闖關','表演'];
 var st={rows:[],people:{},order:[],ins:{},queue:[],recent:[],demo:false,cats:{},by:'group',open:{}};
 var cfg={url:LS.get('cfgUrl')||''};
@@ -187,6 +189,7 @@ try{st.queue=JSON.parse(LS.get('staffQueue')||'[]')}catch(e){st.queue=[]}
 try{var cs=JSON.parse(LS.get('staffCats')||'null');if(cs&&cs.length)cs.forEach(function(c){st.cats[c]=1});else{st.cats['工作人員']=1;st.cats['考官']=1}}catch(e){st.cats['工作人員']=1;st.cats['考官']=1}
 /* 12/14 Steven：確認對象預設全開；舊裝置存過的選擇也重設一次為全開，之後使用者自己關的會記住 */
 if(!LS.get('staffCatsAll')){st.cats={};CATS.forEach(function(c){st.cats[c]=1});LS.set('staffCatsAll','1');LS.set('staffCats',JSON.stringify(CATS));}
+if(ONLY&&ONLY.length){st.cats={};ONLY.forEach(function(c){st.cats[c]=1});st.only=true;}
 
 /* ---------- 後端（含試玩） ---------- */
 var demo=null;
@@ -266,7 +269,7 @@ function renderCats(){
 }
 $('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=b.getAttribute('data-c');
   if(st.cats[c]){if(Object.keys(st.cats).length===1)return;delete st.cats[c];}else st.cats[c]=1;
-  LS.set('staffCats',JSON.stringify(Object.keys(st.cats)));renderAll();});
+  if(!st.only)LS.set('staffCats',JSON.stringify(Object.keys(st.cats)));renderAll();});
 
 /* 模式：'confirm' = 活動前請大家在 LINE 群點連結確認名單；活動當天改成 'checkin' 就是報到 */
 var MODE='confirm';document.documentElement.classList.add('m-'+MODE);
