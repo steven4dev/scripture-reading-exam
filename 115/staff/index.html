@@ -310,7 +310,7 @@ function renderList(){
     out+='<div class="ar'+(open?' open':'')+'"><button class="arh'+(open?' open':'')+'" data-g="'+esc(g.k)+'" aria-expanded="'+open+'"><span class="cv">'+CV+'</span><span>'+esc(g.k)+(g.lead?' <span class="sub">負責人 '+esc(g.lead)+'</span>':'')+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+ps.length+'</span></button>';
     if(open){
       out+='<div class="arb">';
-      if(rest>1&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">其餘 '+rest+' 位全部報到</button>';
+      if(rest>0&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">全區 '+ps.length+' 位全數報到</button>';
       ms.sort(function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)}).forEach(function(p){
         var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
