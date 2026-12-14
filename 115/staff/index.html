@@ -53,8 +53,11 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .pr .st2.in{background:var(--okbg);color:var(--ok)}
 .pr.done .nm{color:var(--mut2)}
 .lead{font-size:11px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px;vertical-align:2px}
-.ar{border-bottom:1px solid var(--line)}.ar:last-child{border-bottom:0}
-.arh{display:grid;grid-template-columns:1.2em 1fr auto;gap:8px;align-items:center;width:100%;min-height:52px;background:none;border:0;font-size:18px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;padding:4px 2px}
+.ar{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--card)}
+.ar.open{border:2px solid var(--blue);box-shadow:0 2px 10px rgba(31,56,100,.15);margin:14px 0}
+.ar.open>.arh{background:var(--soft);border-bottom:2px solid var(--blue)}
+.arb{padding:8px 10px 10px}
+.arh{display:grid;grid-template-columns:1.2em 1fr auto;gap:8px;align-items:center;width:100%;min-height:52px;background:none;border:0;font-size:18px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;padding:4px 12px}
 .arh .cv{color:var(--mut2);transition:transform .15s}.arh.open .cv{transform:rotate(90deg)}
 .arh .n{font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}.arh .n.z{color:var(--ok)}
 .arh .sub{font-size:13px;font-weight:400;color:var(--mut)}
@@ -96,7 +99,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.2 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.3 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="list">名冊</button>
@@ -304,14 +307,16 @@ function renderList(){
     var ms=ps.filter(function(p){return match(p,q)&&(!onlyMiss||!st.ins[p.id])});
     if((q||onlyMiss)&&!ms.length)return;shown+=ms.length;
     var open=!!q||onlyMiss||!!st.open[g.k],rest=ps.length-a;
-    out+='<div class="ar"><button class="arh'+(open?' open':'')+'" data-g="'+esc(g.k)+'" aria-expanded="'+open+'"><span class="cv">'+CV+'</span><span>'+esc(g.k)+(g.lead?' <span class="sub">負責人 '+esc(g.lead)+'</span>':'')+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+ps.length+'</span></button>';
+    out+='<div class="ar'+(open?' open':'')+'"><button class="arh'+(open?' open':'')+'" data-g="'+esc(g.k)+'" aria-expanded="'+open+'"><span class="cv">'+CV+'</span><span>'+esc(g.k)+(g.lead?' <span class="sub">負責人 '+esc(g.lead)+'</span>':'')+'</span><span class="n'+(full?' z':'')+'">'+(full?'全到　':'')+'已到 '+a+' / '+ps.length+'</span></button>';
     if(open){
+      out+='<div class="arb">';
       if(rest>1&&!q&&st.by!=='unit')out+='<button class="btn sec allbtn" data-all="'+esc(g.k)+'">其餘 '+rest+' 位全部報到</button>';
       ms.sort(function(x,y){return (st.ins[x.id]?1:0)-(st.ins[y.id]?1:0)}).forEach(function(p){
         var other=p.as.filter(function(r){return visRow(r)&&gKey(r)!==g.k}).map(asText);
         var mine=p.as.filter(function(r){return gKey(r)===g.k});
         var sub=(st.by==='unit'?mine.map(function(r){return r.cat==='工作人員'?r.group:r.cat}).join('、'):'')+(other.length?(st.by==='unit'?'　':'')+'也在：'+other.join('、'):'')+(mine.some(function(r){return r.note&&/未具名|待確認/.test(r.note)})?'　'+mine[0].note:'');
         out+=personBtn(p,sub);});
+      out+='</div>';
     }
     out+='</div>';
   });
