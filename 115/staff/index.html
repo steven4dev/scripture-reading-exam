@@ -96,7 +96,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.0 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.1 · 12/14</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="list">名冊</button>
@@ -125,7 +125,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 
 <section id="p-dash" class="hide">
   <div class="tiles" id="tiles"></div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">各組報到進度</h2><button class="btn sec" id="bigBtn" style="font-size:14px;padding:8px 12px">大螢幕</button></div><div id="bars"></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">報到進度</h2><span class="chips"><button class="chip on" data-db="group">依組別</button><button class="chip" data-db="unit">依區班</button></span><button class="btn sec" id="bigBtn" style="font-size:14px;padding:8px 12px">大螢幕</button></div><div id="bars"></div></div>
 </section>
 
 <section id="p-cfg" class="hide">
@@ -205,7 +205,7 @@ function fmtT(t){return new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hou
 function visRow(r){return !!st.cats[r.cat]}
 function visPeople(){return st.order.map(function(id){return st.people[id]}).filter(function(p){return p.as.some(visRow)})}
 function asText(r){return (r.cat==='工作人員'?(r.unit?r.unit+'・':'')+r.group:r.unit+'・'+r.cat)+(r.role&&r.role!=='司機'?'（'+r.role+'）':'')}
-function gKey(r){if(st.by==='unit')return r.unit||'（未填區班）';return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
+function gKey(r){if(st.by==='unit')return r.unit||r.group||'（未填區班）';return r.cat==='工作人員'?((r.unit?r.unit+' ':'')+r.group):(r.cat+'・'+r.unit)}
 function hay(p){return [p.name,p.id].concat(p.as.map(function(r){return [r.unit,r.group,r.cat,r.role,r.note].join(' ')})).join(' ').toLowerCase()}
 function match(p,q){var tk=nz(q).toLowerCase().split(' ').filter(Boolean);if(!tk.length)return true;var h=hay(p);return tk.every(function(t){return h.indexOf(t)>=0})}
 function beep(ok){try{var a=beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(a.currentTime+(ok?.12:.35));}catch(e){}if(navigator.vibrate)try{navigator.vibrate(ok?40:[80,60,80])}catch(e){}}
@@ -342,10 +342,11 @@ function renderDash(){
     var ids={};st.rows.forEach(function(r){if(r.cat===c)ids[r.id]=1});var t=Object.keys(ids),a=t.filter(function(id){return st.ins[id]}).length;
     if(t.length)tiles+='<div class="tile"><div class="k">'+esc(c)+'</div><div class="v">'+a+'<span style="font-size:.5em;color:var(--mut)"> / '+t.length+'</span></div><div class="s">'+pc(a,t.length)+'%</div></div>';});
   $('#tiles').innerHTML=tiles;
-  var keep=st.by;st.by='group';var gs=groups();st.by=keep;
+  var keep=st.by;st.by=st.dashBy||'group';var gs=groups();st.by=keep;
   $('#bars').innerHTML=gs.map(function(g){var a=g.ids.filter(function(id){return st.ins[id]}).length,t=g.ids.length;
     return '<div class="bar'+(a===t?' full':'')+'"><span class="l" title="'+esc(g.k)+'">'+esc(g.k)+'</span><span class="tr"><span class="fi" style="display:block;width:'+pc(a,t)+'%"></span></span><span class="n">'+a+' / '+t+'</span></div>'}).join('')||'<div class="hint">名單尚未載入</div>';
 }
+document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){st.dashBy=b.dataset.db;document.querySelectorAll('[data-db]').forEach(function(x){x.classList.toggle('on',x===b)});renderDash();};});
 $('#bigBtn').onclick=function(){document.body.classList.toggle('big')};
 
 function renderAll(){renderCats();renderSearch();renderList();renderDash();if(curId&&!$('#sheet').classList.contains('hide')){}}
