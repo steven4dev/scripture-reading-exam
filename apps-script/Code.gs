@@ -20,8 +20,23 @@ function handle_(p) {
     var vkey = PropertiesService.getScriptProperties().getProperty('VIEW_KEY');
     return out_({ ok: !!(vkey && p.key === vkey), error: 'wrong password' });
   }
+  /* 只讀取的動作不排隊：多台手機同時輪詢時不必互相等鎖（以前全部排同一把鎖，人一多就逾時、出現連線不穩） */
+  if (READS_[p.action]) {
+    try {
+      switch (p.action) {
+        case 'roster': return out_(state_());
+        case 'teacherRoster': return out_(teacherRoster_(p));
+        case 'reports': return out_(reports_(p));
+        case 'staffRoster': return out_(staffState_());
+        case 'staffIns': return out_(staffInsState_());
+      }
+    } catch (err) {
+      return out_({ ok: false, error: String(err), retry: true });
+    }
+  }
+  /* 寫入才排隊；等不到鎖時回傳 busy（JSON），前端會自動重試，不會變成網頁錯誤 */
   var lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  if (!lock.tryLock(25000)) return out_({ ok: false, error: 'busy', retry: true });
   try {
     switch (p.action) {
       case 'roster': return out_(state_());
@@ -216,6 +231,18 @@ function reports_(p) {
  * 名冊可隨時在試算表增刪改，報到頁 8 秒內會讀到。改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
  */
 var STAFF = '工作人員名冊', STAFFIN = '工作人員報到';
+var READS_ = { roster: 1, teacherRoster: 1, reports: 1, staffRoster: 1, staffIns: 1 };
+
+/* 名冊很少變動：快取 60 秒，輪詢只回報到紀錄＋名冊版本碼（rv），名冊有改才重抓整份 */
+function staffRosterCached_() {
+  var c = CacheService.getScriptCache(), s = c.get('staffRoster'), v = c.get('staffRosterV');
+  if (s && v) return { rows: JSON.parse(s), rv: v };
+  var rows = staffRoster_(), js = JSON.stringify(rows);
+  var rv = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, js, Utilities.Charset.UTF_8)).slice(0, 12);
+  try { c.putAll({ staffRoster: js, staffRosterV: rv }, 60); } catch (e) {}
+  return { rows: rows, rv: rv };
+}
+function staffInsState_() { var r = staffRosterCached_(); return { ok: true, ins: staffIns_(), rv: r.rv, ts: new Date().getTime() }; }
 
 function setupStaff() {
   var ss = SpreadsheetApp.getActive();
@@ -254,11 +281,12 @@ function staffIns_() {
   return out;
 }
 
-function staffState_() { return { ok: true, staff: staffRoster_(), ins: staffIns_(), ts: new Date().getTime() }; }
+function staffState_() { var r = staffRosterCached_(); return { ok: true, staff: r.rows, rv: r.rv, ins: staffIns_(), ts: new Date().getTime() }; }
 
 function staffCheckin_(p) {
   var id = String(p.id || '').trim().toUpperCase();
-  var rows = staffRoster_().filter(function (r) { return r.id === id; });
+  var rows = staffRosterCached_().rows.filter(function (r) { return r.id === id; });
+  if (!rows.length) rows = staffRoster_().filter(function (r) { return r.id === id; });
   if (!rows.length) return { ok: true, status: 'unknown', id: id };
   var ins = staffIns_();
   if (ins[id]) return { ok: true, status: 'dup', id: id, at: ins[id], rows: rows };
