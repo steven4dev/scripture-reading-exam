@@ -127,11 +127,12 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.8 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.9 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
   <button data-t="dash">統計</button>
+  <button data-t="miss" id="tabMiss">未確認名單</button>
 </nav>
 <main>
 <div class="card" id="catCard" style="padding:10px 14px"><div class="chips" id="cats"></div></div>
@@ -157,6 +158,9 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 <section id="p-dash" class="hide">
   <div class="tiles" id="tiles"></div>
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" id="hProg">報到進度</h2><span class="chips"><button class="chip on" data-db="group">依組別</button><button class="chip" data-db="unit">依區班</button></span><button class="btn sec" id="bigBtn" style="font-size:14px;padding:8px 12px">大螢幕</button></div><div id="bars"></div></div>
+</section>
+
+<section id="p-miss" class="hide">
   <div class="card" id="missCard"><h2 style="margin:0 0 6px" id="hMiss">未確認名單</h2><div class="hint" id="missN"></div><div id="missShare"></div><div id="missList"></div></div>
 </section>
 
@@ -488,7 +492,7 @@ function missArea(i){var m=missBlocks();return missStamp()+'\n'+MSEP+'\n'+m.bl[i
 var missLine=function(t){return 'https://line.me/R/share?text='+encodeURIComponent(t)};
 function renderMiss(){
   var m=missBlocks();
-  $('#hMiss').textContent=W.miss+'名單';
+  $('#hMiss').textContent=W.miss+'名單';$('#tabMiss').textContent=W.miss+'名單';
   $('#missN').textContent=m.n?W.miss+' '+m.n+' 人（分區列出，可直接截圖）':'全部都'+W.was+'了 👏';
   var h='';
   if(m.n){
@@ -515,8 +519,8 @@ function renderAll(){applyPick();renderCats();renderSearch();renderList();render
 
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){st.tab=t;renderCats();
-  ['scan','list','dash','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
-  $('#catCard').classList.toggle('hide',t==='cfg');
+  ['scan','list','dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  $('#catCard').classList.toggle('hide',t==='cfg'||t==='miss');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
