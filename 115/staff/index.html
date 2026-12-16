@@ -129,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.14 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.15 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -326,7 +326,10 @@ var W=MODE==='confirm'?{v:'確認',page:'名單確認',inn:'已確認',miss:'未
   set('hTitle',t);set('tabScan',W.page);set('hRecent','最近'+W.v);set('chipMiss','只看'+W.miss);set('hProg',W.v+'進度');set('sHint',W.hint,1);
   var sh=document.getElementById('sheet');if(sh)sh.setAttribute('aria-label','工作人員'+W.v);})();
 /* ---------- 報到頁：搜尋 ---------- */
-function renderSearch(){
+/* 搜尋分頁不分類別：一律搜全部人 */
+function allPick(f){var k=st.cats;st.cats={};allCats().forEach(function(c){st.cats[c]=1});try{return f()}finally{st.cats=k}}
+function renderSearch(){return allPick(renderSearch0)}
+function renderSearch0(){
   var v=nz($('#q1').value),r=$('#sres');$('#sHint').classList.toggle('hide',!!v);
   if(!v){r.innerHTML='';return;}
   if(!st.order.length){r.innerHTML='<div class="hint" style="padding:8px 2px">名單尚未載入，請稍候或確認連線。</div>';return;}
@@ -336,7 +339,7 @@ function renderSearch(){
   var miss=L.filter(function(p){return !st.ins[p.id]}).length,MAX=40;
   r.innerHTML='<div class="sh">符合 '+L.length+' 位・'+W.miss+' '+miss+' 位</div>'+L.slice(0,MAX).map(function(p){return personBtn(p,p.as.filter(visRow).map(asText).join('、'))}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請多輸入幾個字。</div>':'');
 }
-function submitSearch(){var v=nz($('#q1').value);if(!v)return;var L=visPeople().filter(function(p){return match(p,v)});if(L.length===1){openSheet(L[0].id);return;}renderSearch();}
+function submitSearch(){var v=nz($('#q1').value);if(!v)return;var L=allPick(visPeople).filter(function(p){return match(p,v)});if(L.length===1){openSheet(L[0].id);return;}renderSearch();}
 $('#q1').addEventListener('input',renderSearch);
 $('#q1').addEventListener('keydown',function(e){if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;e.preventDefault();submitSearch();}});
 $('#go').onclick=submitSearch;
@@ -529,7 +532,7 @@ function renderAll(){applyPick();renderCats();renderSearch();renderList();render
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){st.tab=t;renderCats();
   ['scan','list','dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
-  $('#catCard').classList.toggle('hide',t==='cfg'||t==='miss');
+  $('#catCard').classList.toggle('hide',t==='cfg'||t==='miss'||t==='scan');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
