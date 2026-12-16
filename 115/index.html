@@ -169,10 +169,11 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.37 · 12/12 13:50</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v1.38 · 12/16 15:45</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
+  <button data-t="flow">流程</button>
 </nav>
 <main>
 <section id="p-scan">
@@ -200,6 +201,10 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
     <div class="hint" id="missCount" style="margin-top:6px"></div>
   </div>
   <div class="card" id="missList"></div>
+</section>
+
+<section id="p-flow" class="hide">
+  <div class="card"><h2 style="margin:0 0 4px">活動流程表</h2><div class="hint">1/2（六）當天流程</div><div id="flowBody"></div></div>
 </section>
 
 <section id="p-cfg" class="hide">
@@ -541,13 +546,37 @@ function renderAll(){renderMiss();}
 
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){
-  ['scan','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  ['scan','miss','flow','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t!=='scan')stopCam();
   if(t==='scan')setTimeout(function(){$('#no').focus()},50);
   if(t==='miss')refresh();
+  if(t==='flow'){renderFlow();setTimeout(function(){var n=$('#flowNow');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})},80);}
 }
+/* ---------- 活動流程表（1215 版） ---------- */
+var FLOW_DATE='2027-01-02';
+var FLOW=[
+ ['07:10','07:50',[['各組工作人員報到','各組工作位置'],['獻供、叩求','四樓佛堂']]],
+ ['07:50','08:20',[['考生報到','二樓'],['各區影音檔／母堂獻供','一樓']]],
+ ['08:20','09:00',[['活動開始～迎旗、大會主席致詞、拜師禮、開鑼、評鑑注意事項','一樓']]],
+ ['09:00','10:10',[['經典會考','各考場'],['趣味遊戲','四樓佛堂']]],
+ ['10:10','10:50',[['各區「愛的歡呼」表演節目：<br>1、開場舞（德容）<br>2、互動遊戲（至善）<br>3、歡樂帶動唱（至善）<br>4、手指搖（德容）','一樓']]],
+ ['10:50','11:20',[['點榜、戴狀元帽','一樓']]],
+ ['11:20','11:50',[['引贊、遊泮、過狀元門','全真道院外圍'],['祈福、大合照（禮運大同篇）','天公爐']]],
+ ['11:50','12:20',[['頒獎（含里長感謝狀）','一樓']]],
+ ['12:20','12:30',[['禮成、交接、領取獎狀獎品（禮運大同篇）','一樓']]],
+ ['12:30','13:10',[['感恩惜福','地下一樓'],['整理環境、快樂賦歸','全體人員']]],
+ ['13:30','15:00',[['辦道','四樓佛堂'],['檢討會議','一樓']]]
+];
+var FH=[210,145,30,280,350,175,50,240,15,125,305];
+function renderFlow(){
+  var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),live=today===FLOW_DATE,ft=/[?&]ft=(\d\d:\d\d)/.exec(location.search);if(ft){hm=ft[1];live=true;}
+  $('#flowBody').innerHTML=FLOW.map(function(r,i){var on=live&&hm>=r[0]&&hm<r[1],h=FH[i%FH.length];
+    return '<div'+(on?' id="flowNow"':'')+' style="margin:12px 0 0;padding:10px 12px;border-radius:12px;border-left:6px solid hsl('+h+',65%,52%);background:hsla('+h+',70%,50%,'+(on?'.3':'.12')+');'+(on?'border:3px solid #f2b705;border-left:8px solid #f2b705;box-shadow:0 0 0 3px rgba(242,183,5,.35),0 4px 14px rgba(242,183,5,.4)':'')+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-weight:800;font-size:17px;color:hsl('+h+',60%,'+(document.documentElement.getAttribute('data-theme')==='dark'?'70%':'36%')+')">'+r[0]+' ~ '+r[1]+'</span>'+(on?'<span style="font-size:12px;font-weight:800;color:#3a2a00;background:#f2b705;border-radius:10px;padding:1px 9px">⭐ 現在進行中</span>':'')+'</div>'+
+      r[2].map(function(x,k){return '<div style="display:flex;gap:8px;justify-content:space-between;padding:4px 0;'+(k?'border-top:1px dashed hsla('+h+',50%,50%,.4)':'')+'"><span>'+x[0]+'</span><span style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut)">📍'+x[1]+'</span></div>'}).join('')+'</div>';}).join('');
+}
+renderFlow();setInterval(renderFlow,60000);
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
 var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('theme');if(b){b.innerHTML=t==='dark'?SUN:MOON;b.title=t==='dark'?'切換為亮色':'切換為暗色';b.setAttribute('aria-label',b.title);}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1a2742':'#1f3864';}
