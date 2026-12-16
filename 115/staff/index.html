@@ -52,6 +52,8 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .hide{display:none!important}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{min-height:40px;padding:4px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:15px;color:var(--txt);cursor:pointer}
+.unn{color:#d92b2b;font-weight:800}
+[data-theme=dark] .unn{color:#ff6b6b}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
 .chip small{opacity:.8;margin-left:4px}
 .ct{font-size:13px;color:var(--mut);margin-right:2px}
@@ -127,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.11 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.12 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -297,7 +299,7 @@ function beep(ok){try{var a=beep.a=beep.a||new (window.AudioContext||window.webk
 var CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg>';
 var CV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><polyline points="9 6 15 12 9 18"/></svg>';
 function personBtn(p,sub){var d=!!st.ins[p.id],lead=p.as.some(function(r){return r.role==='負責人'});
-  return '<button type="button" class="pr'+(d?' done':'')+'" data-id="'+esc(p.id)+'"><span class="nm">'+esc(p.name)+(lead?'<span class="lead">負責人</span>':'')+(p.multi?'<span class="lead jian" title="身兼多職，人數只算一次">兼</span>':'')+'<small>'+esc(sub)+'</small></span><span class="st2'+(d?' in">'+CHK+' '+fmtT(st.ins[p.id]):' todo">'+W.tap)+'</span></button>';}
+  return '<button type="button" class="pr'+(d?' done':'')+'" data-id="'+esc(p.id)+'"><span class="nm">'+nmH(p.name)+(lead?'<span class="lead">負責人</span>':'')+(p.multi?'<span class="lead jian" title="身兼多職，人數只算一次">兼</span>':'')+'<small>'+esc(sub)+'</small></span><span class="st2'+(d?' in">'+CHK+' '+fmtT(st.ins[p.id]):' todo">'+W.tap)+'</span></button>';}
 
 /* ---------- 類別切換 ---------- */
 function renderCats(){
@@ -472,6 +474,8 @@ function renderDash0(){
     return '<div class="bar'+(a===t?' full':'')+'"><span class="l" title="'+esc(g.title||g.k)+'">'+esc(g.title||g.k)+'</span><span class="tr"><span class="fi" style="display:block;width:'+pc(a,t)+'%"></span></span><span class="n">'+a+' / '+t+'</span></div>'}
 }
 /* ---------- 未確認名單：分區分隔線，可截圖，或一鍵回報到 LINE ---------- */
+function isUnn(n){return /^[（(](未具名|待確認)/.test(n)}
+function nmH(n){return isUnn(n)?'<span class="unn">⚠ '+esc(n)+'</span>':esc(n)}
 var MSEP='————————————',MC=null;
 function missLabel(){return MC?Object.keys(MC).join('、'):'工作名單';}
 function missUnitOrder(){return ['至善','天龍','天選','天如','天儲','天隆','德容','參健','初一','初二','初三','初四','中二','中四','高二','高四','影音組'];}
@@ -484,7 +488,7 @@ function missBlocks(){
   Object.keys(by).forEach(function(u){if(ord.indexOf(u)<0)ord.push(u)});
   var bl=ord.map(function(u){var x=by[u];
     return {u:u,n:x.length,rows:x.map(function(p){return {name:p.name,tag:missTag(p)}}),
-      text:'【'+u+'】'+W.miss+x.length+'人\n'+x.map(function(p){var t=missTag(p);return p.name+(t?' '+t:'')}).join('\n')};});
+      text:'【'+u+'】'+W.miss+x.length+'人\n'+x.map(function(p){var t=missTag(p);return (isUnn(p.name)?'⚠️'+p.name.replace(/[（）()]/g,''):p.name)+(t?' '+t:'')}).join('\n')};});
   return {n:n,bl:bl};
 }
 function missStamp(){var d=new Date(),z=function(v){return ('0'+v).slice(-2)};return missLabel()+W.miss+' '+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
@@ -506,7 +510,7 @@ function renderMiss(){
   $('#missShare').innerHTML=h;
   $('#missList').innerHTML=m.bl.map(function(b,i){
     return '<div style="'+(i?'margin-top:14px;padding-top:12px;border-top:2px solid var(--line)':'margin-top:10px')+'"><div style="font-weight:700;margin-bottom:4px">'+esc(b.u)+' <span style="color:var(--warn)">'+W.miss+' '+b.n+' 人</span></div>'+
-      b.rows.map(function(r){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+esc(r.name)+'<small style="color:var(--mut);margin-left:8px">'+esc(r.tag)+'</small></div>'}).join('')+'</div>';}).join('');
+      b.rows.map(function(r){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+nmH(r.name)+'<small style="color:var(--mut);margin-left:8px">'+esc(r.tag)+'</small></div>'}).join('')+'</div>';}).join('');
 }
 $('#missCard').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
