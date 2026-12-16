@@ -129,12 +129,13 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.24 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.25 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
   <button data-t="miss" id="tabMiss">未確認名單</button>
   <button data-t="dash">統計</button>
+  <button data-t="flow">流程</button>
 </nav>
 <main>
 <div class="card" id="catCard" style="padding:10px 14px"><div class="chips" id="cats"></div></div>
@@ -164,6 +165,10 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 
 <section id="p-miss" class="hide">
   <div class="card" id="missCard"><h2 style="margin:0 0 6px" id="hMiss">未確認名單</h2><div class="chips" id="missCats" style="margin:4px 0 8px"></div><div class="hint" id="missN"></div><div id="missList"></div><div id="missShare"></div></div>
+</section>
+
+<section id="p-flow" class="hide">
+  <div class="card"><h2 style="margin:0 0 4px">活動流程表</h2><div class="hint" id="flowHint">1/2（六）當天流程</div><div id="flowBody"></div></div>
 </section>
 
 <section id="p-cfg" class="hide">
@@ -528,6 +533,28 @@ $('#missCard').addEventListener('click',function(e){
   if(b.classList.contains('mshA')){location.href=missLine(missArea(+b.getAttribute('data-i')));return}
   if(b.classList.contains('mshAll')){var t=missAll();if(navigator.share){navigator.share({text:t}).catch(function(){});}else location.href=missLine(t);return}
 });
+/* ---------- 活動流程表（1215 版） ---------- */
+var FLOW_DATE='2027-01-02';
+var FLOW=[
+ ['07:10','07:50',[['各組工作人員報到','各組工作位置'],['獻供、叩求','四樓佛堂']]],
+ ['07:50','08:20',[['考生報到','二樓'],['各區影音檔／母堂獻供','一樓']]],
+ ['08:20','09:00',[['活動開始～迎旗、大會主席致詞、拜師禮、開鑼、評鑑注意事項','一樓']]],
+ ['09:00','10:10',[['經典會考','各考場'],['趣味遊戲','四樓佛堂']]],
+ ['10:10','10:50',[['各區「愛的歡呼」表演節目：<br>1、開場舞（德容）<br>2、互動遊戲（至善）<br>3、歡樂帶動唱（至善）<br>4、手指搖（德容）','一樓']]],
+ ['10:50','11:20',[['點榜、戴狀元帽','一樓']]],
+ ['11:20','11:50',[['引贊、遊泮、過狀元門','全真道院外圍'],['祈福、大合照（禮運大同篇）','天公爐']]],
+ ['11:50','12:20',[['頒獎（含里長感謝狀）','一樓']]],
+ ['12:20','12:30',[['禮成、交接、領取獎狀獎品（禮運大同篇）','一樓']]],
+ ['12:30','13:10',[['感恩惜福','地下一樓'],['整理環境、快樂賦歸','全體人員']]],
+ ['13:30','15:00',[['辦道','四樓佛堂'],['檢討會議','一樓']]]
+];
+function renderFlow(){
+  var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),live=today===FLOW_DATE;
+  $('#flowBody').innerHTML=FLOW.map(function(r){var on=live&&hm>=r[0]&&hm<r[1];
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line);'+(on?'background:var(--soft);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px':'')+'"><div style="font-weight:700">'+r[0]+' ~ '+r[1]+(on?' <span style="color:var(--ok)">● 進行中</span>':'')+'</div>'+
+      r[2].map(function(x){return '<div style="display:flex;gap:8px;justify-content:space-between;padding:3px 0"><span>'+x[0]+'</span><span class="hint" style="white-space:nowrap">'+x[1]+'</span></div>'}).join('')+'</div>';}).join('');
+}
+renderFlow();setInterval(renderFlow,60000);
 document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){st.dashBy=b.dataset.db;document.querySelectorAll('[data-db]').forEach(function(x){x.classList.toggle('on',x===b)});renderDash();};});
 $('#bigBtn').onclick=function(){document.body.classList.toggle('big')};
 
@@ -535,8 +562,8 @@ function renderAll(){applyPick();renderCats();renderSearch();renderList();render
 
 /* ---------- 分頁、設定 ---------- */
 function showTab(t){st.tab=t;renderCats();
-  ['scan','list','dash','miss','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
-  $('#catCard').classList.toggle('hide',t==='cfg'||t==='miss'||t==='scan');
+  ['scan','list','dash','miss','flow','cfg'].forEach(function(k){$('#p-'+k).classList.toggle('hide',k!==t)});
+  $('#catCard').classList.toggle('hide',t==='cfg'||t==='miss'||t==='scan'||t==='flow');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
