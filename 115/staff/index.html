@@ -129,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.26 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.27 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -550,9 +550,9 @@ var FLOW=[
 ];
 var FH=[210,145,30,280,350,175,50,240,15,125,305];
 function renderFlow(){
-  var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),live=today===FLOW_DATE;
+  var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),live=today===FLOW_DATE,ft=/[?&]ft=(\d\d:\d\d)/.exec(location.search);if(ft){hm=ft[1];live=true;}
   $('#flowBody').innerHTML=FLOW.map(function(r,i){var on=live&&hm>=r[0]&&hm<r[1],h=FH[i%FH.length];
-    return '<div style="margin:12px 0 0;padding:10px 12px;border-radius:12px;border-left:6px solid hsl('+h+',65%,52%);background:hsla('+h+',70%,50%,'+(on?'.28':'.12')+');'+(on?'box-shadow:0 0 0 2px hsl('+h+',65%,52%)':'')+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-weight:800;font-size:17px;color:hsl('+h+',60%,'+(document.documentElement.getAttribute('data-theme')==='dark'?'70%':'36%')+')">'+r[0]+' ~ '+r[1]+'</span>'+(on?'<span style="font-size:12px;font-weight:700;color:#fff;background:hsl('+h+',65%,45%);border-radius:10px;padding:1px 8px">進行中</span>':'')+'</div>'+
+    return '<div'+(on?' id="flowNow"':'')+' style="margin:12px 0 0;padding:10px 12px;border-radius:12px;border-left:6px solid hsl('+h+',65%,52%);background:hsla('+h+',70%,50%,'+(on?'.3':'.12')+');'+(on?'border:3px solid #f2b705;border-left:8px solid #f2b705;box-shadow:0 0 0 3px rgba(242,183,5,.35),0 4px 14px rgba(242,183,5,.4)':'')+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-weight:800;font-size:17px;color:hsl('+h+',60%,'+(document.documentElement.getAttribute('data-theme')==='dark'?'70%':'36%')+')">'+r[0]+' ~ '+r[1]+'</span>'+(on?'<span style="font-size:12px;font-weight:800;color:#3a2a00;background:#f2b705;border-radius:10px;padding:1px 9px">⭐ 現在進行中</span>':'')+'</div>'+
       r[2].map(function(x,k){return '<div style="display:flex;gap:8px;justify-content:space-between;padding:4px 0;'+(k?'border-top:1px dashed hsla('+h+',50%,50%,.4)':'')+'"><span>'+x[0]+'</span><span style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut)">📍'+x[1]+'</span></div>'}).join('')+'</div>';}).join('');
 }
 renderFlow();setInterval(renderFlow,60000);
@@ -568,6 +568,7 @@ function showTab(t){st.tab=t;renderCats();
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   $('#gear').classList.toggle('on',t==='cfg');
   if(t==='scan')setTimeout(function(){$('#q1').focus()},50);
+  if(t==='flow'){renderFlow();setTimeout(function(){var n=$('#flowNow');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})},80);}
 }
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
 var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
