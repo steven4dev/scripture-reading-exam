@@ -129,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.22 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.23 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -367,8 +367,11 @@ function openSheet(id,state){
 function closeSheet(){curId=null;$('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');if(!$('#p-scan').classList.contains('hide')){$('#q1').value='';renderSearch();$('#q1').focus();}}
 $('#shClose').onclick=closeSheet;$('#sheetBg').onclick=closeSheet;
 function addRecent(p,tag,cls){st.recent.unshift({p:p,t:Date.now(),tag:tag,cls:cls});st.recent=st.recent.slice(0,15);renderRecent();}
-function renderRecent(){var L=st.order.filter(function(id){return st.ins[id]&&st.people[id]}).sort(function(a,b){return st.ins[b]-st.ins[a]}).slice(0,10);
-  $('#recent').innerHTML=L.map(function(id){var p=st.people[id],t=st.ins[id];return '<li><span class="t">'+(t>1e10?fmtT(t):'')+'</span><span style="flex:1"><b>'+esc(p.name)+'</b> <span class="hint">'+esc(p.as.map(asText).join('、'))+'</span></span><span class="tag q">'+W.was+'</span></li>'}).join('')||'<li class="hint">尚無紀錄</li>';}
+var recN=10;
+function renderRecent(){var A=st.order.filter(function(id){return st.ins[id]&&st.people[id]}).sort(function(a,b){return st.ins[b]-st.ins[a]}),L=A.slice(0,recN);
+  $('#recent').innerHTML=L.map(function(id){var p=st.people[id],t=st.ins[id];return '<li><span class="t">'+(t>1e10?fmtT(t):'')+'</span><span style="flex:1"><b>'+esc(p.name)+'</b> <span class="hint">'+esc(p.as.map(asText).join('、'))+'</span></span><span class="tag q">'+W.was+'</span></li>'}).join('')||'<li class="hint">尚無紀錄</li>';
+  if(A.length>recN)$('#recent').insertAdjacentHTML('beforeend','<li style="justify-content:center"><button type="button" id="recMore" class="btn sec" style="font-size:15px;padding:8px 18px;min-height:40px">More（再看 10 位，已列 '+L.length+' / '+A.length+'）</button></li>');}
+$('#recent').addEventListener('click',function(e){if(e.target.closest('#recMore')){recN+=10;renderRecent();}});
 function doCheckin(id){
   var p=st.people[id];if(!p||st.ins[id])return openSheet(id);
   var item={action:'staffCheckin',id:id,at:Date.now()};
