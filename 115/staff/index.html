@@ -129,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.25 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.26 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -548,11 +548,12 @@ var FLOW=[
  ['12:30','13:10',[['感恩惜福','地下一樓'],['整理環境、快樂賦歸','全體人員']]],
  ['13:30','15:00',[['辦道','四樓佛堂'],['檢討會議','一樓']]]
 ];
+var FH=[210,145,30,280,350,175,50,240,15,125,305];
 function renderFlow(){
   var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),live=today===FLOW_DATE;
-  $('#flowBody').innerHTML=FLOW.map(function(r){var on=live&&hm>=r[0]&&hm<r[1];
-    return '<div style="padding:10px 0;border-bottom:1px solid var(--line);'+(on?'background:var(--soft);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px':'')+'"><div style="font-weight:700">'+r[0]+' ~ '+r[1]+(on?' <span style="color:var(--ok)">● 進行中</span>':'')+'</div>'+
-      r[2].map(function(x){return '<div style="display:flex;gap:8px;justify-content:space-between;padding:3px 0"><span>'+x[0]+'</span><span class="hint" style="white-space:nowrap">'+x[1]+'</span></div>'}).join('')+'</div>';}).join('');
+  $('#flowBody').innerHTML=FLOW.map(function(r,i){var on=live&&hm>=r[0]&&hm<r[1],h=FH[i%FH.length];
+    return '<div style="margin:12px 0 0;padding:10px 12px;border-radius:12px;border-left:6px solid hsl('+h+',65%,52%);background:hsla('+h+',70%,50%,'+(on?'.28':'.12')+');'+(on?'box-shadow:0 0 0 2px hsl('+h+',65%,52%)':'')+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-weight:800;font-size:17px;color:hsl('+h+',60%,'+(document.documentElement.getAttribute('data-theme')==='dark'?'70%':'36%')+')">'+r[0]+' ~ '+r[1]+'</span>'+(on?'<span style="font-size:12px;font-weight:700;color:#fff;background:hsl('+h+',65%,45%);border-radius:10px;padding:1px 8px">進行中</span>':'')+'</div>'+
+      r[2].map(function(x,k){return '<div style="display:flex;gap:8px;justify-content:space-between;padding:4px 0;'+(k?'border-top:1px dashed hsla('+h+',50%,50%,.4)':'')+'"><span>'+x[0]+'</span><span style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut)">📍'+x[1]+'</span></div>'}).join('')+'</div>';}).join('');
 }
 renderFlow();setInterval(renderFlow,60000);
 document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){st.dashBy=b.dataset.db;document.querySelectorAll('[data-db]').forEach(function(x){x.classList.toggle('on',x===b)});renderDash();};});
