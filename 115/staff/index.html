@@ -129,7 +129,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.17 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v3.18 · 12/16</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -163,7 +163,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </section>
 
 <section id="p-miss" class="hide">
-  <div class="card" id="missCard"><h2 style="margin:0 0 6px" id="hMiss">未確認名單</h2><div class="chips" id="missCats" style="margin:4px 0 8px"></div><div class="hint" id="missN"></div><div id="missShare"></div><div id="missList"></div></div>
+  <div class="card" id="missCard"><h2 style="margin:0 0 6px" id="hMiss">未確認名單</h2><div class="chips" id="missCats" style="margin:4px 0 8px"></div><div class="hint" id="missN"></div><div id="missList"></div><div id="missShare"></div></div>
 </section>
 
 <section id="p-cfg" class="hide">
@@ -507,7 +507,7 @@ function renderMiss(){
   $('#missN').textContent=m.n?W.miss+' '+m.n+' 人（分區列出，可直接截圖）':'全部都'+W.was+'了 👏';
   var h='';
   if(m.n){
-    h+='<button type="button" class="mshAll" style="width:100%;min-height:48px;margin:6px 0 8px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:16px;font-weight:700">全部一次回報到 LINE（共 '+m.n+' 人）</button><button type="button" class="mshCp" style="width:100%;min-height:40px;margin-top:8px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;font-size:14px;font-weight:600">只複製名單文字</button>';
+    h+='<button type="button" class="mshAll" style="width:100%;min-height:48px;margin:6px 0 8px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:16px;font-weight:700">全部一次回報到 LINE（共 '+m.n+' 人）</button>';
   }
   $('#missShare').innerHTML=h;
   $('#missList').innerHTML=m.bl.map(function(b,i){
@@ -519,8 +519,6 @@ $('#missCard').addEventListener('click',function(e){
   if(b.hasAttribute('data-mc')){var c=b.getAttribute('data-mc');if(!c)MC=null;else{MC=MC||{};if(MC[c]){delete MC[c];if(!Object.keys(MC).length)MC=null}else MC[c]=1}renderMiss();return}
   if(b.classList.contains('mshA')){location.href=missLine(missArea(+b.getAttribute('data-i')));return}
   if(b.classList.contains('mshAll')){var t=missAll();if(navigator.share){navigator.share({text:t}).catch(function(){});}else location.href=missLine(t);return}
-  if(b.classList.contains('mshCp')){var t2=missAll(),done=function(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1500)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t2).then(done,function(){prompt('請手動複製',t2)});else prompt('請手動複製',t2);}
 });
 document.querySelectorAll('[data-db]').forEach(function(b){b.onclick=function(){st.dashBy=b.dataset.db;document.querySelectorAll('[data-db]').forEach(function(x){x.classList.toggle('on',x===b)});renderDash();};});
 $('#bigBtn').onclick=function(){document.body.classList.toggle('big')};
