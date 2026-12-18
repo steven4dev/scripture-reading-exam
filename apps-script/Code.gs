@@ -303,3 +303,84 @@ function staffUndo_(p) {
   for (var i = v.length - 1; i >= 0; i--) if (String(v[i][0]).trim().toUpperCase() === id) { sh.deleteRow(i + 2); k++; }
   return { ok: true, status: k ? 'undone' : 'none' };
 }
+
+/* ================= 一次性名冊更正（2026-12-18） =================
+ * 用法：在 Apps Script 編輯器選 fixStaffNamesOnce → 執行一次。
+ * 直接改「工作人員名冊」原始資料（B 姓名、F 職務），並同步「工作人員報到」B 姓名。
+ * 可重複執行：已更正的列不會再改。執行紀錄會列出每一處變更。
+ * 更正內容：
+ *   1. 德容活動組負責人是劉寶珠
+ *   2. 參健 林美智 → 羅美暖
+ *   3. 天儲闖關組 林佩某 → 林佩諠
+ *   4. 初四迎旗組 吳某益→吳叁益、張展某→張展河、楊順某→楊順翔
+ */
+function fixStaffNamesOnce() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(STAFF);
+  if (!sh) throw new Error('找不到「' + STAFF + '」分頁');
+  var n = sh.getLastRow() - 1;
+  if (n < 1) { Logger.log('工作人員名冊是空的，沒有可更正的資料'); return; }
+  var v = sh.getRange(2, 1, n, 7).getValues();
+  var changed = [], renamedById = {};
+  var derongLeader = -1, derongBaozhu = -1;
+
+  function setName(i, newName, why) {
+    var old = String(v[i][1]).trim();
+    if (old === newName) return;
+    v[i][1] = newName;
+    sh.getRange(i + 2, 2).setValue(newName);
+    var id = String(v[i][0]).trim().toUpperCase();
+    if (id) renamedById[id] = newName;
+    changed.push('第' + (i + 2) + '列 ' + why + '：' + old + ' → ' + newName);
+  }
+  function setRole(i, newRole, why) {
+    var old = String(v[i][5]).trim();
+    if (old === newRole) return;
+    v[i][5] = newRole;
+    sh.getRange(i + 2, 6).setValue(newRole);
+    changed.push('第' + (i + 2) + '列 ' + why + '：職務「' + old + '」→「' + newRole + '」');
+  }
+
+  for (var i = 0; i < v.length; i++) {
+    var name = String(v[i][1]).trim(), cat = String(v[i][2]).trim(),
+        unit = String(v[i][3]).trim(), group = String(v[i][4]).trim(), role = String(v[i][5]).trim();
+    if (unit === '參健' && name === '林美智') setName(i, '羅美暖', '參健');
+    if (unit === '天儲' && (group === '闖關組' || cat === '闖關') && /^林佩.$/.test(name)) setName(i, '林佩諠', '天儲闖關組');
+    if (unit === '初四' && /迎旗/.test(group)) {
+      if (/^吳.益$/.test(name)) setName(i, '吳叁益', '初四迎旗組');
+      if (/^張展.$/.test(name)) setName(i, '張展河', '初四迎旗組');
+      if (/^楊順.$/.test(name)) setName(i, '楊順翔', '初四迎旗組');
+    }
+    if (unit === '德容' && group === '活動組') {
+      if (/負責人|組長/.test(role)) derongLeader = i;
+      if (String(v[i][1]).trim() === '劉寶珠') derongBaozhu = i;
+    }
+  }
+  if (derongBaozhu >= 0) {
+    setRole(derongBaozhu, '負責人', '德容活動組劉寶珠');
+    if (derongLeader >= 0 && derongLeader !== derongBaozhu && String(v[derongLeader][5]).trim() === '負責人') {
+      setRole(derongLeader, '', '德容活動組原負責人');
+    }
+  } else if (derongLeader >= 0) {
+    setName(derongLeader, '劉寶珠', '德容活動組負責人');
+    setRole(derongLeader, '負責人', '德容活動組負責人');
+  } else {
+    changed.push('注意：德容活動組找不到劉寶珠，也找不到原負責人，這一項未更正，請人工確認');
+  }
+
+  /* 已報到紀錄裡的舊姓名一併同步 */
+  var inSh = ss.getSheetByName(STAFFIN);
+  if (inSh && inSh.getLastRow() > 1) {
+    var iv = inSh.getRange(2, 1, inSh.getLastRow() - 1, 3).getValues();
+    for (var j = 0; j < iv.length; j++) {
+      var iid = String(iv[j][0]).trim().toUpperCase();
+      if (renamedById[iid] && String(iv[j][1]).trim() !== renamedById[iid]) {
+        inSh.getRange(j + 2, 2).setValue(renamedById[iid]);
+        changed.push('工作人員報到第' + (j + 2) + '列：姓名同步為 ' + renamedById[iid]);
+      }
+    }
+  }
+
+  try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
+  Logger.log(changed.length ? ('共更正 ' + changed.length + ' 處：\n' + changed.join('\n')) : '沒有需要更正的資料（可能已更正過）');
+}
