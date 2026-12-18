@@ -48,10 +48,11 @@ ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
 .tag.dup{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.q{background:var(--soft2);color:var(--mut)}
 @property --tileA{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes tileFlow{to{--tileA:360deg}}
-.tile.done,.g.full:not(.open),.cell.full:not(.open){border:2px solid transparent;background:linear-gradient(var(--okbg),var(--okbg)) padding-box,conic-gradient(from var(--tileA),#1e8e3e,#5fd183,#d9ffe2,#5fd183,#1e8e3e) border-box;animation:tileFlow 2.6s linear infinite}
+.tile.done,.g.full:not(.open),.cell.full:not(.open),.tr1.done,.bar.done{border:2px solid transparent;background:linear-gradient(var(--okbg),var(--okbg)) padding-box,conic-gradient(from var(--tileA),#1e8e3e,#5fd183,#d9ffe2,#5fd183,#1e8e3e) border-box;animation:tileFlow 2.6s linear infinite}
 #q{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--tileA),#b8860b,#ffd54d,#fff3c4,#ffd54d,#b8860b) border-box;animation:tileFlow 2.6s linear infinite}
 #q:focus,#q:focus-visible{outline:none}
-@media (prefers-reduced-motion:reduce){.tile.done,.g.full,.cell.full,#q{animation:none}}
+.tr1.done{border-radius:12px;padding:2px 8px;margin-bottom:6px}.bar.done{border-radius:12px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){.tile.done,.g.full,.cell.full,.tr1.done,.bar.done,#q{animation:none}}
 .sec{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:18px;font-weight:800;color:var(--navy)}.sec:before{content:'';width:6px;height:22px;border-radius:3px;background:var(--blue)}.sec small{font-size:13px;font-weight:400;color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -185,7 +186,7 @@ body:not(.adm) #gear{display:none!important}
 body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.6</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -249,7 +250,7 @@ document.querySelectorAll('nav button').forEach(function(b){b.style.flexGrow=Mat
 var $=function(s){return document.querySelector(s)};
 var ICN={'check': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>', 'half': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>', 'circle': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>', 'chev': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>', 'arrow': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>'};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-var state={roster:[],byNo:{},scans:{},order:[],demo:false,staffRows:[],staffIns:{},staffCats:null,staffOpen:null};
+var state={roster:[],byNo:{},scans:{},order:[],demo:false,staffRows:[],staffIns:{},staffCats:null,staffOpen:null,staffLoaded:false,staffStale:false,staffErr:''};
 (function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('admUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}catch(e){}}})();
 var DEFAULT_URL='https://script.google.com/macros/s/AKfycbxfFO7ycErmhwy_oyOk5kwMFkNDON1vcQB9DDFCeYGVUfrBAF4rJjI47sHWsNEtlJ5Z/exec';
 var cfg={url:LS.get('admUrl')||DEFAULT_URL,key:''};
@@ -280,7 +281,7 @@ function two(n){return ('000'+n).slice(-3)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
 function refresh(){
-  apiStaff().then(function(j){state.staffRows=j.staff||[];state.staffIns=j.ins||{};renderStaff();}).catch(function(e){var h=$('#staffHint');if(h)h.textContent='工作人員統計載入失敗：'+e.message;});
+  apiStaff().then(function(j){state.staffRows=j.staff||[];state.staffIns=j.ins||{};state.staffLoaded=true;state.staffStale=false;state.staffErr='';renderStaff();renderSummary();}).catch(function(e){state.staffErr=e.message;if(state.staffLoaded)state.staffStale=true;var h=$('#staffHint');if(h)h.textContent=state.staffLoaded?'工作人員統計更新失敗，以下為上次成功資料：'+e.message:'工作人員統計載入失敗，總人數暫不完整：'+e.message;renderSummary();});
   return api().then(function(j){
     state.roster=j.roster;state.byNo={};j.roster.forEach(function(p){state.byNo[p.no]=p});
     state.scans={};j.scans.forEach(function(n){state.scans[n]=1});state.order=j.scans;
@@ -294,7 +295,7 @@ var openS=null;
 function stageOf(p){for(var i=0;i<STAGES.length;i++)if(String(p.ident).indexOf(STAGES[i])===0)return STAGES[i];return p.ident}
 function bars(el,order,m,ex){
   $(el).innerHTML=order.filter(function(k){return m[k]}).map(function(k){var x=m[k],o=ex&&openS===k;
-    var h='<div class="bar'+(ex?' ex':'')+(o?' open':'')+'"'+(ex?' role="button" tabindex="0" data-s="'+esc(k)+'" aria-expanded="'+o+'"':'')+'><span>'+(ex?'<span class="cv">'+ICN.chev+'</span>':'')+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
+    var h='<div class="bar'+(ex?' ex':'')+(o?' open':'')+(x.t&&x.a===x.t?' done':'')+'"'+(ex?' role="button" tabindex="0" data-s="'+esc(k)+'" aria-expanded="'+o+'"':'')+'><span>'+(ex?'<span class="cv">'+ICN.chev+'</span>':'')+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
     if(o){var ps=state.roster.filter(function(p){return stageOf(p)===k}).sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
       h+='<div class="rp gp"><div class="mem" style="padding-left:12px;border-top:0"><b>'+esc(k)+'</b><span class="hint" style="margin-left:auto">未到 '+(x.t-x.a)+' 人／共 '+x.t+' 人</span></div>'+(ps.map(function(p){return memHtml(p,'s')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
     return h;}).join('');
@@ -316,7 +317,7 @@ function renderTree(){
   areas.forEach(function(ar){
     var ps=state.roster.filter(function(p){return p.area===ar});if(!ps.length)return;
     var x={t:ps.length,a:ps.filter(function(p){return state.scans[p.no]}).length},ok='a:'+ar,open=!!openK[ok];
-    var h='<div class="tr1">'+hd(ok,open,'g1',esc(ar),x);
+    var h='<div class="tr1'+(x.t&&x.a===x.t?' done':'')+'">'+hd(ok,open,'g1',esc(ar),x);
     if(open){var m=ps.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
       h+='<div class="sub">'+(m.map(function(p){return memHtml(p,'a')}).join('')||'<div class="mem hint">沒有符合的成員</div>')+'</div>';}
     out+=h+'</div>';});
@@ -350,14 +351,14 @@ function staffPeople(){
 }
 function staffBar(label,x,key){
   var open=state.staffOpen===key;
-  var h='<div class="bar ex'+(open?' open':'')+'" role="button" tabindex="0" data-sk="'+esc(key)+'" aria-expanded="'+open+'"><span><span class="cv">'+ICN.chev+'</span>'+esc(label)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
+  var h='<div class="bar ex'+(open?' open':'')+(x.t&&x.a===x.t?' done':'')+'" role="button" tabindex="0" data-sk="'+esc(key)+'" aria-expanded="'+open+'"><span><span class="cv">'+ICN.chev+'</span>'+esc(label)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
   if(open){var ps=x.ps.slice().sort(function(a,b){return (state.staffIns[a.id]?1:0)-(state.staffIns[b.id]?1:0)||String(a.name).localeCompare(String(b.name),'zh-Hant')});
     h+='<div class="rp gp">'+ps.map(function(p){var done=!!state.staffIns[p.id];var sub=p.as.map(function(r){return (r.unit?r.unit+'・':'')+(r.group||r.cat)+(r.role?'（'+r.role+'）':'')}).join('；');
       return '<div class="mem" style="padding-left:12px"><span class="nm">'+esc(p.name)+'<small>'+esc(sub)+'</small></span><span class="st2 '+(done?'in">已確認':'out">未確認')+'</span></div>';}).join('')+'</div>';}
   return h;
 }
 function renderStaff(){
-  var people=staffPeople();if(!people.length)return;
+  var people=staffPeople();if(!people.length){renderSummary();return;}
   var cats=[];people.forEach(function(p){if(cats.indexOf(p.main.cat)<0)cats.push(p.main.cat);});
   if(!state.staffCats)state.staffCats=cats.slice();
   var sel=people.filter(function(p){return state.staffCats.indexOf(p.main.cat)>=0});
@@ -383,11 +384,21 @@ function renderSummary(){
   var sp=staffPeople(),st=sp.length,sa=sp.filter(function(p){return state.staffIns[p.id]}).length;
   var total=ct+compT+st,done=ca+compI+sa,left=total-done;
   var tile=function(k,v,sub,isDone){return '<div class="tile'+(isDone?' done':'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';};
+  if(!state.staffLoaded){
+    var why=state.staffErr?'工作人員載入失敗，暫不完整':'工作人員載入中…';
+    $('#tiles').innerHTML=
+     tile('總人數','—','考生 '+ct+'＋家屬 '+compT+'＋工作人員？（'+why+'）',false)+
+     tile('已到／已確認','—','考生 '+ca+'＋家屬 '+compI+'＋工作人員？',false)+
+     tile('未到／未確認','—','考生 '+(ct-ca)+'＋家屬 '+(compT-compI)+'＋工作人員？',false)+
+     tile('完成率','—','考生 '+pct(ca,ct)+'%・家屬 '+pct(compI,compT)+'%・工作人員？',false);
+    return;
+  }
+  var stale=state.staffStale?'（工作人員為上次成功資料）':'';
   $('#tiles').innerHTML=
-   tile('總人數',total,'考生 '+ct+'＋家屬 '+compT+'＋工作人員 '+st,false)+
-   tile('已到／已確認',done,'考生 '+ca+'＋家屬 '+compI+'＋工作人員 '+sa,total&&done===total)+
+   tile('總人數',total,'考生 '+ct+'＋家屬 '+compT+'＋工作人員 '+st+stale,false)+
+   tile('已到／已確認',done,'考生 '+ca+'＋家屬 '+compI+'＋工作人員 '+sa,total&&done===total&&!state.staffStale)+
    tile('未到／未確認',left,'考生 '+(ct-ca)+'＋家屬 '+(compT-compI)+'＋工作人員 '+(st-sa),false)+
-   tile('完成率',pct(done,total)+'%','考生 '+pct(ca,ct)+'%・家屬 '+pct(compI,compT)+'%・工作人員 '+pct(sa,st)+'%',total&&done===total);
+   tile('完成率',pct(done,total)+'%','考生 '+pct(ca,ct)+'%・家屬 '+pct(compI,compT)+'%・工作人員 '+pct(sa,st)+'%',total&&done===total&&!state.staffStale);
 }
 function renderDash(){
   var t=state.roster.length,a=0,compT=0,compI=0;
