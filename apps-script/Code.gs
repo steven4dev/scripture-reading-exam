@@ -48,6 +48,7 @@ function handle_(p) {
       case 'reports': return out_(reports_(p));
       case 'staffRoster': return out_(staffState_());
       case 'staffCheckin': return out_(staffCheckin_(p));
+      case 'staffCheckinBatch': return out_(staffCheckinBatch_(p));
       case 'staffUndo': return out_(staffUndo_(p));
       default: return out_({ ok: false, error: 'bad action' });
     }
@@ -293,6 +294,24 @@ function staffCheckin_(p) {
   var now = new Date();
   staffInSheet_().appendRow([id, rows[0].name, now]);
   return { ok: true, status: 'ok', id: id, at: now.getTime(), rows: rows };
+}
+
+
+function staffCheckinBatch_(p) {
+  var ids = (p.ids || []).map(function (x) { return String(x).trim().toUpperCase(); }).filter(Boolean);
+  var roster = staffRosterCached_().rows, byId = {};
+  roster.forEach(function (r) { if (!byId[r.id]) byId[r.id] = r; });
+  var ins = staffIns_(), now = new Date(), rows = [], done = [], dup = [], unknown = [];
+  ids.forEach(function (id) {
+    if (!byId[id]) { unknown.push(id); return; }
+    if (ins[id]) { dup.push(id); return; }
+    ins[id] = now.getTime(); rows.push([id, byId[id].name, now]); done.push(id);
+  });
+  if (rows.length) {
+    var sh = staffInSheet_();
+    sh.getRange(sh.getLastRow() + 1, 1, rows.length, 3).setValues(rows);
+  }
+  return { ok: true, status: 'ok', done: done, dup: dup, unknown: unknown, at: now.getTime() };
 }
 
 function staffUndo_(p) {
