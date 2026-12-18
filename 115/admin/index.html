@@ -184,7 +184,7 @@ body:not(.adm) #gear{display:none!important}
 body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.1</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.2</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -212,6 +212,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
   <div class="card"><h2>各學齡</h2><div id="byStage"></div></div>
   <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div id="byRoom"></div></div>
   <div class="card"><h2>各組（<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>全到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>部分到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>未到）</h2><div class="grid" id="byGroup"></div></div>
+<div class="card" id="staffCard"><h2>工作人員統計</h2><div class="tiles" id="staffTiles"></div><div class="chips" id="staffCats" style="flex-wrap:wrap;margin-top:10px"></div><h2 style="margin-top:12px">依區班</h2><div id="staffByUnit"></div><h2 style="margin-top:12px">依組別（點開看成員）</h2><div id="staffByGroup"></div><div class="hint" id="staffHint"></div></div>
 </section>
 <section id="p-miss" class="hide">
   <div class="card">
@@ -247,7 +248,7 @@ document.querySelectorAll('nav button').forEach(function(b){b.style.flexGrow=Mat
 var $=function(s){return document.querySelector(s)};
 var ICN={'check': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>', 'half': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>', 'circle': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>', 'chev': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>', 'arrow': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>'};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-var state={roster:[],byNo:{},scans:{},order:[],demo:false};
+var state={roster:[],byNo:{},scans:{},order:[],demo:false,staffRows:[],staffIns:{},staffCats:null,staffOpen:null};
 (function(){var m=/[?&]u=([^&]+)/.exec(location.search);if(m){try{LS.set('admUrl',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}catch(e){}}})();
 var DEFAULT_URL='https://script.google.com/macros/s/AKfycbxfFO7ycErmhwy_oyOk5kwMFkNDON1vcQB9DDFCeYGVUfrBAF4rJjI47sHWsNEtlJ5Z/exec';
 var cfg={url:LS.get('admUrl')||DEFAULT_URL,key:''};
@@ -263,6 +264,11 @@ function makeDemo(){
   for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:i%2?i%3:0,judge:'示範考官'+(((i-1)%12)+1)});if(i%3!==0)s.push(i);}
   return {roster:r,scans:s};
 }
+function apiStaff(){
+  if(state.demo){var r=[],ins={},cats=['工作人員','考官','師資'],units=['至善','德容','天儲'],groups=['活動組','場地組','評鑑組'];for(var i=1;i<=36;i++){r.push({id:'S'+i,name:'示範人員'+i,cat:cats[i%3],unit:units[i%3],group:groups[i%3],role:i%9===0?'負責人':'',note:''});if(i%4!==0)ins['S'+i]=Date.now();}return Promise.resolve({ok:true,staff:r,ins:ins});}
+  if(!cfg.url) return Promise.reject(new Error('尚未設定連線'));
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify({action:'staffRoster'}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'伺服器錯誤');return j;});
+}
 function api(){
   if(state.demo) return Promise.resolve({ok:true,roster:demoData.roster,scans:demoData.scans});
   if(!cfg.url) return Promise.reject(new Error('尚未設定連線'));
@@ -273,6 +279,7 @@ function two(n){return ('000'+n).slice(-3)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pct(a,t){return t?Math.round(a*1000/t)/10:0}
 function refresh(){
+  apiStaff().then(function(j){state.staffRows=j.staff||[];state.staffIns=j.ins||{};renderStaff();}).catch(function(e){var h=$('#staffHint');if(h)h.textContent='工作人員統計載入失敗：'+e.message;});
   return api().then(function(j){
     state.roster=j.roster;state.byNo={};j.roster.forEach(function(p){state.byNo[p.no]=p});
     state.scans={};j.scans.forEach(function(n){state.scans[n]=1});state.order=j.scans;
@@ -334,6 +341,44 @@ function renderRooms(){
   $('#byRoom').innerHTML=out;
 }
 $('#byRoom').addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k');openK[k]=!openK[k];renderRooms();});
+
+function staffPeople(){
+  var people={},order=[];
+  state.staffRows.forEach(function(r){var p=people[r.id];if(!p){p=people[r.id]={id:r.id,name:r.name,as:[]};order.push(r.id);}p.as.push(r);});
+  return order.map(function(id){var p=people[id];p.main=p.as.filter(function(r){return !/^兼/.test(r.note||'')})[0]||p.as[0];return p;});
+}
+function staffBar(label,x,key){
+  var open=state.staffOpen===key;
+  var h='<div class="bar ex'+(open?' open':'')+'" role="button" tabindex="0" data-sk="'+esc(key)+'" aria-expanded="'+open+'"><span><span class="cv">'+ICN.chev+'</span>'+esc(label)+'</span><div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div><span class="n"><b>'+x.a+'</b> / '+x.t+'（'+pct(x.a,x.t)+'%）</span></div>';
+  if(open){var ps=x.ps.slice().sort(function(a,b){return (state.staffIns[a.id]?1:0)-(state.staffIns[b.id]?1:0)||String(a.name).localeCompare(String(b.name),'zh-Hant')});
+    h+='<div class="rp gp">'+ps.map(function(p){var done=!!state.staffIns[p.id];var sub=p.as.map(function(r){return (r.unit?r.unit+'・':'')+(r.group||r.cat)+(r.role?'（'+r.role+'）':'')}).join('；');
+      return '<div class="mem" style="padding-left:12px"><span class="nm">'+esc(p.name)+'<small>'+esc(sub)+'</small></span><span class="st2 '+(done?'in">已確認':'out">未確認')+'</span></div>';}).join('')+'</div>';}
+  return h;
+}
+function renderStaff(){
+  var people=staffPeople();if(!people.length)return;
+  var cats=[];people.forEach(function(p){if(cats.indexOf(p.main.cat)<0)cats.push(p.main.cat);});
+  if(!state.staffCats)state.staffCats=cats.slice();
+  var sel=people.filter(function(p){return state.staffCats.indexOf(p.main.cat)>=0});
+  var t=sel.length,a=sel.filter(function(p){return state.staffIns[p.id]}).length;
+  $('#staffTiles').innerHTML=
+   '<div class="tile'+(t&&a===t?' done':'')+'"><div class="k">工作人員已確認</div><div class="v">'+a+'</div><div class="s">共 '+t+'</div></div>'+
+   '<div class="tile"><div class="k">工作人員未確認</div><div class="v">'+(t-a)+'</div></div>'+
+   '<div class="tile'+(t&&a===t?' done':'')+'"><div class="k">確認率</div><div class="v">'+pct(a,t)+'%</div></div>'+
+   '<div class="tile"><div class="k">類別</div><div class="v" style="font-size:24px;padding-top:8px">'+esc(state.staffCats.join('、')||'—')+'</div></div>';
+  var allOn=cats.every(function(c){return state.staffCats.indexOf(c)>=0});
+  $('#staffCats').innerHTML='<button data-sc="__all" class="'+(allOn?'on':'')+'">全選</button>'+cats.map(function(c){var n=people.filter(function(p){return p.main.cat===c}).length;return '<button data-sc="'+esc(c)+'" class="'+(state.staffCats.indexOf(c)>=0?'on':'')+'">'+esc(c)+' '+n+'</button>';}).join('');
+  function agg(keyFn){var m={},order=[];sel.forEach(function(p){var k=keyFn(p)||'（未填）';if(!m[k]){m[k]={t:0,a:0,ps:[]};order.push(k);}m[k].t++;m[k].ps.push(p);if(state.staffIns[p.id])m[k].a++;});return order.map(function(k){return [k,m[k]];});}
+  $('#staffByUnit').innerHTML=agg(function(p){return p.main.unit}).map(function(e){return staffBar(e[0],e[1],'u:'+e[0]);}).join('')||'<div class="hint">尚無資料</div>';
+  $('#staffByGroup').innerHTML=agg(function(p){return p.main.cat==='考官'?'評鑑組':p.main.group}).map(function(e){return staffBar(e[0],e[1],'g:'+e[0]);}).join('')||'<div class="hint">尚無資料</div>';
+  $('#staffHint').textContent='工作人員統計與考生統計一起自動更新；此區只檢視，不修改確認狀態。';
+}
+$('#staffCats').addEventListener('click',function(e){var b=e.target.closest('[data-sc]');if(!b)return;var c=b.getAttribute('data-sc');
+  var cats=[];staffPeople().forEach(function(p){if(cats.indexOf(p.main.cat)<0)cats.push(p.main.cat);});
+  if(c==='__all')state.staffCats=cats.slice();
+  else{var i=state.staffCats.indexOf(c);if(i>=0){if(state.staffCats.length===1)return;state.staffCats.splice(i,1);}else state.staffCats.push(c);}
+  renderStaff();});
+$('#staffCard').addEventListener('click',function(e){var b=e.target.closest('[data-sk]');if(!b)return;var k=b.getAttribute('data-sk');state.staffOpen=(state.staffOpen===k?null:k);renderStaff();});
 function renderDash(){
   var t=state.roster.length,a=0,compT=0,compI=0;
   state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});
