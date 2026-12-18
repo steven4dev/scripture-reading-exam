@@ -133,7 +133,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.4</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261218.5</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -334,11 +334,11 @@ function personBtn(p,sub){var d=!!st.ins[p.id],lead=p.as.some(function(r){return
 function renderCats(){
   var n={};st.order.forEach(function(id){var c=st.people[id].main.cat;n[c]=n[c]||{};n[c][id]=1});
   var cats=allCats(),dash=st.tab==='dash',on=function(c){return dash?!!st.dcats[c]:st.pick===c};
-  var chip=function(c,lab,k){return '<button class="chip'+(on(c)?' on':'')+'" data-c="'+esc(c)+'">'+esc(lab)+'<small>'+k+'</small></button>'};
-  $('#cats').innerHTML='<span class="ct">'+(dash?'統計對象（可複選）':W.v+'對象')+'</span>'+(dash?'':chip('all','全部',st.order.length))+cats.map(function(c){return chip(c,c,n[c]?Object.keys(n[c]).length:0)}).join('');
+  var chip=function(c,lab,k){var active=c==='all'&&dash?cats.every(function(x){return st.dcats[x]}):on(c);return '<button class="chip'+(active?' on':'')+'" data-c="'+esc(c)+'">'+esc(lab)+'<small>'+k+'</small></button>'};
+  $('#cats').innerHTML='<span class="ct">'+(dash?'統計對象（可複選）':W.v+'對象')+'</span>'+chip('all',dash?'全選':'全部',st.order.length)+cats.map(function(c){return chip(c,c,n[c]?Object.keys(n[c]).length:0)}).join('');
 }
 $('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=b.getAttribute('data-c');
-  if(st.tab==='dash'){if(st.dcats[c]){if(Object.keys(st.dcats).length===1)return;delete st.dcats[c];}else st.dcats[c]=1;if(!st.only)LS.set('staffDashCats',JSON.stringify(Object.keys(st.dcats)));}
+  if(st.tab==='dash'){if(c==='all'){st.dcats={};allCats().forEach(function(x){st.dcats[x]=1});if(!st.only)LS.set('staffDashCats',JSON.stringify(Object.keys(st.dcats)));}else if(st.dcats[c]){if(Object.keys(st.dcats).length===1)return;delete st.dcats[c];}else st.dcats[c]=1;if(!st.only)LS.set('staffDashCats',JSON.stringify(Object.keys(st.dcats)));}
   else{st.pick=c;st.open={};applyPick();if(!st.only)LS.set('staffPick',c);}
   renderAll();});
 
