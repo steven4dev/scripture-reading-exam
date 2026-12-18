@@ -240,8 +240,28 @@ function api(p){
     function(e){clearTimeout(to);var e3=new Error(e&&e.name==='AbortError'?'連線逾時':'network');e3.tmp=true;throw e3;});
 }
 function setOnline(on,txt){$('#sync .dot').className='dot '+(on?'ok':'off');$('#syncTxt').textContent=st.demo&&on?'試玩模式':(txt||(on?'已連線':'離線'));}
+function fixRoster(rows){
+  /* 115 名冊修正（2026-12-18）：後端試算表尚未同步前，前端顯示先更正 */
+  var derongLeader=null,derongBaozhu=null;
+  rows.forEach(function(r){
+    if(r.unit==='參健'&&r.name==='林美智')r.name='羅美暖';
+    if(r.unit==='天儲'&&(r.group==='闖關組'||r.cat==='闖關')&&/^林佩.$/.test(r.name||''))r.name='林佩諠';
+    if(r.unit==='初四'&&/迎旗/.test(r.group||'')){
+      if(/^吳.益$/.test(r.name||''))r.name='吳叁益';
+      if(/^張展.$/.test(r.name||''))r.name='張展河';
+      if(/^楊順.$/.test(r.name||''))r.name='楊順翔';
+    }
+    if(r.unit==='德容'&&r.group==='活動組'){
+      if(/負責人|組長/.test(r.role||''))derongLeader=r;
+      if(r.name==='劉寶珠')derongBaozhu=r;
+    }
+  });
+  if(derongBaozhu){derongBaozhu.role='負責人';if(derongLeader&&derongLeader!==derongBaozhu&&derongLeader.role==='負責人')derongLeader.role='';}
+  else if(derongLeader){derongLeader.name='劉寶珠';derongLeader.role='負責人';}
+  return rows;
+}
 function apply(j){
-  st.rv=j.rv||'';st.rows=j.staff;st.people={};st.order=[];
+  st.rv=j.rv||'';st.rows=fixRoster(j.staff);st.people={};st.order=[];
   j.staff.forEach(function(r){var p=st.people[r.id];if(!p){p=st.people[r.id]={id:r.id,name:r.name,cats:{},as:[]};st.order.push(r.id);}p.as.push(r);p.cats[r.cat]=1;});
   /* 身兼多職：同一編號在幾個組就有幾筆；備註以「兼」開頭的是兼職那筆，人數只算主要那筆（名額算在那裡），便當不重複 */
   st.order.forEach(function(id){var p=st.people[id];p.main=p.as.filter(function(r){return !/^兼/.test(r.note||'')})[0]||p.as[0];p.multi=p.as.length>1;});
