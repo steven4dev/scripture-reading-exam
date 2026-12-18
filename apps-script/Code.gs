@@ -260,7 +260,7 @@ function staffRoster_() {
   if (n < 1) return [];
   return sh.getRange(2, 1, n, 7).getValues().filter(function (r) { return String(r[0]).trim() !== '' && String(r[1]).trim() !== ''; })
     .map(function (r) {
-      return { id: 'S' + ('00' + Number(r[0])).slice(-3), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
+      return { id: /^S/i.test(String(r[0]).trim()) ? String(r[0]).trim().toUpperCase() : 'S' + ('00' + Number(r[0])).slice(-3), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
                unit: String(r[3]).trim(), group: String(r[4]).trim(), role: String(r[5]).trim(), note: String(r[6]).trim() };
     });
 }
@@ -348,7 +348,7 @@ function fixStaffNamesOnce() {
     if (old === newName) return;
     v[i][1] = newName;
     sh.getRange(i + 2, 2).setValue(newName);
-    var id = 'S' + ('00' + Number(v[i][0])).slice(-3);
+    var id = /^S/i.test(String(v[i][0]).trim()) ? String(v[i][0]).trim().toUpperCase() : 'S' + ('00' + Number(v[i][0])).slice(-3);
     if (id) renamedById[id] = newName;
     changed.push('第' + (i + 2) + '列 ' + why + '：' + old + ' → ' + newName);
   }
