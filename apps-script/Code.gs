@@ -345,7 +345,7 @@ function fixStaffNamesOnce() {
     var name = String(v[i][1]).trim(), cat = String(v[i][2]).trim(),
         unit = String(v[i][3]).trim(), group = String(v[i][4]).trim(), role = String(v[i][5]).trim();
     if (unit === '參健' && name === '林美智') setName(i, '羅美暖', '參健');
-    if (unit === '天儲' && (group === '闖關組' || cat === '闖關') && /^林佩.$/.test(name)) setName(i, '林佩諠', '天儲闖關組');
+    if (unit === '天儲' && /^林佩.$/.test(name)) setName(i, '林佩諠', '天儲闖關組');
     if (unit === '初四' && /迎旗/.test(group)) {
       if (/^吳.益$/.test(name)) setName(i, '吳叁益', '初四迎旗組');
       if (/^張展.$/.test(name)) setName(i, '張展河', '初四迎旗組');
