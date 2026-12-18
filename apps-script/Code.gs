@@ -248,7 +248,7 @@ function staffInsState_() { var r = staffRosterCached_(); return { ok: true, ins
 function setupStaff() {
   var ss = SpreadsheetApp.getActive();
   var a = ss.getSheetByName(STAFF) || ss.insertSheet(STAFF);
-  if (a.getLastRow() < 1) a.getRange(1, 1, 1, 8).setValues([['序號', '姓名', '類別', '編號', '區班', '組別', '職務', '備註']]).setFontWeight('bold');
+  if (a.getLastRow() < 1) a.getRange(1, 1, 1, 7).setValues([['序號', '姓名', '類別', '區班', '組別', '職務', '備註']]).setFontWeight('bold');
   var b = ss.getSheetByName(STAFFIN) || ss.insertSheet(STAFFIN);
   if (b.getLastRow() < 1) b.getRange(1, 1, 1, 3).setValues([['編號', '姓名', '報到時間']]).setFontWeight('bold');
 }
@@ -258,10 +258,10 @@ function staffRoster_() {
   if (!sh) throw new Error('找不到「' + STAFF + '」分頁，請先執行 setupStaff');
   var n = sh.getLastRow() - 1;
   if (n < 1) return [];
-  return sh.getRange(2, 1, n, 8).getValues().filter(function (r) { return String(r[3]).trim() !== '' && String(r[1]).trim() !== ''; })
+  return sh.getRange(2, 1, n, 7).getValues().filter(function (r) { return String(r[0]).trim() !== '' && String(r[1]).trim() !== ''; })
     .map(function (r) {
-      return { id: String(r[3]).trim().toUpperCase(), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
-               unit: String(r[4]).trim(), group: String(r[5]).trim(), role: String(r[6]).trim(), note: String(r[7]).trim() };
+      return { id: 'S' + ('00' + Number(r[0])).slice(-3), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
+               unit: String(r[3]).trim(), group: String(r[4]).trim(), role: String(r[5]).trim(), note: String(r[6]).trim() };
     });
 }
 
@@ -339,7 +339,7 @@ function fixStaffNamesOnce() {
   if (!sh) throw new Error('找不到「' + STAFF + '」分頁');
   var n = sh.getLastRow() - 1;
   if (n < 1) { Logger.log('工作人員名冊是空的，沒有可更正的資料'); return; }
-  var v = sh.getRange(2, 1, n, 8).getValues();
+  var v = sh.getRange(2, 1, n, 7).getValues();
   var changed = [], renamedById = {};
   var derongLeader = -1, derongBaozhu = -1;
 
@@ -348,21 +348,21 @@ function fixStaffNamesOnce() {
     if (old === newName) return;
     v[i][1] = newName;
     sh.getRange(i + 2, 2).setValue(newName);
-    var id = String(v[i][3]).trim().toUpperCase();
+    var id = 'S' + ('00' + Number(v[i][0])).slice(-3);
     if (id) renamedById[id] = newName;
     changed.push('第' + (i + 2) + '列 ' + why + '：' + old + ' → ' + newName);
   }
   function setRole(i, newRole, why) {
-    var old = String(v[i][6]).trim();
+    var old = String(v[i][5]).trim();
     if (old === newRole) return;
-    v[i][6] = newRole;
-    sh.getRange(i + 2, 7).setValue(newRole);
+    v[i][5] = newRole;
+    sh.getRange(i + 2, 6).setValue(newRole);
     changed.push('第' + (i + 2) + '列 ' + why + '：職務「' + old + '」→「' + newRole + '」');
   }
 
   for (var i = 0; i < v.length; i++) {
     var name = String(v[i][1]).trim(), cat = String(v[i][2]).trim(),
-        unit = String(v[i][4]).trim(), group = String(v[i][5]).trim(), role = String(v[i][6]).trim();
+        unit = String(v[i][3]).trim(), group = String(v[i][4]).trim(), role = String(v[i][5]).trim();
     if (unit === '參健' && name === '林美智') setName(i, '羅美暖', '參健');
     if (unit === '天儲' && /^林[佩姵].$/.test(name)) setName(i, '林佩諠', '天儲闖關組');
     if (unit === '初四' && /迎旗/.test(group)) {
@@ -377,7 +377,7 @@ function fixStaffNamesOnce() {
   }
   if (derongBaozhu >= 0) {
     setRole(derongBaozhu, '負責人', '德容活動組劉寶珠');
-    if (derongLeader >= 0 && derongLeader !== derongBaozhu && String(v[derongLeader][6]).trim() === '負責人') {
+    if (derongLeader >= 0 && derongLeader !== derongBaozhu && String(v[derongLeader][5]).trim() === '負責人') {
       setRole(derongLeader, '', '德容活動組原負責人');
     }
   } else if (derongLeader >= 0) {
