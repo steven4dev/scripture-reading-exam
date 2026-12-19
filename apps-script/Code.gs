@@ -403,3 +403,42 @@ function fixStaffNamesOnce() {
   try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
   Logger.log(changed.length ? ('共更正 ' + changed.length + ' 處：\n' + changed.join('\n')) : '沒有需要更正的資料（可能已更正過）');
 }
+
+/* ================= 高四工作人員同步（2026-12-19） =================
+ * 執行 syncGaosi22Once 一次：依提供順序確認高四 22 位在「工作人員名冊」，
+ * 遺漏者新增編號；S168 吳新暉更正為吳新輝。乾10位在前、坤12位在後僅為列序，不另分欄。
+ */
+function syncGaosi22Once() {
+  var names = ['廖俊文','簡裕泰','毛長財','吳新輝','魏定忠','廖硯朋','黃彥瑞','曹石角','吳振安','鐘兆洪','周美月','周春美','劉秀英','黃麗雲','許玉梅','李鳳吟','江宜容','黃鳳珠','陳淑女','張美雲','吳意珠','洪秀美'];
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(STAFF);
+  if (!sh) throw new Error('找不到「' + STAFF + '」分頁');
+  var n = Math.max(0, sh.getLastRow() - 1);
+  var v = n ? sh.getRange(2, 1, n, 7).getValues() : [];
+  var changed = [], maxId = 0, gaosi = {};
+  v.forEach(function (r, i) {
+    var id = String(r[0]).trim().toUpperCase(), m = id.match(/^S(\d+)$/);
+    if (m) maxId = Math.max(maxId, Number(m[1]));
+    if (String(r[3]).trim() === '高四') gaosi[String(r[1]).trim()] = { row: i + 2, id: id };
+    if (id === 'S168' && String(r[3]).trim() === '高四' && String(r[1]).trim() === '吳新暉') {
+      sh.getRange(i + 2, 2).setValue('吳新輝');
+      gaosi['吳新輝'] = { row: i + 2, id: id };
+      changed.push('S168 吳新暉 → 吳新輝');
+    }
+  });
+  names.forEach(function (name) {
+    if (gaosi[name]) return;
+    maxId++;
+    var id = 'S' + ('00' + maxId).slice(-3);
+    sh.appendRow([id, name, '工作人員', '高四', '場地組', '', '']);
+    changed.push('新增 ' + id + ' ' + name + ' 高四場地組');
+  });
+  var inSh = ss.getSheetByName(STAFFIN);
+  if (inSh && inSh.getLastRow() > 1) {
+    var iv = inSh.getRange(2, 1, inSh.getLastRow() - 1, 3).getValues();
+    iv.forEach(function (r, j) {
+      if (String(r[0]).trim().toUpperCase() === 'S168' && String(r[1]).trim() !== '吳新輝') inSh.getRange(j + 2, 2).setValue('吳新輝');
+    });
+  }
+  try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
+  Logger.log(changed.length ? changed.join('\n') : '高四22位已齊全，無需新增或更正');
+}
