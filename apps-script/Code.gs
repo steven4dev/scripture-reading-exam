@@ -232,6 +232,7 @@ function reports_(p) {
  * 名冊可隨時在試算表增刪改，報到頁 8 秒內會讀到。改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
  */
 var STAFF = '工作人員名冊', STAFFIN = '工作人員報到';
+var BACKEND_V = '20261219-staff-schema-fix'; /* staffRoster 必須回 id/cat/unit/group/role/note；部署後 API 應帶 bv 此值 */
 var READS_ = { roster: 1, teacherRoster: 1, reports: 1, staffRoster: 1, staffIns: 1 };
 
 /* 名冊很少變動：快取 60 秒，輪詢只回報到紀錄＋名冊版本碼（rv），名冊有改才重抓整份 */
@@ -243,7 +244,7 @@ function staffRosterCached_() {
   try { c.putAll({ staffRoster: js, staffRosterV: rv }, 60); } catch (e) {}
   return { rows: rows, rv: rv };
 }
-function staffInsState_() { var r = staffRosterCached_(); return { ok: true, ins: staffIns_(), rv: r.rv, ts: new Date().getTime() }; }
+function staffInsState_() { var r = staffRosterCached_(); return { ok: true, bv: BACKEND_V, ins: staffIns_(), rv: r.rv, ts: new Date().getTime() }; }
 
 function setupStaff() {
   var ss = SpreadsheetApp.getActive();
@@ -282,7 +283,7 @@ function staffIns_() {
   return out;
 }
 
-function staffState_() { var r = staffRosterCached_(); return { ok: true, staff: r.rows, rv: r.rv, ins: staffIns_(), ts: new Date().getTime() }; }
+function staffState_() { var r = staffRosterCached_(); return { ok: true, bv: BACKEND_V, staff: r.rows, rv: r.rv, ins: staffIns_(), ts: new Date().getTime() }; }
 
 function staffCheckin_(p) {
   var id = String(p.id || '').trim().toUpperCase();
@@ -406,11 +407,11 @@ function fixStaffNamesOnce() {
 
 /* ================= 高四工作人員同步（2026-12-19） =================
  * 執行 syncGaosi22Once 一次：在「工作人員名冊」分頁找 D 欄區班=高四的列，
- * 依提供順序確認 22 位、遺漏新增；S168 吳新暉更正為吳新輝並同步「工作人員報到」。
+ * 依提供順序確認 22 位、遺漏新增；S168 正確姓名為吳新暉，不要更名。
  * 注意：高四是區班值，不是分頁名稱，不要找含「高四」的分頁。
  */
 function syncGaosi22Once() {
-  var names = ['廖俊文','簡裕泰','毛長財','吳新輝','魏定忠','廖硯朋','黃彥瑞','曹石角','吳振安','鐘兆洪','周美月','周春美','劉秀英','黃麗雲','許玉梅','李鳳吟','江宜容','黃鳳珠','陳淑女','張美雲','吳意珠','洪秀美'];
+  var names = ['廖俊文','簡裕泰','毛長財','吳新暉','魏定忠','廖硯朋','黃彥瑞','曹石角','吳振安','鐘兆洪','周美月','周春美','劉秀英','黃麗雲','許玉梅','李鳳吟','江宜容','黃鳳珠','陳淑女','張美雲','吳意珠','洪秀美'];
   var ss = SpreadsheetApp.getActive();
   var sh = ss.getSheetByName(STAFF); /* STAFF = 工作人員名冊 */
   if (!sh) throw new Error('找不到「' + STAFF + '」分頁');
@@ -422,11 +423,6 @@ function syncGaosi22Once() {
     var name = String(r[1]).trim(), unit = String(r[3]).trim(); /* D欄=區班 */
     if (m) maxId = Math.max(maxId, Number(m[1]));
     if (unit !== '高四') return;
-    if (id === 'S168' && name === '吳新暉') {
-      sh.getRange(i + 2, 2).setValue('吳新輝');
-      name = '吳新輝';
-      changed.push('工作人員名冊第' + (i + 2) + '列 S168 吳新暉 → 吳新輝');
-    }
     gaosi[name] = { row: i + 2, id: id };
   });
   names.forEach(function (name) {
@@ -437,16 +433,6 @@ function syncGaosi22Once() {
     gaosi[name] = { row: sh.getLastRow(), id: id };
     changed.push('新增 ' + id + ' ' + name + ' 高四場地組');
   });
-  var inSh = ss.getSheetByName(STAFFIN);
-  if (inSh && inSh.getLastRow() > 1) {
-    var iv = inSh.getRange(2, 1, inSh.getLastRow() - 1, 3).getValues();
-    iv.forEach(function (r, j) {
-      if (String(r[0]).trim().toUpperCase() === 'S168' && String(r[1]).trim() !== '吳新輝') {
-        inSh.getRange(j + 2, 2).setValue('吳新輝');
-        changed.push('工作人員報到第' + (j + 2) + '列 S168 姓名同步為吳新輝');
-      }
-    });
-  }
   try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
   var found = names.filter(function (name) { return !!gaosi[name]; }).length;
   Logger.log('高四核對 ' + found + '/22 位' + (changed.length ? '，變更：\n' + changed.join('\n') : '，無需新增或更正'));
