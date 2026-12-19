@@ -262,7 +262,7 @@ function staffRoster_() {
   return sh.getRange(2, 1, n, 7).getValues().filter(function (r) { return String(r[0]).trim() !== '' && String(r[1]).trim() !== ''; })
     .map(function (r) {
       return { id: /^S/i.test(String(r[0]).trim()) ? String(r[0]).trim().toUpperCase() : 'S' + ('00' + Number(r[0])).slice(-3), name: String(r[1]).trim(), cat: String(r[2]).trim() || '工作人員',
-               unit: String(r[3]).trim(), group: String(r[4]).trim(), role: String(r[5]).trim(), note: String(r[6]).trim() };
+               unit: String(r[3]).trim(), group: String(r[4]).trim(), role: String(r[5]).trim(), note: String(r[6]).trim(), meal: !(String(r[3]).trim() === '高四' || /不計便當/.test(String(r[6]))) };
     });
 }
 
@@ -436,4 +436,18 @@ function syncGaosi22Once() {
   try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
   var found = names.filter(function (name) { return !!gaosi[name]; }).length;
   Logger.log('高四核對 ' + found + '/22 位' + (changed.length ? '，變更：\n' + changed.join('\n') : '，無需新增或更正'));
+}
+
+/* 高四 22 位計總人數、不計便當：來源備註標記（執行一次） */
+function markGaosiNoBentoOnce() {
+  var sh = SpreadsheetApp.getActive().getSheetByName(STAFF);
+  var n = Math.max(0, sh.getLastRow() - 1), v = sh.getRange(2, 1, n, 7).getValues(), changed = 0;
+  v.forEach(function (r, i) {
+    if (String(r[3]).trim() !== '高四') return;
+    var note = String(r[6]).trim();
+    if (/不計便當/.test(note)) return;
+    sh.getRange(i + 2, 7).setValue(note ? note + '；不計便當' : '不計便當'); changed++;
+  });
+  try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
+  Logger.log('高四不計便當備註標記 ' + changed + ' 筆');
 }
