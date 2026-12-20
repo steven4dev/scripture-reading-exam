@@ -137,7 +137,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.11</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.12</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -524,7 +524,6 @@ function renderDash0(){
   var pc=function(a,t){return t?Math.round(a*1000/t)/10:0};
   var allP=st.order.map(function(id){return st.people[id]}),nMul=allP.filter(function(p){return p.multi}).length;
   tiles+='<div class="tile"><div class="k">總人數</div><div class="v">'+allP.length+'</div><div class="s">'+(nMul?'兼職 '+nMul+' 人只算一次':'不重複人數')+'</div></div>';
-  var noBento=allP.filter(function(p){return p.noBento}).length;tiles+='<div class="tile"><div class="k">便當人數</div><div class="v">'+(allP.length-noBento)+'</div><div class="s">總人數 '+allP.length+'－不計便當 '+noBento+'（高四）</div></div>';
   tiles+='<div class="tile'+(all.length&&inAll===all.length?' done':'')+'"><div class="k">'+W.kIn+'</div><div class="v">'+inAll+'<span style="font-size:.5em;color:var(--mut)"> / '+all.length+'</span></div><div class="s">'+W.miss+' '+(all.length-inAll)+'・'+pc(inAll,all.length)+'%</div></div>';
   CATS.concat(Object.keys(st.cats).filter(function(c){return CATS.indexOf(c)<0})).forEach(function(c){if(!st.cats[c])return;
     var t=all.filter(function(p){return p.main.cat===c}).map(function(p){return p.id}),a=t.filter(function(id){return st.ins[id]}).length;
