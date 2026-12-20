@@ -137,7 +137,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.10</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.11</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -373,7 +373,7 @@ $('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]
 /* 模式：'confirm' = 活動前請大家在 LINE 群點連結確認名單；活動當天改成 'checkin' 就是報到 */
 var MODE='confirm';document.documentElement.classList.add('m-'+MODE);
 var W=MODE==='confirm'?{v:'確認',page:'名單確認',inn:'已確認',miss:'未確認',full:'全確認',ask:'名單正確嗎？',tap:'點我確認',doBtn:'確認無誤',ok:'確認完成',dup:'已經確認過了',was:'已確認',undo:'撤銷確認',rate:'確認率',kIn:'已確認',
-  hint:'輸入自己的姓名，一兩個字即可，點選本人旁的「點我確認」。各區、各班或組別不對，請在 LINE 群回覆。',
+  hint:'輸入自己的姓名，一兩個字即可，再點選本人旁的「點我確認」。如若各區、各班或組別有資訊不對，請於 LINE 群回覆。',
   allQ:function(k,L){return k+' 還有 '+L.length+' 位未確認：\n'+L.join('、')+'\n\n確定這些人的名單都正確，一次全部確認？'}}
  :{v:'報到',page:'報到',inn:'已到',miss:'未到',full:'全到',ask:'確認報到？',tap:'未到',doBtn:'確認報到',ok:'報到成功',dup:'已經報到過了',was:'已報到',undo:'撤銷報到',rate:'報到率',kIn:'已到',
   hint:'請問姓名（考官可看名牌），輸入一兩個字即可，點選本人後按「確認報到」。',
