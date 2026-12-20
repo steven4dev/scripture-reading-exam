@@ -133,6 +133,11 @@ header h1{white-space:nowrap;font-size:15px}
 #sheet #result{margin-top:4px}
 .confirm{width:100%;margin-top:14px;min-height:60px;font-size:22px}
 
+.chg{display:inline-block;background:#e65100;color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 9px;margin-left:6px;vertical-align:middle;letter-spacing:1px;white-space:nowrap}
+.chgbox{border:2px solid #e65100;background:#fff3e0;color:#8a3b00;border-radius:12px;padding:9px 12px;margin:6px 0;text-align:center;font-weight:700;font-size:15px;line-height:1.5}
+.chgbox b{display:block;font-size:24px;color:#d84315;letter-spacing:1px}
+.chgbox s{opacity:.7}
+.goto.chgd{background:#d84315}.goto.chgd b{font-size:28px}
 .goto{margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:var(--hdr);color:#fff;text-align:center}
 .goto span{display:block;font-size:14px;opacity:.85}
 .goto b{display:block;font-size:34px;line-height:1.25;font-weight:800;letter-spacing:1px}
@@ -183,7 +188,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261219.8</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.1</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -266,7 +271,7 @@ function makeDemo(){
   var rooms=['一樓西一廂','一樓東三廂','二樓懷恩堂','二樓會議室','三樓西廂','三樓東廂','B1東一廂','B1東二廂'];
   var ids=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'];
   var r=[],i;
-  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%12)+1),room:rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:0});}
+  for(i=1;i<=60;i++){r.push({no:i,name:names[i%10]+(i>10?String(i):''),area:AREAS[i%9],ident:ids[i%6],group:String(((i-1)%24)+1),room:(((i-1)%24)+1>=17&&((i-1)%24)+1<=21)?'二樓懷恩堂':rooms[(((i-1)%12)/1.5|0)%8],comp:i%3,compIn:0});}
   return {roster:r,scans:[]};
 }
 function api(payload){
@@ -300,7 +305,7 @@ function setOnline(on,txt){
   $('#syncTxt').textContent=txt||(on?'已連線':'離線');
 }
 function applyRoster(j){
-  state.roster=j.roster;state.byNo={};
+  state.roster=j.roster;state.roster.forEach(chgApply);state.byNo={};
   j.roster.forEach(function(p){state.byNo[p.no]=p});
   var s={};j.scans.forEach(function(n){s[n]=1});
   state.queue.forEach(function(q){if(q.action==='checkin')s[q.no]=1});
@@ -319,18 +324,23 @@ function flush(){
 
 /* ---------- 報到 ---------- */
 function two(n){return ('000'+n).slice(-3)}
+/* 考場異動：1/2 全真道院四十七週年慶使用二樓懷恩堂，17～21 組改場地；名牌已印，故由系統提醒 */
+var CHG_TO={'17':'','18':'','19':'','20':'','21':''}; /* 組別 → 新考場（尚未公布時留空） */
+function chgApply(p){p.chg=(String(p.group) in CHG_TO);p.nroom=p.chg?CHG_TO[String(p.group)]:'';return p;}
+function chgCap(p){return p&&p.chg?'<span class="chg">考場異動</span>':'';}
+function chgBox(p){if(!p||!p.chg)return '';return '<div class="chgbox">考場異動<b>'+(p.nroom?'請改至 '+esc(p.nroom):'請洽幹部確認新考場')+'</b><small>名牌上印的<s>'+esc(p.room)+'</s>已調整</small></div>';}
 function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
 function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(l){l=String(l);var c=l.charAt(0);if(c==='✓')return CHK.replace('width="16" height="16"','width="18" height="18" style="vertical-align:-3px"')+' '+l.slice(2);if(c==='⚠')return WARN+l.slice(2);return l;}
-function plateHtml(p){var c=gcol(p.ident);var tint=c[0]+'55';
-  return '<div class="plate" style="--pc0:'+c[0]+'55;--pc1:'+c[0]+';--pc2:'+c[1]+';--pc3:'+c[2]+'"><div class="pt">115 年度基礎忠恕瑞周全真小狀元讀經會考</div><div class="pm"><div class="sc">'+two(p.no)+'</div><div class="nb"><b>'+esc(p.name)+'</b><span>'+esc(p.area)+'</span></div></div><div class="pb">第 '+esc(p.group)+' 組　'+esc(p.room)+'</div></div>';}
+function plateHtml(p,nobox){var c=gcol(p.ident);var tint=c[0]+'55';
+  return '<div class="plate" style="--pc0:'+c[0]+'55;--pc1:'+c[0]+';--pc2:'+c[1]+';--pc3:'+c[2]+'"><div class="pt">115 年度基礎忠恕瑞周全真小狀元讀經會考</div><div class="pm"><div class="sc">'+two(p.no)+'</div><div class="nb"><b>'+esc(p.name)+'</b><span>'+esc(p.area)+'</span></div></div><div class="pb">第 '+esc(p.group)+' 組　'+esc(p.room)+chgCap(p)+'</div></div>'+(nobox?'':chgBox(p));}
 function personHtml(p,label){
   var ok=String(label).charAt(0)==='✓'&&!VM;
   return '<div class="st">'+ico(label)+'</div>'+
-  (ok?'<div class="goto"><span>請前往考場</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'')+
+  (ok?'<div class="goto'+(p.chg?' chgd':'')+'"><span>'+(p.chg?'考場異動，請改至':'請前往考場')+'</span><b>'+(p.chg?esc(p.nroom||'新考場（請洽幹部）'):esc(p.room))+'</b><em>金榜題名　祝考試順利</em></div>':'')+
   (VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
-  '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
+  '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b>'+chgCap(p)+'</div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p,ok)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
   '<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到人數 −／＋</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
   '<button class="btn red undo" id="undo">'+W.undo+'</button>';
 }
@@ -389,7 +399,7 @@ function renderSearch(v){var r=$('#sres'),L=searchRoster(v),MAX=30;
   if(!L.length){r.innerHTML='<div class="hint" style="padding:8px 2px">找不到「'+esc(nz(v))+'」。可輸入姓名、單位（區）、組別、考場或流水號。</div>';r.classList.remove('hide');return;}
   var miss=L.filter(function(p){return !state.scans[p.no]}).length;
   r.innerHTML='<div class="sh">符合 '+L.length+' 位・未到 '+miss+' 位</div>'+L.slice(0,MAX).map(function(p){var d=!!state.scans[p.no];
-    return '<button type="button" class="sr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.area)+'・第'+esc(p.group)+'組・'+esc(p.room||'')+'</small></span><span class="st2 '+(d?'in">已到':'out">未到')+'</span></button>';}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請再多輸入幾個字縮小範圍。</div>':'');
+    return '<button type="button" class="sr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+chgCap(p)+'<small>'+esc(p.area)+'・第'+esc(p.group)+'組・'+esc(p.room||'')+'</small></span><span class="st2 '+(d?'in">已到':'out">未到')+'</span></button>';}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請再多輸入幾個字縮小範圍。</div>':'');
   r.classList.remove('hide');}
 function pickSearch(no){$('#no').value='';hideSearch();$('#go').textContent='搜尋';try{$('#no').blur()}catch(e){}openSheet(no);}
 function onNoInput(){var v=nz($('#no').value);$('#go').textContent=/^\d+$/.test(v)?'查詢':'搜尋';if(!v||/^\d+$/.test(v)){hideSearch();return;}renderSearch(v);}
@@ -487,7 +497,7 @@ function renderMiss(){
       ms.sort(function(x,y){return x.no-y.no}).forEach(function(p){
         var d=!!state.scans[p.no];
         var fx=false;
-        out+='<button class="pr'+(d?' done':'')+(fx?' fxr':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+(VM?esc(p.ident)+'｜家屬 '+p.comp+' 位':esc(p.ident)+'｜'+esc(p.room)+((p.comp||p.compIn)?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:''))+'</small></span>'+(d?'<span class="go ok">'+CHK+' '+W.done.slice(2)+'</span>':fx?'<span class="go fx">已回報更正 ›</span>':'<span class="go">點我'+W.ck+' ›</span>')+'</button>';});
+        out+='<button class="pr'+(d?' done':'')+(fx?' fxr':'')+'" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+chgCap(p)+'<small>'+(VM?esc(p.ident)+'｜家屬 '+p.comp+' 位':esc(p.ident)+'｜'+esc(p.room)+((p.comp||p.compIn)?'｜家屬 '+(d?(p.compIn||0)+'/':'')+p.comp:''))+'</small></span>'+(d?'<span class="go ok">'+CHK+' '+W.done.slice(2)+'</span>':fx?'<span class="go fx">已回報更正 ›</span>':'<span class="go">點我'+W.ck+' ›</span>')+'</button>';});
     }
     out+='</div>';});
   $('#missList').innerHTML=out||'<div class="hint" style="padding:8px">沒有符合的考生</div>';
