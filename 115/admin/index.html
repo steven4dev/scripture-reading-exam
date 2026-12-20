@@ -124,18 +124,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .big .chips,.big .sub,.big .hd .cv{display:none}
 .big .hd{cursor:default}
 
-.fl{display:grid;grid-template-columns:3.2em 1fr;gap:8px;align-items:stretch;margin-bottom:10px}
-.fl .lv{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--hdr);border-radius:10px;font-size:15px}
-.fl .cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cell{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-family:inherit;cursor:pointer;min-height:76px;color:var(--txt)}
+.fl{display:grid;grid-template-columns:2.6em 1fr;gap:6px;align-items:stretch;margin-bottom:6px}
+.fl .lv{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--hdr);border-radius:8px;font-size:13px}
+.fl .cells{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cell{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);font-family:inherit;cursor:pointer;min-height:0;color:var(--txt)}
 .cell.open{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,85,151,.2)}
-.cell .rn{font-size:15px;font-weight:700}.cell .rc{font-size:20px;font-weight:800;color:var(--navy);margin-top:2px}.cell .rc small{font-size:13px;font-weight:400;color:var(--mut)}
-.cell .tr{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.cell .fi{height:100%;background:var(--ok)}
+.cell .rn{font-size:14px;font-weight:700;line-height:1.2}.cell .rc{font-size:17px;font-weight:800;color:var(--navy);margin-top:0;line-height:1.2}.cell .rc small{font-size:12px;font-weight:400;color:var(--mut)}
+.cell .tr{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:3px}.cell .fi{height:100%;background:var(--ok)}
 .cell.full{background:var(--okbg);border-color:var(--ok)}.cell.none .rc{color:var(--mut2)}
 .cell.open,.cell.open.full,.cell.open.none{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 2px var(--navy);color:var(--card)}
 :root .cell.open .rn,:root .cell.open .rc,:root .cell.open.none .rc,:root .cell.open.full .rc,:root .cell.open .rc small{color:var(--card)}
 .cell.open .tr{background:rgba(255,255,255,.35)}.cell.open .fi{background:var(--card)}
-.cell.empty{visibility:hidden}.cell .tap{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--mut);margin-top:6px}.cell .tap .cv{display:inline-flex;transition:transform .15s}.cell.open .tap{color:var(--card)}.cell.open .tap .cv{transform:rotate(90deg)}.g .tap{display:flex;align-items:center;justify-content:center;gap:1px;font-size:11px;color:var(--mut);margin-top:2px}.g .tap .cv{display:inline-flex;transition:transform .15s}.g.open .tap{color:var(--card)}.g.open .tap .cv{transform:rotate(90deg)}
+.cell.empty{visibility:hidden}.cell .tap{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.2}.cell .tap .cv{display:inline-flex;transition:transform .15s}.cell.open .tap{color:var(--card)}.cell.open .tap .cv{transform:rotate(90deg)}.g .tap{display:flex;align-items:center;justify-content:center;gap:1px;font-size:11px;color:var(--mut);margin-top:2px}.g .tap .cv{display:inline-flex;transition:transform .15s}.g.open .tap{color:var(--card)}.g.open .tap .cv{transform:rotate(90deg)}
 .rp{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px 0}
 .rp .mem{padding-left:12px}
 .big .rp{display:none}
@@ -186,7 +186,7 @@ body:not(.adm) #gear{display:none!important}
 body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.23</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.24</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
