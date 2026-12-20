@@ -82,9 +82,9 @@ ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
 #no,#q{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--tileA),#b8860b,#ffd54d,#fff3c4,#ffd54d,#b8860b) border-box;animation:tileFlow 2.6s linear infinite}
 #no:focus,#no:focus-visible,#q:focus,#q:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){.tile.done,.ar.done,.g.full,.cell.full,#no,#q{animation:none}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.tile .k{font-size:14px;color:var(--mut)}.tile .v{font-size:38px;font-weight:800;color:var(--navy)}.tile .s{font-size:14px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.tile .k{font-size:12px;color:var(--mut)}.tile .v{font-size:28px;line-height:1.15;font-weight:800;color:var(--navy)}.tile .s{font-size:12px;color:var(--mut)}
 .bar{display:grid;grid-template-columns:5.5em 1fr 10em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
 .bar .tr{height:18px;background:var(--soft);border-radius:9px;overflow:hidden}
 .bar .fi{height:100%;background:var(--ok)}
@@ -183,7 +183,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.12</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.13</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
