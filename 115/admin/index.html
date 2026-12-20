@@ -186,7 +186,7 @@ body:not(.adm) #gear{display:none!important}
 body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.18</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261220.19</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -207,7 +207,6 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <section id="p-dash">
   <div class="row" style="justify-content:space-between;margin-bottom:8px">
     <span class="hint" id="upd">—</span>
-    <button class="btn sec" id="big">大螢幕模式</button>
   </div>
   <div class="sec">總覽 <small>考生、家屬、工作人員全部一起統計</small></div><div class="tiles" id="tiles"></div><div class="sec">工作人員 <small>確認進度與未確認名單</small></div><div class="card" id="staffCard"><h2>工作人員確認進度</h2><div class="hint">先看未確認人數，再點區班或組別找人</div><div class="chips" id="staffCats" style="flex-wrap:wrap;margin-top:10px"></div><h2 style="margin-top:12px">依區班</h2><div id="staffByUnit"></div><h2 style="margin-top:12px">依組別（點開看成員）</h2><div id="staffByGroup"></div><div class="hint" id="staffHint"></div></div>
 <div class="sec">考生分布 <small>哪一區、哪個考場還沒到齊</small></div>
@@ -243,9 +242,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
     <p class="hint">此頁只能檢視，無法報到或修改資料。連線網址只存在這支裝置的瀏覽器裡。</p>
   </div>
 </section>
-<div class="card"><h2 style="margin:0 0 4px">活動結束後清潔打掃分配</h2><div class="hint">服務組報告・1/2 小狀元讀經會考結束後</div><div style="display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.55;margin-top:6px"><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">四樓母堂</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">初三</b></span><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">三樓男女廁</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">初一</b></span><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">二樓男女廁</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">參健</b></span><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">一樓大講堂</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">場地組、德容</b></span><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">地下室男女廁</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">初二</b></span><span style="display:flex;align-items:baseline;gap:6px"><span style="white-space:nowrap">各考場</span><span style="flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-3px)"></span><b style="white-space:nowrap">各評鑑官負責</b></span></div></div>
 </main>
-<button class="btn sec" id="exitBig">離開大螢幕</button>
 <script>
 var VERIFY=false;/* 名單檢核期間暫時用；正式報到前改 false */
 document.querySelectorAll('nav button').forEach(function(b){b.style.flexGrow=Math.max(2,(b.textContent||'').trim().length)});
@@ -514,10 +511,6 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var
 $('#theme').onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';LS.set('theme',t);applyTheme(t);};
 $('#gear').onclick=function(){var open=!$('#p-cfg').classList.contains('hide');showTab(open?'dash':'cfg');};
 $('#q').addEventListener('input',renderMiss);
-function bigOff(){document.body.classList.remove('big');if(document.fullscreenElement)document.exitFullscreen();}
-$('#big').onclick=function(){document.body.classList.add('big');if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});};
-$('#exitBig').onclick=bigOff;
-document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('big');});
 function startDemo(){state.demo=true;demoData=makeDemo();$('#modeBar').classList.remove('hide');return refresh();}
 $('#save').onclick=function(){cfg.url=$('#cfgUrl').value.trim();LS.set('admUrl',cfg.url);state.demo=false;$('#modeBar').classList.add('hide');refresh().then(function(){showTab('dash')});};
 $('#demo').onclick=function(){startDemo().then(function(){showTab('dash')});};
