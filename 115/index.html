@@ -253,7 +253,8 @@ var FX={};try{FX=JSON.parse(LS.get('vmFix')||'{}')}catch(e){}function saveFX(){L
 var GORD=['學齡前','國小組一二年級','國小組三四年級','國小組五六年級','國中組','高中組'],GCOL={'學齡前':['#e7c7e5','#8a0a7e','#c008b0'],'國小':['#f8cbad','#8f3f08','#c05810'],'國中':['#ffe699','#6b5400','#b89000'],'高中':['#c5e0b4','#3a5e22','#508030']};
 function gcol(g){g=String(g);var k=g.indexOf('學齡前')===0?'學齡前':g.indexOf('國小')===0?'國小':g.indexOf('國中')===0?'國中':g.indexOf('高中')===0?'高中':null;return k?GCOL[k]:['#eef1f7','#556','#99a']}
 var W=VM?{ck:'確認',ok:'✓ 名單檢核成功',done:'✓ 已確認',undo:'撤銷確認',arr:'已確認 ',all:'全部確認　'}:{ck:'報到',ok:'✓ 報到成功',done:'✓ 已報到',undo:'撤銷報到',arr:'已到 ',all:'全到　'};
-var cfg={url:LS.get('cfgUrl')||''};
+var DEFAULT_URL='https://script.google.com/macros/s/AKfycbxfFO7ycErmhwy_oyOk5kwMFkNDON1vcQB9DDFCeYGVUfrBAF4rJjI47sHWsNEtlJ5Z/exec';
+var cfg={url:LS.get('cfgUrl')||DEFAULT_URL};
 try{state.queue=JSON.parse(LS.get('queue')||'[]')}catch(e){state.queue=[]}
 var AREAS=['至善','德容','天儲','天如','參健','天選','天隆','天龍','天定'];
 var STAGES=['學齡前','國小','國中','高中'];
