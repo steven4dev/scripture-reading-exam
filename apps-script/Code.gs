@@ -232,7 +232,7 @@ function reports_(p) {
  * 名冊可隨時在試算表增刪改，報到頁 8 秒內會讀到。改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
  */
 var STAFF = '工作人員名冊', STAFFIN = '工作人員報到';
-var BACKEND_V = '20261221-remove-s004'; /* staffRoster 必須回 id/cat/unit/group/role/note；部署後 API 應帶 bv 此值 */
+var BACKEND_V = '20261221-staff-roster-fix'; /* staffRoster 必須讀「工作人員名冊」並回 id/cat/unit/group/role/note/meal；部署後 API 應帶 bv 此值 */
 var READS_ = { roster: 1, teacherRoster: 1, reports: 1, staffRoster: 1, staffIns: 1 };
 
 /* 名冊很少變動：快取 60 秒，輪詢只回報到紀錄＋名冊版本碼（rv），名冊有改才重抓整份 */
