@@ -232,7 +232,7 @@ function reports_(p) {
  * 名冊可隨時在試算表增刪改，報到頁 8 秒內會讀到。改過程式後記得：部署 → 管理部署作業 → 編輯 → 新版本。
  */
 var STAFF = '工作人員名冊', STAFFIN = '工作人員報到';
-var BACKEND_V = '20261219-staff-schema-fix'; /* staffRoster 必須回 id/cat/unit/group/role/note；部署後 API 應帶 bv 此值 */
+var BACKEND_V = '20261221-remove-s004'; /* staffRoster 必須回 id/cat/unit/group/role/note；部署後 API 應帶 bv 此值 */
 var READS_ = { roster: 1, teacherRoster: 1, reports: 1, staffRoster: 1, staffIns: 1 };
 
 /* 名冊很少變動：快取 60 秒，輪詢只回報到紀錄＋名冊版本碼（rv），名冊有改才重抓整份 */
@@ -450,4 +450,38 @@ function markGaosiNoBentoOnce() {
   });
   try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
   Logger.log('高四不計便當備註標記 ' + changed + ' 筆');
+}
+
+/* 至善區吳崧任助理因忠恕法會無法參加會考工作，刪去名單（執行一次，2026-12-21）
+ * 只刪「工作人員名冊」中編號 S004、姓名吳崧任、區班至善的那一列，
+ * 及「工作人員報到」中 S004 的報到紀錄（如有）。可重複執行，已刪則不動其他列。
+ */
+function removeWuSongrenOnce() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(STAFF); /* 工作人員名冊 */
+  if (!sh) throw new Error('找不到「' + STAFF + '」分頁');
+  var changed = [];
+  var n = Math.max(0, sh.getLastRow() - 1);
+  var v = n ? sh.getRange(2, 1, n, 7).getValues() : [];
+  for (var i = v.length - 1; i >= 0; i--) {
+    var id = String(v[i][0]).trim().toUpperCase();
+    var name = String(v[i][1]).trim();
+    var unit = String(v[i][3]).trim(); /* D欄=區班 */
+    if (id === 'S004' && name === '吳崧任' && unit === '至善') {
+      sh.deleteRow(i + 2);
+      changed.push('工作人員名冊第' + (i + 2) + '列：刪除 S004 吳崧任（至善）');
+    }
+  }
+  var inSh = ss.getSheetByName(STAFFIN); /* 工作人員報到 */
+  if (inSh && inSh.getLastRow() > 1) {
+    var iv = inSh.getRange(2, 1, inSh.getLastRow() - 1, 3).getValues();
+    for (var j = iv.length - 1; j >= 0; j--) {
+      if (String(iv[j][0]).trim().toUpperCase() === 'S004') {
+        inSh.deleteRow(j + 2);
+        changed.push('工作人員報到第' + (j + 2) + '列：刪除 S004 報到紀錄');
+      }
+    }
+  }
+  try { CacheService.getScriptCache().removeAll(['staffRoster', 'staffRosterV']); } catch (e) {}
+  Logger.log(changed.length ? ('共刪除 ' + changed.length + ' 處：\n' + changed.join('\n')) : '找不到 S004 吳崧任（可能已刪除），未動其他資料');
 }
