@@ -137,7 +137,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261221.2</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261221.3</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -273,8 +273,9 @@ function apply(j){
   j.staff.forEach(function(r){var p=st.people[r.id];if(!p){p=st.people[r.id]={id:r.id,name:r.name,cats:{},as:[]};st.order.push(r.id);}p.as.push(r);p.cats[r.cat]=1;});
   /* 身兼多職：同一編號在幾個組就有幾筆；備註以「兼」開頭的是兼職那筆，人數只算主要那筆（名額算在那裡），便當不重複 */
   st.order.forEach(function(id){var p=st.people[id];p.main=p.as.filter(function(r){return !/^兼/.test(r.note||'')})[0]||p.as[0];p.multi=p.as.length>1;p.noBento=p.as.some(function(r){return r.meal===false||r.unit==='高四'||/不計便當/.test(r.note||'')});});
-  applyIns(j.ins);
+  applyIns(recordsOf(j));
 }
+function recordsOf(j){return (typeof MODE!=='undefined'&&MODE==='confirm'&&j&&j.checked)?j.checked:(j&&j.ins);}
 function applyIns(src){
   var ins={};Object.keys(src||{}).forEach(function(k){ins[k]=src[k]});
   st.queue.forEach(function(q){if(q.action==='staffCheckin')ins[q.id]=ins[q.id]||q.at;if(q.action==='staffUndo')delete ins[q.id];});
@@ -290,7 +291,7 @@ function refresh(){
     st.fail=0;st.okAt=Date.now();
     if(full){st.fullAt=Date.now();apply(j);}
     else if(j.rv&&j.rv!==st.rv){st.refreshing=false;st.rv='';return refresh();}
-    else applyIns(j.ins);
+    else applyIns(recordsOf(j));
     setOnline(true);renderAll();
   }).catch(function(e){
     if(e.bad&&!full){st.noIns=true;}
