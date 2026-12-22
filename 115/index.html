@@ -185,7 +185,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.2</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -290,7 +290,7 @@ function api(payload){
   }
   if(!cfg.url) return Promise.reject(new Error('尚未設定連線'));
   return fetch(cfg.url,{method:'POST',body:JSON.stringify(payload),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){
-    if(!j.ok) throw new Error(j.error||'伺服器錯誤');return j;
+    if(!j.ok){var e=new Error(j.error||'伺服器錯誤');e.perm=!(j.retry||j.error==='busy');throw e;}return j;
   });
 }
 
@@ -304,18 +304,22 @@ function applyRoster(j){
   state.roster=j.roster;state.byNo={};
   j.roster.forEach(function(p){state.byNo[p.no]=p});
   var s={};j.scans.forEach(function(n){s[n]=1});
-  state.queue.forEach(function(q){if(q.action==='checkin')s[q.no]=1});
+  state.queue.forEach(function(q){if(q.action==='checkin')s[q.no]=1;if(q.action==='companions'&&state.byNo[q.no])state.byNo[q.no].compIn=q.n;});
   state.scans=s;
 }
 function refresh(){
-  return api({action:'roster'}).then(function(j){applyRoster(j);setOnline(true);renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});
+  return api({action:'roster'}).then(function(j){applyRoster(j);setOnline(true,state.queue.length?'已連線（'+state.queue.length+' 筆上傳中）':'');renderAll();}).catch(function(e){setOnline(false,'離線：'+e.message);});
 }
 function saveQueue(){LS.set('queue',JSON.stringify(state.queue));$('#queueInfo').textContent=state.queue.length+' 筆';}
 function flush(){
   if(!state.queue.length||state.flushing) return;
   state.flushing=true;
-  var q=state.queue[0];
-  api({action:q.action,no:q.no,n:q.n}).then(function(){state.queue.shift();saveQueue();state.flushing=false;flush();}).catch(function(){state.flushing=false;});
+  var q=state.queue[0],done=function(){var i=state.queue.indexOf(q);if(i>=0)state.queue.splice(i,1);saveQueue();state.flushing=false;flush();};
+  /* 家屬人數只送最新的一筆：同一人後面還有更新的人數，就跳過舊的 */
+  if(q.action==='companions'&&state.queue.some(function(x,i){return i>0&&x.action==='companions'&&x.no===q.no})){done();return;}
+  api({action:q.action,no:q.no,n:q.n}).then(done).catch(function(e){q.tries=(q.tries||0)+1;
+    /* 伺服器明確拒絕（不是斷線或忙碌）重試 3 次仍失敗就略過，避免卡住後面的紀錄 */
+    if(e&&e.perm&&q.tries>=3){done();return;}saveQueue();state.flushing=false;});
 }
 
 /* ---------- 報到 ---------- */
@@ -513,7 +517,7 @@ function openSheet(no){
   $('#doCk').onclick=function(){
     if(state.scans[no])return;if(FX[no]){delete FX[no];saveFX();}
     try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
-    if(!VM){p.compIn=pn;if(pn)pendCmp[no]=pn;}
+    if(!VM){var prev=p.compIn||0;p.compIn=pn;if(pn||prev)pendCmp[no]=pn;}
     showResult('ok',personHtml(p,W.ok+'<small style="font-weight:400;color:var(--mut)">（傳送中…）</small>'));bindStep(p);
     checkin(String(no));
   };
