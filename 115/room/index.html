@@ -73,7 +73,7 @@ ul.rec .t{color:var(--mut2);font-size:14px;min-width:56px}
 .bar .fi{height:100%;background:var(--ok)}
 .bar .n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
 h2{font-size:18px;margin:4px 0 8px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.grid.wide{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 .g{border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;border:1px solid var(--line);background:var(--card)}
 .g b{display:block;font-size:17px}
 .g{font:inherit;font-size:13px;color:inherit;cursor:pointer;min-height:44px}
@@ -198,7 +198,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 :root[data-theme=dark] .pr .go,:root[data-theme=dark] .lhint b{color:var(--navy)}
 </style></head>
 <body>
-<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.6</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.7</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -227,6 +227,8 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <div class="sec">各考場考生報到（即時） <small>點考場看誰還沒到</small></div>
   <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div class="hint">點考場展開名單，再點一次收起；一次只展開一個</div><div id="byRoom"></div></div>
   <div class="card"><h2>各組（<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>全到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>部分到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>未到）</h2><div class="hint">點組別展開名單，再點一次收起；一次只展開一個</div><div class="grid" id="byGroup"></div></div>
+  <div class="card"><h2>各學齡（學齡前・國小・國中・高中）</h2><div class="hint">點學齡展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byStage"></div></div>
+  <div class="card"><h2>各區</h2><div class="hint">點區展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byArea"></div></div>
 </section>
 <section id="p-miss" class="hide">
   <div class="card">
@@ -336,7 +338,7 @@ function renderRooms(){
     out+='<div class="fl"><div class="lv">'+esc(f[0])+'</div><div class="cells">'+cells+panel+'</div></div>';});
   $('#byRoom').innerHTML=out;
 }
-$('#byRoom').addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k'),was=!!openK[k];openK={};if(!was)openK[k]=true;openG=null;renderDash();});
+$('#byRoom').addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-k'),was=!!openK[k];openK={};if(!was)openK[k]=true;openG=null;openD=null;renderDash();});
 
 
 function fixStaffRoster(rows){
@@ -460,8 +462,25 @@ function renderDash(){
   var gp=groupBy(function(p){return p.group}),keys=Object.keys(gp).sort(function(x,y){var nx=parseInt(x,10),ny=parseInt(y,10);if(isNaN(nx)&&isNaN(ny))return x<y?-1:1;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return nx-ny});
   $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到');var o=openG===k;return '<button type="button" class="g '+c+(o?' open':'')+'" data-g="'+esc(k)+'" aria-expanded="'+o+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span><span class="tap"><span class="cv">'+ICN.chev+'</span>'+(o?'收起':'點開')+'</span></button>';}).join('');
   placeGroupPanel();
+  renderDims();
 }
-var openG=null;
+var openG=null,openD=null;/* openD = 'stage:國小' 或 'area:天如' */
+var STG4=['學齡前','國小','國中','高中'];
+function stg4(p){var t=String(p.ident||'');for(var i=0;i<STG4.length;i++)if(t.indexOf(STG4[i])===0)return STG4[i];return t||'其他'}
+var DIMS=[{id:'stage',el:'#byStage',key:stg4,mode:'s',order:function(ks){return ks.sort(function(a,b){var x=STG4.indexOf(a),y=STG4.indexOf(b);return (x<0?99:x)-(y<0?99:y)})}},
+ {id:'area',el:'#byArea',key:function(p){return p.area||'其他'},mode:'a',order:function(ks){return ks.sort(function(a,b){var x=AREAS.indexOf(a),y=AREAS.indexOf(b);return (x<0?99:x)-(y<0?99:y)||String(a).localeCompare(String(b),'zh-Hant')})}}];
+function renderDims(){DIMS.forEach(function(D){var box=$(D.el);if(!box)return;var gp={};state.roster.forEach(function(p){var k=D.key(p);(gp[k]=gp[k]||{a:0,t:0,ps:[]});gp[k].t++;gp[k].ps.push(p);if(state.scans[p.no])gp[k].a++;});
+  var keys=D.order(Object.keys(gp));
+  box.innerHTML=keys.map(function(k){var x=gp[k],full=x.t&&x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到'),o=openD===D.id+':'+k;return '<button type="button" class="g '+c+(o?' open':'')+'" data-d="'+esc(D.id+':'+k)+'" aria-expanded="'+o+'"><span>'+esc(k)+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span><span class="tap"><span class="cv">'+ICN.chev+'</span>'+(o?'收起':'點開')+'</span></button>';}).join('');
+  if(!openD||openD.indexOf(D.id+':')!==0||document.body.classList.contains('big'))return;
+  var k=openD.slice(D.id.length+1),x=gp[k];if(!x)return;
+  var cells=[].slice.call(box.querySelectorAll('.g')),idx=keys.indexOf(k);
+  var ps=x.ps.slice().sort(function(p,q){var ap=state.scans[p.no]?1:0,aq=state.scans[q.no]?1:0;return ap-aq||p.no-q.no});
+  var d=document.createElement('div');d.className='rp gp';
+  d.innerHTML='<div class="mem" style="padding-left:12px;border-top:0"><b>'+esc(k)+'</b><span class="hint" style="margin-left:auto">未到 '+(x.t-x.a)+' 人／共 '+x.t+' 人</span></div>'+ps.map(function(p){return memHtml(p,D.mode)}).join('');
+  var n=(getComputedStyle(box).gridTemplateColumns.split(' ').length)||1,at=Math.min(cells.length-1,Math.floor(idx/n)*n+n-1);
+  cells[at].insertAdjacentElement('afterend',d);});}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-d');openD=(openD===k?null:k);if(openD){openK={};openG=null;}renderDash();});
 function placeGroupPanel(){
   var g=$('#byGroup'),old=g.querySelector('.rp');if(old)old.remove();
   if(openG==null||document.body.classList.contains('big'))return;
@@ -473,7 +492,7 @@ function placeGroupPanel(){
   var n=(getComputedStyle(g).gridTemplateColumns.split(' ').length)||1,at=Math.min(cells.length-1,Math.floor(idx/n)*n+n-1);
   cells[at].insertAdjacentElement('afterend',d);
 }
-$('#byGroup').addEventListener('click',function(e){var b=e.target.closest('.g');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-g');openG=(openG===k?null:k);if(openG)openK={};renderDash();});
+$('#byGroup').addEventListener('click',function(e){var b=e.target.closest('.g');if(!b||document.body.classList.contains('big'))return;var k=b.getAttribute('data-g');openG=(openG===k?null:k);if(openG){openK={};openD=null;}renderDash();});
 function renderMiss(){
   var q=($('#q').value||'').trim();
   var list=state.roster.filter(function(p){return !state.scans[p.no]}).filter(function(p){if(!q)return true;return [p.name,p.area,p.group,p.room,two(p.no)].join(' ').indexOf(q)>=0;});
