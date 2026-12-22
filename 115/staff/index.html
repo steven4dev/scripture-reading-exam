@@ -136,10 +136,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 #batchBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:#1f3864;color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}#batchBar.done{background:#1e8e3e}#batchBar small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:2px}
+.sh-act .btn:disabled{opacity:.4}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.3</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.4</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -409,17 +410,17 @@ document.addEventListener('click',function(e){var b=e.target.closest('.pr');if(b
 var curId=null;
 function sheetHtml(p,state,extra){
   var d=st.ins[p.id];
-  var head=state==='ask'?'<div class="st" style="color:var(--mut)">'+W.ask+'</div>':state==='ok'?'<div class="st" style="color:var(--ok)">'+CHK+' '+W.ok+'</div>':'<div class="st" style="color:'+(state==='dup'?'var(--warn)':'var(--ok)')+'">'+(state==='dup'?'⚠ '+W.dup:CHK+' '+W.was)+(d?'<small style="font-weight:400;color:var(--mut)">　'+fmtT(d)+'</small>':'')+'</div>';
+  var head=state==='pend'?'<div class="st" style="color:var(--warn)">⏳ '+W.v+'中…</div><div class="nt" style="color:var(--warn);font-weight:700">請勿關閉畫面，等系統回覆</div>':state==='off'?'<div class="st" style="color:var(--warn)">已記錄・待上傳</div><div class="nt" style="color:var(--warn);font-weight:700">網路不穩，連線後自動上傳，請勿關閉這個網頁</div>':state==='ask'?'<div class="st" style="color:var(--mut)">'+W.ask+'</div>':state==='ok'?'<div class="st" style="color:var(--ok)">'+CHK+' '+W.ok+'</div>':'<div class="st" style="color:'+(state==='dup'?'var(--warn)':'var(--ok)')+'">'+(state==='dup'?'⚠ '+W.dup:CHK+' '+W.was)+(d?'<small style="font-weight:400;color:var(--mut)">　'+fmtT(d)+'</small>':'')+'</div>';
   var notes=p.as.map(function(r){return r.note}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i});
   return head+'<div class="nm">'+esc(p.name)+'</div><ul class="as">'+p.as.map(function(r){return '<li><b>'+esc(r.cat==='工作人員'?(r.unit?r.unit+'　':'')+r.group:r.unit+'　'+r.cat)+'</b>'+(r.role?'　'+esc(r.role):'')+(r.cat!=='工作人員'&&r.group&&r.group!==r.cat?'<span class="hint">　'+esc(r.group)+'</span>':'')+'</li>'}).join('')+'</ul>'+
     (notes.length?'<div class="nt">'+notes.map(esc).join('<br>')+'</div>':'')+(extra||'')+
-    (state==='ask'?'<button class="btn confirm" id="doCk">'+(MODE==='confirm'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+W.doBtn+'</button>':'<div class="sh-act"><button class="btn red undo" id="undo">'+W.undo+'</button><button class="btn done" id="shDone">完成</button></div>');
+    (state==='ask'?'<button class="btn confirm" id="doCk">'+(MODE==='confirm'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+W.doBtn+'</button>':'<div class="sh-act"><button class="btn red undo" id="undo"'+(state==='pend'?' disabled':'')+'>'+W.undo+'</button><button class="btn done" id="shDone"'+(state==='pend'?' disabled':'')+'>完成</button></div>');
 }
 function openSheet(id,state){
   var p=st.people[id];if(!p)return;curId=id;
   state=state||(st.ins[id]?'done':'ask');
-  var r=$('#res');r.className=state==='ok'||state==='done'?'ok':state==='dup'?'dup':'';
-  r.innerHTML=sheetHtml(p,state,state==='ok'&&st.offline?'<div class="nt">離線中，已暫存，連線後自動上傳。</div>':'');
+  var r=$('#res');r.className=state==='ok'||state==='done'?'ok':state==='dup'||state==='pend'||state==='off'?'dup':'';
+  r.innerHTML=sheetHtml(p,state,'');
   var b=$('#doCk');if(b)b.onclick=function(){doCheckin(id)};
   var u=$('#undo');if(u)u.onclick=function(){doUndo(id)};var dn=$('#shDone');if(dn)dn.onclick=closeSheet;
   $('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');
@@ -445,9 +446,9 @@ function doCheckin(id){
   }).catch(function(e){
     if(/後端還沒更新/.test(e.message)){delete st.ins[id];alert(e.message);closeSheet();return;}
     st.queue.push(item);saveQueue();st.offline=true;beep(true);addRecent(p,'離線','q');
-    if(curId===id)openSheet(id,'ok');setOnline(false,'離線，已暫存 '+st.queue.length+' 筆');renderAll();
+    if(curId===id)openSheet(id,'off');setOnline(false,'離線，已暫存 '+st.queue.length+' 筆');renderAll();
   });
-  if(curId===id)openSheet(id,'ok');
+  if(curId===id)openSheet(id,'pend');
 }
 function doUndo(id){var p=st.people[id];if(!p||!confirm('確定撤銷 '+p.name+' 的'+W.v+'？'))return;
   delete st.ins[id];
