@@ -198,7 +198,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 :root[data-theme=dark] .pr .go,:root[data-theme=dark] .lhint b{color:var(--navy)}
 </style></head>
 <body>
-<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.7</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.8</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -227,7 +227,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <div class="sec">各考場考生報到（即時） <small>點考場看誰還沒到</small></div>
   <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div class="hint">點考場展開名單，再點一次收起；一次只展開一個</div><div id="byRoom"></div></div>
   <div class="card"><h2>各組（<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>全到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>部分到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>未到）</h2><div class="hint">點組別展開名單，再點一次收起；一次只展開一個</div><div class="grid" id="byGroup"></div></div>
-  <div class="card"><h2>各學齡（學齡前・國小・國中・高中）</h2><div class="hint">點學齡展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byStage"></div></div>
+  <div class="card"><h2>各學齡（學齡前・國小三組・國中・高中）</h2><div class="hint">點學齡展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byStage"></div></div>
   <div class="card"><h2>各區</h2><div class="hint">點區展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byArea"></div></div>
 </section>
 <section id="p-miss" class="hide">
@@ -465,8 +465,8 @@ function renderDash(){
   renderDims();
 }
 var openG=null,openD=null;/* openD = 'stage:國小' 或 'area:天如' */
-var STG4=['學齡前','國小','國中','高中'];
-function stg4(p){var t=String(p.ident||'');for(var i=0;i<STG4.length;i++)if(t.indexOf(STG4[i])===0)return STG4[i];return t||'其他'}
+var STG4=['學齡前','國小1-2年','國小3-4年','國小5-6年','國中','高中'];
+function stg4(p){var t=stg(p.ident);return t||'其他'}
 var DIMS=[{id:'stage',el:'#byStage',key:stg4,mode:'s',order:function(ks){return ks.sort(function(a,b){var x=STG4.indexOf(a),y=STG4.indexOf(b);return (x<0?99:x)-(y<0?99:y)})}},
  {id:'area',el:'#byArea',key:function(p){return p.area||'其他'},mode:'a',order:function(ks){return ks.sort(function(a,b){var x=AREAS.indexOf(a),y=AREAS.indexOf(b);return (x<0?99:x)-(y<0?99:y)||String(a).localeCompare(String(b),'zh-Hant')})}}];
 function renderDims(){DIMS.forEach(function(D){var box=$(D.el);if(!box)return;var gp={};state.roster.forEach(function(p){var k=D.key(p);(gp[k]=gp[k]||{a:0,t:0,ps:[]});gp[k].t++;gp[k].ps.push(p);if(state.scans[p.no])gp[k].a++;});
