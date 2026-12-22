@@ -190,7 +190,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
-  <button data-t="room" role="tab" aria-selected="false">考場統計</button>
+  <button data-t="room" role="tab" aria-selected="false">考場動態</button>
   <button data-t="miss" role="tab" aria-selected="false">未報到</button>
 </nav>
 <div id="lock" class="card" style="max-width:420px;margin:24px auto">
@@ -212,7 +212,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <div class="sec">現場動態</div><div class="card" style="margin-top:12px"><h2>最近報到（現場動態）</h2><ul class="rec" id="recent"></ul></div>
 </section>
 <section id="p-room" class="hide">
-<div class="sec">考場統計 <small>各考場、各組到齊進度</small></div>
+<div class="sec">各考場考生報到（即時） <small>各考場、各組到齊進度</small></div>
   <div class="card"><h2>各考場（上高樓層、左西右東）</h2><div class="hint">點考場展開名單，再點一次收起；一次只展開一個</div><div id="byRoom"></div></div>
   <div class="card"><h2>各組（<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>全到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>部分到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>未到）</h2><div class="hint">點組別展開名單，再點一次收起；一次只展開一個</div><div class="grid" id="byGroup"></div></div>
 </section>
