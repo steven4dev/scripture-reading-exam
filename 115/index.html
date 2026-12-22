@@ -213,7 +213,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.14</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.15</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -367,14 +367,21 @@ function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=h
 /* 12/22 Steven：卡片關掉後，頁面上只留一行結果，不留大卡片 */
 var lastSheetNo=null;
 function shrinkResult(){var r=$('#result'),p=lastSheetNo!=null&&state.byNo[lastSheetNo];lastSheetNo=null;if(!p){r.className='';r.innerHTML=RES0;return;}
-  var q=state.queue.some(function(x){return x.action==='checkin'&&x.no===p.no});if(state.scans[p.no]&&q){r.className='dup mini';r.innerHTML='<div class="st">'+two(p.no)+' '+esc(p.name)+' 已記錄・待上傳（請勿關閉這個網頁）</div>';}else if(state.scans[p.no]){r.className='ok mini';r.innerHTML='<div class="st">✓ '+two(p.no)+' '+esc(p.name)+' 已報到・'+esc(p.room)+'</div>';}else{r.className='';r.innerHTML=RES0;}}
+  var q=state.queue.some(function(x){return x.action==='checkin'&&x.no===p.no});if(state.scans[p.no]&&q){r.className='dup mini';r.innerHTML='<div class="st">'+two(p.no)+' '+esc(p.name)+' 已記錄・待上傳（請勿關閉這個網頁）</div>';}else if(state.scans[p.no]){r.className='ok mini';r.innerHTML='<div class="st">✓ '+two(p.no)+' '+esc(p.name)+' 已報到・'+esc(nextStop(p).short)+'</div>';}else{r.className='';r.innerHTML=RES0;}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(l){l=String(l);var c=l.charAt(0);if(c==='✓')return CHK.replace('width="16" height="16"','width="18" height="18" style="vertical-align:-3px"')+' '+l.slice(2);if(c==='⚠')return WARN+l.slice(2);return l;}
 function plateHtml(p){var c=gcol(p.ident);var tint=c[0]+'55';
   return '<div class="plate" style="--pc0:'+c[0]+'55;--pc1:'+c[0]+';--pc2:'+c[1]+';--pc3:'+c[2]+'"><div class="pt">115 年度基礎忠恕瑞周全真小狀元讀經會考</div><div class="pm"><div class="sc">'+two(p.no)+'</div><div class="nb"><b>'+esc(p.name)+'</b><span>'+esc(p.area)+'</span></div></div><div class="pb">第 '+esc(p.group)+' 組　'+esc(p.room)+'</div></div>';}
+/* 12/22 Steven：報到成功後依當天流程指引下一站（1/2 當天才依時間；其他日期顯示考場）。可用 ?ft=08:10 測試 */
+function nextStop(p){var d=new Date(),z=function(v){return ('0'+v).slice(-2)},today=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),hm=z(d.getHours())+':'+z(d.getMinutes()),ft=/[?&]ft=(\d\d:\d\d)/.exec(location.search),live=(typeof FLOW_DATE==='string'&&today===FLOW_DATE);if(ft){hm=ft[1];live=true;}
+  var rm=p.room||'';
+  if(!live||(hm>='09:00'&&hm<'10:10'))return {lead:'請前往',place:rm,note:'金榜題名　祝考試順利',short:rm};
+  if(hm<'08:20')return {lead:'請到',place:'一樓入座',note:'08:20 活動開始，考試在 '+rm,short:'請到一樓入座'};
+  if(hm<'09:00')return {lead:'請到',place:'一樓',note:'開幕典禮進行中，09:00 到 '+rm+' 考試',short:'請到一樓'};
+  return {lead:'',place:'請洽工作人員',note:'考試時段已過',short:'請洽工作人員'};}
 function personHtml(p,label){
   var ok=String(label).charAt(0)==='✓'&&!VM,pd=String(label).charAt(0)==='⏳',of=String(label).charAt(0)==='⏸';
-  return (pd?'<div class="goto pend"><span>⏳ 報到中…</span><em>請勿關閉畫面，等系統回覆</em></div>':of?'<div class="goto pend"><span>已記錄・待上傳</span><em>網路不穩，連線後自動上傳，請勿關閉這個網頁</em></div>':ok?'<div class="goto"><span>'+ico(label)+'　請前往</span><b>'+esc(p.room)+'</b><em>金榜題名　祝考試順利</em></div>':'<div class="st">'+ico(label)+'</div>')+
+  return (pd?'<div class="goto pend"><span>⏳ 報到中…</span><em>請勿關閉畫面，等系統回覆</em></div>':of?'<div class="goto pend"><span>已記錄・待上傳</span><em>網路不穩，連線後自動上傳，請勿關閉這個網頁</em></div>':ok?(function(){var n=nextStop(p);return '<div class="goto"><span>'+ico(label)+(n.lead?'　'+n.lead:'')+'</span><b>'+esc(n.place)+'</b><em>'+esc(n.note)+'</em></div>';})():'<div class="st">'+ico(label)+'</div>')+
   (VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
   '<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到人數 −／＋</small></span><span class="sc"><button id="cm" aria-label="減少一位"'+(pd?' disabled':'')+'>−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位"'+(pd?' disabled':'')+'>＋</button></span></div>'+
