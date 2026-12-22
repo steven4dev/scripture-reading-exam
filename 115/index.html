@@ -185,7 +185,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.6</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -196,7 +196,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
   <div class="card">
     <div id="scanBox">
       <input id="no" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="姓名 or 單位 or 流水號" aria-label="輸入姓名、單位或流水號">
-      <button class="btn" id="go">搜尋</button>
+      <button class="btn" id="go">查詢</button>
     </div>
     <div id="sres" class="hide"></div>
     <div style="margin-top:10px"><button class="btn sec" id="cam">開啟相機掃碼</button>
@@ -398,10 +398,11 @@ function renderSearch(v){var r=$('#sres'),L=searchRoster(v),MAX=30;
   r.innerHTML='<div class="sh">符合 '+L.length+' 位・未到 '+miss+' 位</div>'+L.slice(0,MAX).map(function(p){var d=!!state.scans[p.no];
     return '<button type="button" class="sr" data-no="'+p.no+'"><span class="no">'+two(p.no)+'</span><span class="nm">'+esc(p.name)+'<small>'+esc(p.area)+'・第'+esc(p.group)+'組・'+esc(p.room||'')+'</small></span><span class="st2 '+(d?'in">已到':'out">未到')+'</span></button>';}).join('')+(L.length>MAX?'<div class="hint" style="padding:8px 2px">還有 '+(L.length-MAX)+' 位，請再多輸入幾個字縮小範圍。</div>':'');
   r.classList.remove('hide');}
-function pickSearch(no){$('#no').value='';hideSearch();$('#go').textContent='搜尋';try{$('#no').blur()}catch(e){}openSheet(no);}
-function onNoInput(){var v=nz($('#no').value);$('#go').textContent=/^\d+$/.test(v)?'報到':'搜尋';if(!v||/^\d+$/.test(v)){hideSearch();return;}renderSearch(v);}
+function pickSearch(no){$('#no').value='';hideSearch();try{$('#no').blur()}catch(e){}openSheet(no);}
+function onNoInput(){var v=nz($('#no').value);if(!v||/^\d+$/.test(v)){hideSearch();return;}renderSearch(v);}
 function submitInput(){var v=nz($('#no').value);if(!v)return;
-  if(/^\d+$/.test(v)){$('#no').value='';hideSearch();$('#go').textContent='搜尋';checkin(v);$('#no').focus();return;}
+  /* 12/22 Steven：輸入號碼也先跳名牌核對，按「確認報到」才算（掃碼槍同） */
+  if(/^\d+$/.test(v)){var no=parseInt(v,10);if(!state.byNo[no]){showResult('bad','<div class="st" style="color:var(--bad)">✗ 查無此號：'+two(no)+'</div>');beep(false);return;}$('#no').value='';hideSearch();try{$('#no').blur()}catch(e){}openSheet(no);return;}
   var L=searchRoster(v);if(L.length===1){pickSearch(L[0].no);return;}renderSearch(v);}
 
 
@@ -413,7 +414,7 @@ function onCode(txt){
   var now=Date.now();
   var sh=document.getElementById('sheet');if(sh&&!sh.classList.contains('hide'))return;   /* 確認視窗開著時不再處理新掃描 */
   if(txt===lastCode&&now-lastAt<3000)return;lastCode=txt;lastAt=now;
-  /* 手機相機掃到：先跳出名牌讓人核對，按「確認報到」才算；掃碼槍／手動輸入仍直接報到 */
+  /* 手機相機掃到：先跳出名牌讓人核對，按「確認報到」才算；掃碼槍／手動輸入號碼也一樣先跳名牌 */
   var no=parseInt(String(txt).replace(/\D/g,''),10);
   if(!VM&&no&&state.byNo[no]&&!state.scans[no]){try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}beep(true);openSheet(no);return;}
   checkin(txt);
