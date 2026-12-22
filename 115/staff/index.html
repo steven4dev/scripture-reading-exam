@@ -129,7 +129,9 @@ ul.rec .t{color:var(--mut2);font-size:14px;min-width:88px}
 :root[data-theme=dark] #sheetBg{background:rgba(0,0,0,.6)}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
 .sh-top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:flex-end;padding:10px 0 6px}
-#shClose{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--soft);color:var(--navy);font-weight:700;font-size:15px}
+#shClose{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer}#shClose:active{background:var(--soft)}
+.sh-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.sh-act .undo{margin-top:0}
+button.btn.done{min-height:48px;font-size:16px!important;background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
@@ -137,7 +139,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261221.3</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.2</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -196,7 +198,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </main>
 
 <div id="sheetBg" class="hide"></div>
-<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="工作人員報到"><div class="sh-top"><button id="shClose">關閉</button></div><div id="res"></div></div>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="工作人員報到"><div class="sh-top"><button id="shClose" aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button></div><div id="res"></div></div>
 
 <script>
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
@@ -411,7 +413,7 @@ function sheetHtml(p,state,extra){
   var notes=p.as.map(function(r){return r.note}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i});
   return head+'<div class="nm">'+esc(p.name)+'</div><ul class="as">'+p.as.map(function(r){return '<li><b>'+esc(r.cat==='工作人員'?(r.unit?r.unit+'　':'')+r.group:r.unit+'　'+r.cat)+'</b>'+(r.role?'　'+esc(r.role):'')+(r.cat!=='工作人員'&&r.group&&r.group!==r.cat?'<span class="hint">　'+esc(r.group)+'</span>':'')+'</li>'}).join('')+'</ul>'+
     (notes.length?'<div class="nt">'+notes.map(esc).join('<br>')+'</div>':'')+(extra||'')+
-    (state==='ask'?'<button class="btn confirm" id="doCk">'+(MODE==='confirm'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+W.doBtn+'</button>':'<button class="btn red undo" id="undo">'+W.undo+'</button>');
+    (state==='ask'?'<button class="btn confirm" id="doCk">'+(MODE==='confirm'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+W.doBtn+'</button>':'<div class="sh-act"><button class="btn red undo" id="undo">'+W.undo+'</button><button class="btn done" id="shDone">完成</button></div>');
 }
 function openSheet(id,state){
   var p=st.people[id];if(!p)return;curId=id;
@@ -419,7 +421,7 @@ function openSheet(id,state){
   var r=$('#res');r.className=state==='ok'||state==='done'?'ok':state==='dup'?'dup':'';
   r.innerHTML=sheetHtml(p,state,state==='ok'&&st.offline?'<div class="nt">離線中，已暫存，連線後自動上傳。</div>':'');
   var b=$('#doCk');if(b)b.onclick=function(){doCheckin(id)};
-  var u=$('#undo');if(u)u.onclick=function(){doUndo(id)};
+  var u=$('#undo');if(u)u.onclick=function(){doUndo(id)};var dn=$('#shDone');if(dn)dn.onclick=closeSheet;
   $('#sheetBg').classList.remove('hide');$('#sheet').classList.remove('hide');
 }
 function closeSheet(){curId=null;$('#sheetBg').classList.add('hide');$('#sheet').classList.add('hide');if(!$('#p-scan').classList.contains('hide')){$('#q1').value='';renderSearch();$('#q1').focus();}}
