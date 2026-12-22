@@ -1,7 +1,7 @@
 # 考官群 LINE 貼文：考場即時動態
 
 - 連結：https://steven4dev.github.io/scripture-reading-exam/115/room/
-- 預覽圖：115/room/og.png（og:image ?v=1）
+- 預覽圖：115/room/og.png（og:image ?v=2，思源宋體標題，與考生報到、流程預覽圖同風格）
 - 免密碼，只看考場動態（含考生姓名），只發考官群。
 
 ```
