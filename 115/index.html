@@ -129,7 +129,9 @@ header h1{white-space:nowrap;font-size:15px}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
 .sh-top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px}
 .sh-grab{width:40px;height:5px;border-radius:3px;background:var(--line);display:block;margin-left:calc(50% - 20px);position:absolute;top:6px}
-#shClose{margin-left:auto;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--soft);color:var(--navy);font-weight:700;font-size:15px;margin-top:8px}
+#shClose{margin-left:auto;margin-top:8px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer}#shClose:active{background:var(--soft)}
+.sh-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.sh-act .undo{margin-top:0}
+button.btn.done{min-height:48px;font-size:16px!important;background:var(--blue);color:#fff}
 #sheet #result{margin-top:4px}
 .confirm{width:100%;margin-top:14px;min-height:60px;font-size:22px}
 
@@ -183,7 +185,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261221.3</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.2</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -238,7 +240,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </main>
 
 <div id="sheetBg" class="hide"></div>
-<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="報到"><div class="sh-top"><span class="sh-grab"></span><button id="shClose">關閉</button></div><div id="shBody"></div></div>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="報到"><div class="sh-top"><span class="sh-grab"></span><button id="shClose" aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button></div><div id="shBody"></div></div>
 <script>
 document.querySelectorAll('nav button').forEach(function(b){b.style.flexGrow=Math.max(2,(b.textContent||'').trim().length)});
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
@@ -319,6 +321,8 @@ function flush(){
 /* ---------- 報到 ---------- */
 function two(n){return ('000'+n).slice(-3)}
 function fmtT(d){return d.toLocaleTimeString('zh-TW',{hour12:false})}
+var RES0=document.getElementById('result')?document.getElementById('result').innerHTML:'';
+document.addEventListener('click',function(e){if(!e.target.closest('#shDone'))return;if(!$('#sheet').classList.contains('hide'))closeSheet();else{var r=$('#result');r.className='';r.innerHTML=RES0;}});
 function showResult(kind,html){var r=$('#result');r.className=kind;r.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(l){l=String(l);var c=l.charAt(0);if(c==='✓')return CHK.replace('width="16" height="16"','width="18" height="18" style="vertical-align:-3px"')+' '+l.slice(2);if(c==='⚠')return WARN+l.slice(2);return l;}
@@ -331,7 +335,7 @@ function personHtml(p,label){
   (VM?'<div class="nm"><span class="no">'+two(p.no)+'</span>'+esc(p.name)+'</div>'+
   '<div class="meta"><div>區域：<b>'+esc(p.area)+'</b>　組別：<b>'+esc(p.group)+'</b></div><div>考場：<b>'+esc(p.room)+'</b></div><div>對象：<b>'+esc(p.ident)+'</b></div></div>':plateHtml(p)+'<div class="meta" style="text-align:center"><div>對象：<b>'+esc(p.ident)+'</b></div></div>')+
   '<div class="step"><span class="sl">陪考家屬<small>報名 '+p.comp+' 位・請按實到人數 −／＋</small></span><span class="sc"><button id="cm" aria-label="減少一位">−</button><b id="cn">'+(p.compIn||0)+'</b><button id="cp" aria-label="增加一位">＋</button></span></div>'+
-  '<button class="btn red undo" id="undo">'+W.undo+'</button>';
+  '<div class="sh-act"><button class="btn red undo" id="undo">'+W.undo+'</button><button class="btn done" id="shDone">完成</button></div>';
 }
 function bindStep(p){
   var set=function(n){n=Math.max(0,Math.min(20,n));p.compIn=n;$('#cn').textContent=n;state.queue.push({action:'companions',no:p.no,n:n});saveQueue();flush();renderAll();};
