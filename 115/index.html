@@ -212,7 +212,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.11</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.12</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -332,6 +332,9 @@ function applyRoster(j){
   j.roster.forEach(function(p){state.byNo[p.no]=p});
   var s={};j.scans.forEach(function(n){s[n]=1});
   state.queue.forEach(function(q){if(q.action==='checkin')s[q.no]=1;if(q.action==='companions'&&state.byNo[q.no])state.byNo[q.no].compIn=q.n;});
+  /* 報到中（還沒收到回覆）的人與剛設定的家屬人數，不被名單更新蓋掉 */
+  Object.keys(state.fly||{}).forEach(function(n){s[n]=1});
+  if(typeof pendCmp==='object')Object.keys(pendCmp).forEach(function(n){if(state.byNo[n])state.byNo[n].compIn=pendCmp[n];});
   state.scans=s;
 }
 function refresh(){
@@ -404,14 +407,14 @@ function checkin(raw){
   }
   /* 樂觀更新 */
   if(p) state.scans[no]=1;
-  var item={action:'checkin',no:no};
-  api(item).then(function(j){
+  var item={action:'checkin',no:no};state.fly=state.fly||{};state.fly[no]=1;
+  api(item).then(function(j){delete state.fly[no];
     if(j.status==='unknown'){showResult('bad','<div class="st" style="color:var(--bad)">✗ 查無此號：'+two(no)+'</div>');beep(false);addRecent({no:no,name:'（查無此號）'},'查無','bad');return;}
-    var pp=j.person||p;state.byNo[pp.no]=state.byNo[pp.no]||pp;pp=state.byNo[pp.no];state.scans[pp.no]=1;
+    var pp=j.person||p;state.byNo[pp.no]=state.byNo[pp.no]||pp;pp=state.byNo[pp.no];state.scans[pp.no]=1;if(pendCmp[pp.no]!=null)pp.compIn=pendCmp[pp.no];
     if(j.status==='dup'){showResult('dup',personHtml(pp,'⚠ 已報到過（重複掃碼）'));addRecent(pp,'重複','dup');beep(false);}
     else{showResult('ok',personHtml(pp,W.ok));addRecent(pp,'成功');beep(true);}
     bindStep(pp);applyPend(pp.no);setOnline(true);renderAll();
-  }).catch(function(){
+  }).catch(function(){delete state.fly[no];
     if(!p){showResult('bad','<div class="st" style="color:var(--bad)">離線且尚未載入名單，請連線後再試</div>');return;}
     state.queue.push(item);saveQueue();
     showResult('dup',personHtml(p,'⏸'));bindStep(p);applyPend(p.no);addRecent(p,'離線','q');beep(true);setOnline(false,'離線，已暫存 '+state.queue.length+' 筆');renderAll();
