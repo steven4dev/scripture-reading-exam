@@ -185,9 +185,10 @@ button{-webkit-user-select:none;user-select:none}
 body:not(.adm) #gear{display:none!important}
 body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #save,body:not(.adm) #clear,body:not(.adm) #p-cfg .hint,body:not(.adm) #p-cfg h2{display:none!important}
 :root[data-theme=dark] .pr .go,:root[data-theme=dark] .lhint b{color:var(--navy)}
+.linebtn{width:100%;min-height:48px;margin:8px 0 4px;border:0;background:#037a35;color:#fff;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.9</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.10</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -207,7 +208,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 <main>
   <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="hint" id="upd">每 5 秒自動更新</span></div>
 <section id="p-dash">
-  <div class="sec">總覽 <small>考生、家屬、工作人員全部一起統計</small></div><div class="tiles" id="tiles"></div><div class="sec">工作人員 <small>報到進度與未到名單</small></div><div class="card" id="staffCard"><h2>工作人員報到進度</h2><div class="hint">先看未到人數，再點組別找人</div><div class="chips" id="staffCats" style="flex-wrap:wrap;margin-top:10px"></div><h2 style="margin-top:12px">依組別（點開看成員）</h2><div id="staffByGroup"></div><div class="hint" id="staffHint"></div></div>
+  <div class="sec">總覽 <small>考生、家屬、工作人員全部一起統計</small></div><div class="tiles" id="tiles"></div><button type="button" id="lineBtn" class="linebtn">回報報到情形到 LINE</button><div class="sec">工作人員 <small>報到進度與未到名單</small></div><div class="card" id="staffCard"><h2>工作人員報到進度</h2><div class="hint">先看未到人數，再點組別找人</div><div class="chips" id="staffCats" style="flex-wrap:wrap;margin-top:10px"></div><h2 style="margin-top:12px">依組別（點開看成員）</h2><div id="staffByGroup"></div><div class="hint" id="staffHint"></div></div>
 <div class="sec">考生、家屬 <small>報到進度</small></div>
   <div class="card" id="candCard"><h2>考生、家屬報到進度</h2><div class="hint">點開看還沒到的人</div><div id="candBars"></div><h2 style="margin-top:14px">考生依區（點開看成員）</h2><div id="candByArea"></div><h2 style="margin-top:14px">考生依年級（點開看成員）</h2><div id="candByStage"></div></div>
 <div class="sec">現場動態</div><div class="card" style="margin-top:12px"><h2>最近報到（現場動態）</h2><ul class="rec" id="recent"></ul></div>
@@ -442,6 +443,24 @@ function renderSummary(){
    tile('考生',ca+' / '+ct,pct(ca,ct)+'%',ct&&ca===ct)+
    tile('家屬',compI+' / '+compT,pct(compI,compT)+'%',compT&&compI===compT);
 }
+/* 12/23 Steven：儀表板 LINE 回報按鈕，當天把報到情形回報到 LINE 群組 */
+function lineReport(){var d=new Date(),z=function(v){return ('0'+v).slice(-2)},L=[];
+  var ct=state.roster.length,ca=0,compT=0,compI=0;state.roster.forEach(function(p){if(state.scans[p.no])ca++;compT+=p.comp||0;compI+=p.compIn||0;});
+  var SEP='————————————';L.push('小狀元讀經會考 報到情形 '+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()));L.push(SEP);
+  L.push('考生：'+ca+' / '+ct+'（'+pct(ca,ct)+'%）');
+  L.push('家屬：'+compI+' / '+compT);
+  var sa=0,st=0;
+  if(state.staffLoaded){var sp=staffPeople(),cats={},order=[];sp.forEach(function(p){var c=p.main.cat||'其他';if(!cats[c]){cats[c]={a:0,t:0};order.push(c);}cats[c].t++;st++;if(state.staffIns[p.id]){cats[c].a++;sa++;}});
+    L.push('工作人員・考官：'+sa+' / '+st+'（'+pct(sa,st)+'%）');order.forEach(function(c){L.push('・'+c+' '+cats[c].a+' / '+cats[c].t);});}
+  else L.push('工作人員・考官：資料載入中，稍後再按一次');
+  var tot=ct+compT+st,done=ca+compI+sa;L.push('合計：'+done+' / '+tot+'（'+pct(done,tot)+'%）');L.push(SEP);
+  var rooms={},ro=[];state.roster.forEach(function(p){var r=p.room||'未排考場';if(!rooms[r]){rooms[r]={a:0,t:0};ro.push(r);}rooms[r].t++;if(state.scans[p.no])rooms[r].a++;});
+  var RO=[];ROOMS.forEach(function(f){f[1].forEach(function(r){RO.push(r)})});var ri=function(r){var i=RO.indexOf(r);return i<0?999:i};
+  var miss=ro.filter(function(r){return rooms[r].a<rooms[r].t}).sort(function(x,y){return ri(x)-ri(y)});
+  if(!ct){}else if(!miss.length)L.push('各考場考生都到齊了 ✅');else{L.push('尚未到齊的考場：');miss.forEach(function(r){L.push('・'+r+' 未到 '+(rooms[r].t-rooms[r].a)+' 位（'+rooms[r].a+' / '+rooms[r].t+'）');});}
+  if(L[L.length-1]===SEP)L.pop();return L.join('\n');}
+function openLine(){var t=lineReport(),u='https://line.me/R/share?text='+encodeURIComponent(t);if(navigator.share){navigator.share({text:t}).catch(function(){});}else location.href=u;}
+document.addEventListener('click',function(e){if(e.target.closest('#lineBtn'))openLine();});
 function renderDash(){
   var t=state.roster.length,a=0,compT=0,compI=0;
   state.roster.forEach(function(p){if(state.scans[p.no])a++;compT+=p.comp;compI+=p.compIn||0;});

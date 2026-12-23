@@ -141,7 +141,7 @@ body:not(.adm) #gear,body:not(.adm) .admOnly{display:none!important}
 </style>
 </head>
 <body>
-<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.5</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1 id="hTitle">工作人員・考官報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261222.6</span><button class="hb" id="theme" aria-label="切換亮色／暗色"></button><button class="hb" id="gear" aria-label="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.73l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on" id="tabScan">報到</button>
   <button data-t="list">名冊</button>
@@ -577,12 +577,12 @@ function renderMiss(){
   $('#missN').textContent=m.n?W.miss+' '+m.n+' 人（分區列出，可直接截圖）':'全部都'+W.was+'了 👏';
   var h='';
   if(m.n){
-    h+='<button type="button" class="mshAll" style="width:100%;min-height:48px;margin:6px 0 8px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:16px;font-weight:700">全部一次回報到 LINE（共 '+m.n+' 人）</button>';
+    h+='<button type="button" class="mshAll" style="width:100%;min-height:48px;margin:6px 0 8px;border:0;background:#037a35;color:#fff;border-radius:10px;font-size:16px;font-weight:700">全部一次回報到 LINE（共 '+m.n+' 人）</button>';
   }
   $('#missShare').innerHTML=h;
   $('#missList').innerHTML=m.bl.map(function(b,i){
     return '<div style="'+(i?'margin-top:14px;padding-top:12px;border-top:2px solid var(--line)':'margin-top:10px')+'"><div style="font-weight:700;margin-bottom:4px">'+esc(b.u)+' <span style="color:var(--warn)">'+W.miss+' '+b.n+' 人</span></div>'+
-      b.rows.map(function(r){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+(r.unn?'<span class="unn">⚠ '+esc(r.label)+'</span>':esc(r.name))+'<small style="color:var(--mut);margin-left:8px">'+esc(r.tag)+'</small></div>'}).join('')+'<button type="button" class="mshA" data-i="'+i+'" style="width:100%;min-height:44px;margin-top:8px;border:0;background:#06c755;color:#fff;border-radius:10px;font-size:15px;font-weight:700">回報「'+esc(b.u)+'」到 LINE（'+b.n+' 人）</button></div>';}).join('');
+      b.rows.map(function(r){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+(r.unn?'<span class="unn">⚠ '+esc(r.label)+'</span>':esc(r.name))+'<small style="color:var(--mut);margin-left:8px">'+esc(r.tag)+'</small></div>'}).join('')+'<button type="button" class="mshA" data-i="'+i+'" style="width:100%;min-height:44px;margin-top:8px;border:0;background:#037a35;color:#fff;border-radius:10px;font-size:15px;font-weight:700">回報「'+esc(b.u)+'」到 LINE（'+b.n+' 人）</button></div>';}).join('');
 }
 $('#missCard').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
