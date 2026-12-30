@@ -189,7 +189,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 .lnbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:var(--lineg);color:#fff;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer;box-sizing:border-box}.lnbtn.sm{min-height:44px;font-size:15px}.lnbtn:active{filter:brightness(.9)}
 </style></head>
 <body>
-<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261230.1</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>即時統計（管理）</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v261230.2</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -429,7 +429,6 @@ function renderSummary(){
      tile('便當人數','—','載入後計算（高四不計）',false)+
      tile('已到','—','考生 '+ca+'＋家屬 '+compI+'＋工作人員？',false)+
      tile('未到','—','考生 '+(ct-ca)+'＋家屬 '+(compT-compI)+'＋工作人員？',false)+
-     tile('完成率','—','考生 '+pct(ca,ct)+'%・家屬 '+pct(compI,compT)+'%・工作人員？',false)+
      tile('工作人員','—','載入中…',false)+
      tile('領獎','—','載入中…',false)+
      tile('考生',ca+' / '+ct,pct(ca,ct)+'%',ct&&ca===ct)+
@@ -442,7 +441,6 @@ function renderSummary(){
    tile('便當人數',bento,'總人數 '+total+'－不計 '+noBento+'（高四）',false)+
    tile('已到',done,'考生 '+ca+'＋家屬 '+compI+'＋工作人員 '+sa+'＋領獎 '+wa,total&&done===total&&!state.staffStale)+
    tile('未到',left,'考生 '+(ct-ca)+'＋家屬 '+(compT-compI)+'＋工作人員 '+(st-sa)+'＋領獎 '+(wt-wa),false)+
-   tile('完成率',pct(done,total)+'%','考生 '+pct(ca,ct)+'%・家屬 '+pct(compI,compT)+'%・工作人員 '+pct(sa,st)+'%・領獎 '+pct(wa,wt)+'%',total&&done===total&&!state.staffStale)+
    tile('工作人員',sa+' / '+st,pct(sa,st)+'%',st&&sa===st&&!state.staffStale)+
    tile('領獎',wa+' / '+wt,pct(wa,wt)+'%',wt&&wa===wt&&!state.staffStale)+
    tile('考生',ca+' / '+ct,pct(ca,ct)+'%',ct&&ca===ct)+
