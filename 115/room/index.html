@@ -201,7 +201,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 .lnbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:var(--lineg);color:#fff;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer;box-sizing:border-box}.lnbtn.sm{min-height:44px;font-size:15px}.lnbtn:active{filter:brightness(.9)}
 </style></head>
 <body>
-<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270101.3</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270101.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -327,11 +327,11 @@ function memHtml(p,mode){var a=!!state.scans[p.no],ci=p.compIn||0,G=isNaN(parseI
 function hd(k,open,cls,label,x){var f=x.a===x.t,sy=cls==='g2'?'<span class="sy '+(f?'full':(x.a?'part':''))+'">'+(f?'全到':(x.a?'部分':'未到'))+'</span>':'';
   return '<button class="hd '+cls+(open?' open':'')+'" data-k="'+esc(k)+'" aria-expanded="'+(open?'true':'false')+'"><span class="cv">'+ICN.chev+'</span><span>'+label+'</span>'+(cls==='g2'?sy:'<div class="tr"><div class="fi" style="width:'+pct(x.a,x.t)+'%"></div></div>')+'<span class="n"><b>'+x.a+'</b> / '+x.t+'</span></button>';}
 
-/* 1/1 Steven：1/2 院慶用二樓懷恩堂，第 17–21 組改到 B1東三廂（試算表不改，網頁轉換；p.room0＝原考場）。B1 依平面圖由左到右：東三、東二、東一 */
-var MOVE={from:'二樓懷恩堂',to:'B1東三廂',g0:17,g1:21};
+/* 1/1 Steven：1/2 院慶用二樓懷恩堂，第 17–21 組改到 B1講堂（地下一樓最左邊那間）（試算表不改，網頁轉換；p.room0＝原考場）。B1 依平面圖由左到右：講堂、東二、東一 */
+var MOVE={from:'二樓懷恩堂',to:'B1講堂',g0:17,g1:21};
 function fixRoom(p){if(p&&!p.room0&&String(p.room||'').indexOf('懷恩堂')>=0&&+p.group>=MOVE.g0&&+p.group<=MOVE.g1){p.room0=p.room;p.room=MOVE.to;}return p;}
 function roomTxt(p){return p.room0?'<b class="mvt">'+esc(p.room)+'（異動）</b>':esc(p.room||'');}
-var ROOMS=[['三樓',['三樓西廂','三樓東廂']],['二樓',['二樓會議室']],['一樓',['一樓西一廂','一樓東三廂']],['B1',['B1東三廂','B1東二廂','B1東一廂']]];
+var ROOMS=[['三樓',['三樓西廂','三樓東廂']],['二樓',['二樓會議室']],['一樓',['一樓西一廂','一樓東三廂']],['B1',['B1講堂','B1東二廂','B1東一廂']]];
 function renderRooms(){
   var known={};ROOMS.forEach(function(f){f[1].forEach(function(r){known[r]=1})});
   var other=[];state.roster.forEach(function(p){if(p.room&&!known[p.room]&&other.indexOf(p.room)<0)other.push(p.room)});

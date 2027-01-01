@@ -214,10 +214,11 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 :root[data-theme=dark] .pr .go,:root[data-theme=dark] .lhint b{color:var(--navy)}
 /* LINE 按鈕：四頁共用同一個綠與樣式（LINE 官方綠 #06C755） */
 .lnbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:var(--lineg);color:#fff;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer;box-sizing:border-box}.lnbtn.sm{min-height:44px;font-size:15px}.lnbtn:active{filter:brightness(.9)}
+#mvMap{position:fixed;left:0;right:0;top:0;z-index:22;display:flex;align-items:center;justify-content:center;padding:10px 12px;box-sizing:border-box;pointer-events:none;max-width:640px;margin:0 auto}#mvMap.hide{display:none}#mvMap img{max-width:100%;max-height:100%;border-radius:12px;border:3px solid #c62828;background:#fff;box-sizing:border-box;pointer-events:auto}
 </style>
 </head>
 <body>
-<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270101.2</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>小狀元讀經會考 報到</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270101.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <nav id="tabs" role="tablist">
   <button data-t="scan" class="on">報到</button>
   <button data-t="miss">考生名冊</button>
@@ -332,8 +333,8 @@ function setOnline(on,txt){
   document.querySelector('#sync .dot').className='dot '+(on?'ok':'off');
   $('#syncTxt').textContent=txt||(on?'已連線':'離線');
 }
-/* 1/1 Steven：1/2 院慶用二樓懷恩堂，第 17–21 組改到 B1東三廂（試算表不改，網頁轉換；p.room0＝原考場） */
-var MOVE={from:'二樓懷恩堂',to:'B1東三廂',g0:17,g1:21};
+/* 1/1 Steven：1/2 院慶用二樓懷恩堂，第 17–21 組改到 B1講堂（地下一樓最左邊那間）（試算表不改，網頁轉換；p.room0＝原考場） */
+var MOVE={from:'二樓懷恩堂',to:'B1講堂',g0:17,g1:21};
 function fixRoom(p){if(p&&!p.room0&&String(p.room||'').indexOf('懷恩堂')>=0&&+p.group>=MOVE.g0&&+p.group<=MOVE.g1){p.room0=p.room;p.room=MOVE.to;}return p;}
 function roomTxt(p){return p.room0?'<b class="mvt">'+esc(p.room)+'（異動）</b>':esc(p.room||'');}
 function applyRoster(j){
@@ -692,5 +693,13 @@ setInterval(flush,4000);
 window.addEventListener('online',function(){flush();refresh();});
 })();
 </script>
-</body>
+<div id="mvMap" class="hide"><img alt="B1講堂位置圖"></div>
+<script>/* 1/1 Steven：考場異動的考生，名牌上方空白處顯示 B1講堂位置圖（照打樣）；圖先預載，載不到就不顯示 */
+(function(){var sh=document.getElementById('sheet'),m=document.getElementById('mvMap'),im=m.querySelector('img'),ok=false,src='map-b1-hall.jpg?v=270101.4';
+var pre=new Image();pre.onload=function(){ok=true;im.src=src;f();};pre.onerror=function(){ok=false;f();};pre.src=src;
+function f(){var on=ok&&!sh.classList.contains('hide')&&!!sh.querySelector('.pb.mv');if(on){var h=Math.floor(sh.getBoundingClientRect().top);if(h<60)on=false;else m.style.height=h+'px';}m.classList.toggle('hide',!on);}
+var tq=[];function later(){tq.forEach(clearTimeout);f();tq=[setTimeout(f,60),setTimeout(f,300),setTimeout(f,800)];}
+new MutationObserver(later).observe(sh,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+addEventListener('resize',later);if(window.visualViewport)visualViewport.addEventListener('resize',later);})();
+</script></body>
 </html>
