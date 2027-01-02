@@ -139,6 +139,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .fl .lv{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--hdr);border-radius:8px;font-size:13px}
 .fl .cells{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fl .cells.c3{grid-template-columns:1fr 1fr 1fr}.fl .cells .rp{grid-column:1/-1}
 .mvt{color:var(--bad);font-weight:700}
+#absList .ar{margin-top:12px;padding:6px 8px;border-radius:8px;background:var(--soft);font-weight:700;font-size:16px;display:flex;justify-content:space-between}#absList .ab{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-bottom:1px solid var(--line);font-size:17px}#absList .ab .n{color:var(--mut);font-size:15px;min-width:34px}#absList .ab .x{margin-left:auto;color:var(--mut);font-size:14px;text-align:right}#absList .ok{padding:12px 8px;font-size:18px;font-weight:700;color:var(--ok)}
 .cell{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);font-family:inherit;cursor:pointer;min-height:0;color:var(--txt)}
 .cell.open{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,85,151,.2)}
 .cell .rn{font-size:14px;font-weight:700;line-height:1.2}.cell .rc{font-size:17px;font-weight:800;color:var(--navy);margin-top:0;line-height:1.2}.cell .rc small{font-size:12px;font-weight:400;color:var(--mut)}
@@ -201,7 +202,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
 .lnbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:var(--lineg);color:#fff;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer;box-sizing:border-box}.lnbtn.sm{min-height:44px;font-size:15px}.lnbtn:active{filter:brightness(.9)}
 </style></head>
 <body>
-<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270101.4</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<header><h1>考場即時動態</h1><span id="sync"><span class="dot"></span><span id="syncTxt">未連線</span></span><span class="ver">v270102.1</span><button id="theme" aria-label="切換亮色／暗色" title="切換亮色／暗色"></button><button id="gear" aria-label="連線設定" title="連線設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="modeBar" class="mode hide">示範模式：以下為假資料</div>
 <nav id="tabs" role="tablist">
   <button data-t="dash" class="on" role="tab" aria-selected="true">儀表板</button>
@@ -233,6 +234,7 @@ body:not(.adm) #p-cfg label[for=cfgUrl],body:not(.adm) #cfgUrl,body:not(.adm) #s
   <div class="card"><h2>各組（<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>全到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>部分到　<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>未到）</h2><div class="hint">點組別展開名單，再點一次收起；一次只展開一個</div><div class="grid" id="byGroup"></div></div>
   <div class="card"><h2>各學齡（學齡前・國小三組・國中・高中）</h2><div class="hint">點學齡展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byStage"></div></div>
   <div class="card"><h2>各區</h2><div class="hint">點區展開名單，再點一次收起；一次只展開一個</div><div class="grid wide" id="byArea"></div></div>
+  <div class="card" id="absCard"><h2>缺考名單</h2><div class="hint" id="absHint">依考場列出還沒報到的考生，每 15 秒自動更新</div><div id="absList"></div><button type="button" class="lnbtn" id="absLine" style="margin-top:12px">缺考名單轉傳到 LINE</button></div>
 </section>
 <section id="p-miss" class="hide">
   <div class="card">
@@ -472,6 +474,7 @@ function renderDash(){
   $('#byGroup').innerHTML=keys.map(function(k){var x=gp[k],full=x.a===x.t,c=full?'full':(x.a>0?'part':'none'),sy=full?ICN.check+' 全到':(x.a>0?ICN.half+' 部分':ICN.circle+' 未到');var o=openG===k;return '<button type="button" class="g '+c+(o?' open':'')+'" data-g="'+esc(k)+'" aria-expanded="'+o+'"><span>'+(isNaN(parseInt(k,10))?esc(k):'第'+k+'組')+'</span><b>'+x.a+'/'+x.t+'</b><span class="sy">'+sy+'</span><span class="tap"><span class="cv">'+ICN.chev+'</span>'+(o?'收起':'點開')+'</span></button>';}).join('');
   placeGroupPanel();
   renderDims();
+  renderAbs();
 }
 var openG=null,openD=null;/* openD = 'stage:國小' 或 'area:天如' */
 var STG4=['學齡前','國小1-2年','國小3-4年','國小5-6年','國中','高中'];
@@ -546,6 +549,22 @@ document.addEventListener('DOMContentLoaded',function(){
       if(navigator.share){navigator.share({text:t}).catch(function(){});}else location.href=lineUrl(t);}
   });
 });
+/* 1/2 缺考名單：依考場（樓層順序同上）列出未報到考生，可轉傳 LINE */
+function absByRoom(){var ord=[];ROOMS.forEach(function(f){f[1].forEach(function(r){ord.push(r)})});
+  var by={};state.roster.forEach(function(p){if(state.scans[p.no])return;var r=p.room||'（未填考場）';(by[r]=by[r]||[]).push(p);if(ord.indexOf(r)<0)ord.push(r);});
+  return ord.filter(function(r){return by[r]}).map(function(r){return [r,by[r].sort(function(a,b){return a.no-b.no})]});}
+function gName(g){return isNaN(parseInt(g,10))?String(g||''):'第'+g+'組'}
+function renderAbs(){var el=$('#absList');if(!el)return;var rs=absByRoom(),n=0;rs.forEach(function(x){n+=x[1].length});
+  $('#absHint').textContent='缺考 '+n+' 人／應考 '+state.roster.length+' 人（依考場排列，每 15 秒自動更新）';
+  el.innerHTML=n?rs.map(function(x){return '<div class="ar"><span>'+esc(x[0])+'</span><span>'+x[1].length+' 人</span></div>'+x[1].map(function(p){return '<div class="ab"><span class="n">'+two(p.no)+'</span><b>'+esc(p.name)+'</b><span class="x">'+esc(p.area)+'・'+esc(gName(p.group))+'</span></div>'}).join('')}).join(''):'<div class="ok">全部到齊</div>';
+  $('#absLine').textContent='缺考名單轉傳到 LINE（'+n+' 人）';}
+function absText(){var rs=absByRoom(),n=0;rs.forEach(function(x){n+=x[1].length});
+  var d=new Date(Date.now()+8*3600000),z=function(v){return ('0'+v).slice(-2)};
+  var t='115年度小狀元讀經會考\n缺考名單 '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+'\n缺考 '+n+' / 應考 '+state.roster.length+'\n————————————';
+  if(!n)return t+'\n全部到齊';
+  rs.forEach(function(x){t+='\n【'+x[0]+'】'+x[1].length+'人';x[1].forEach(function(p){t+='\n'+two(p.no)+' '+p.name+' '+p.area+' '+(isNaN(parseInt(p.group,10))?p.group:p.group+'組')})});
+  return t;}
+$('#absLine').addEventListener('click',function(){var t=absText();if(navigator.share){navigator.share({text:t}).catch(function(){});}else location.href='https://line.me/R/share?text='+encodeURIComponent(t);});
 function renderAll(){renderDash();renderMiss();}
 
 function showTab(t){
